@@ -30,12 +30,14 @@ Argument: `$ARGUMENTS`.
 Run the three sweeps as parallel subagents so the search results stay out of this conversation. Tell each one it is read-only: no installs, no edits. Each reports findings with links and dates. Re-open the source yourself for every claim that ends up in a proposal; a subagent's summary is a lead, not evidence. Look at the period since the last sweep; on a first run, the last 30 days.
 
 **A. Methods.** Has anything been published that changes how a coding agent should be set up?
-- Anthropic engineering blog, the Claude blog, and the Claude Code docs and release notes. These are the primary sources.
+- Anthropic engineering blog, the Claude blog, and the Claude Code docs and release notes. These come first, because the stack runs on Claude Code.
+- The engineering and research blogs of the other major AI labs that publish on building and running coding agents (for example OpenAI, Google and Google DeepMind, Microsoft, Meta). A finding about method (how to organise agents, context, memory, review, evaluation) carries over whoever published it. A finding about one lab's own product does not; leave those out. Name the lab and link the original post in the report. Open each lab's own engineering or research blog index and read the titles for the period; one combined web search is not a check. In the report, list each lab as opened, searched only, or unreachable.
+- Give a lab's finding the same test as any other: read it at the original, say what evidence it rests on (a benchmark, a production account, an opinion), and say whether that evidence is about coding work.
 - Then: talks and write-ups from the people who maintain the tools in the stack.
 - Compare each finding with `PRINCIPLES.md`. Does it support a principle, contradict one, or add one? The principle "skills, not specialised agents" came from exactly this kind of finding.
 - Check whether Claude Code now ships something a plugin in the stack provides.
 
-**B. The current stack.** The skills directory's command-line tool is pinned too, as `skills_cli` in `stack.json`; check its releases and propose a newer number when there is a reason. Each third-party plugin is pinned to one commit in `marketplace.json`, so nothing updates by itself: a newer upstream version is something to evaluate and propose, never something that has already arrived. Start by recording what is installed: run `claude plugin list --json` and each command-line tool's `--version` (call a tool by its full path if it is not on PATH). Then, for every plugin under `always`, `hitl` and `auto` and every tool under `cli` in `stack.json`, check the points below. For the tools under `optional` and `watch`, check only for security problems and signs of abandonment.
+**B. The current stack.** The skills directory's command-line tool is pinned too, as `skills_cli` in `stack.json`; check its releases and propose a newer number when there is a reason. Each third-party plugin is pinned to one commit in `marketplace.json`, so nothing updates by itself: a newer upstream version is something to evaluate and propose, never something that has already arrived. Start by recording what is installed: run `claude plugin list --json` and each command-line tool's `--version` (call a tool by its full path if it is not on PATH). Then, for every plugin under `plugins` and every tool under `cli` in `stack.json`, check the points below. For the optional plugins pinned in `marketplace.json` but not listed under `plugins` (for example taste-skill), and for the tools under `watch`, check only for security problems, signs of abandonment, and whether a release fixes a problem the decision log is waiting on.
 - releases and changelog since the last sweep: renamed commands, breaking changes, new hooks, new telemetry
 - open security problems
 - signs it is abandoned: no commits or releases for about 60 days, maintainers gone quiet
@@ -43,6 +45,7 @@ Run the three sweeps as parallel subagents so the search results stay out of thi
 
 **C. Challengers.** For each role (HITL engine, autonomous engine, plan state, restraint, UI quality, browser checks, security testing):
 - look at GitHub trending and topics, Hacker News, and r/ClaudeCode for candidates
+- search the skills directory, once per role, with the version pinned as `skills_cli` in `stack.json`: `DISABLE_TELEMETRY=1 npx -y skills@<version> find "<the role, in two or three words>"`. It prints up to 25 results with install counts and changes nothing on disk. Every result is a lead: the directory does not vet what it lists and install counts can be inflated, so open the repository and note its stars, its maintainers and when it last changed. A high install count beside a handful of stars is a warning. Never run its `add` command in a sweep, and never install its `find-skills` skill
 - social media is a lead, never evidence
 
 ## The bar for a change
@@ -106,7 +109,7 @@ Research costs the owner's usage. So this scope looks cheaply, asks, and researc
 4. **Search only the gaps the owner picked.** Use the skills directory's search, with its version pinned (the number is in `${CLAUDE_PLUGIN_ROOT}/devkit/stack.json` under `skills_cli`) and its analytics off:
 
    ```
-   DISABLE_TELEMETRY=1 npx -y skills@<version> find "<the toolkit or need, in two or three words>" --no-telemetry
+   DISABLE_TELEMETRY=1 npx -y skills@<version> find "<the toolkit or need, in two or three words>"
    ```
 
    It prints up to 25 results, each as `owner/repo@skill`, an install count and a skills.sh address. It changes nothing on disk. Also look at the toolkit's own repository and documentation, which may publish a skill that the directory lists poorly.

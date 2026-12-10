@@ -32,7 +32,6 @@
     "Shannon (KeygraphHQ/shannon)",
     "claude-mem",
     "taste-skill",
-    "andrej-karpathy-skills",
     "shadcn skill (shadcn-ui/ui): runs an unpinned package at load"
   ],
   "motion": {

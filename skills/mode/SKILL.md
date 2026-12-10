@@ -1,12 +1,12 @@
 ---
 name: mode
 description: Switch this project between the devkit's Human-in-the-Loop and Autonomous modes, or show the current one. Use when the user types /mode, or asks to switch to autonomous, hands-off, human-in-the-loop or interactive working on a project.
-argument-hint: hitl | auto | status | lock
+argument-hint: hitl | auto | status | lock | ui
 ---
 
 # /mode
 
-Argument: `$ARGUMENTS` (`hitl`, `auto`, `status` or `lock`). With no argument, show the status and ask which mode.
+Argument: `$ARGUMENTS` (`hitl`, `auto`, `status`, `lock` or `ui`). With no argument, show the status and ask which mode.
 
 Both modes run on the same plugins: superpowers and its supporting skills are on in both. What changes is the rules in the project's `CLAUDE.md`, and who is at the gates: the owner in Human-in-the-Loop; in Autonomous, a gated planning-with-files plan that sends Claude back to work if it tries to end the session with a gate open. A few skills are blocked: ones that duplicate the engine, and in Autonomous the one that would stop to interview the owner. The script below switches them. Your job is the part a script cannot do: carrying the work across.
 
@@ -51,7 +51,7 @@ The first time a project picks a mode, go through this list before running the s
 3. **Old instructions.** If `CLAUDE.md`, `AGENTS.md` or files under `.claude/rules/` describe another way of running work (their own orchestrator, phases, agents, hooks or planning files), quote the lines. What can go wrong: Claude gets two sets of rules and follows parts of each, or the old file claims priority and the mode is ignored. Ask which wins. Rules about the code itself (style, architecture, data handling) are not a conflict; leave them alone.
 4. **Copies in the repository.** List any skills, agents, commands or hooks under `.claude/`, `.agents/` or similar. The `playwright-cli` skill does not count; the devkit's setup puts it there. What can go wrong: a local copy shadows the global one, so the project runs an old or different version, and a second planning or review skill competes with the engine. Ask whether to keep, or move them out of the repository.
 5. **Connectors.** If `.mcp.json` or the project settings load MCP servers, list them. They are usually fine. Mention any that point at production data, because Autonomous mode works without asking.
-6. **User interface.** If the project has one and there is no `PRODUCT.md`, offer `/impeccable init`. It asks a few questions about who the product is for, and every later design command uses the answers. Skip this for projects with no UI.
+6. **User interface.** If the project is mainly a marketing or company website, say in one line that `/mode ui` can switch its design skill to taste-skill, and leave the choice to the owner. If the project has a UI and there is no `PRODUCT.md`, offer `/impeccable init` (skip this when the owner chose taste-skill alone). It asks a few questions about who the product is for, and every later design command uses the answers. Skip this for projects with no UI.
 7. **Roadmap.** If `docs/ROADMAP.md` does not exist, create it from `${CLAUDE_PLUGIN_ROOT}/devkit/templates/ROADMAP.md`. For a new project, fill in the goal with the user and leave the milestones for the first planning conversation. For an existing project, first suggest the built-in `/init` if there is no `CLAUDE.md` describing the codebase, then draft the milestones from what is already built and what the user says is next, and ask them to correct it. If a roadmap or plan already exists in another form, do not replace it: ask whether to adopt it as is or move it into this shape.
 8. **The project's own stack.** Look at what the project is built in. If it is something the installed skills do not cover (a desktop UI toolkit, a mobile framework, a game engine, an unusual language), say so in one line and mention `/stack-scout project`. Do not run it unasked: it asks the owner what they already have in mind before it researches anything. If no stack has been chosen yet, say that `/stack-scout project` will help choose one.
 9. **Lessons and shared resources.** If `docs/LESSONS.md` does not exist, create it from `${CLAUDE_PLUGIN_ROOT}/devkit/templates/LESSONS.md` and remove the placeholder rows. Ask one question: does this project use anything that breaks, costs money, or is shared with other people or jobs (a GPU machine, a device on the desk, a production database, a paid API)? Write each answer into the shared-resources table with its limit. If the owner already knows of things that went wrong, write those in as lessons now. For each resource that takes one job at a time, offer a lock (see **lock** below). If an older lessons or gotchas file exists, or the same knowledge sits in Claude's memory for this project, do not replace it: ask whether to move it into this file.
@@ -72,6 +72,26 @@ The first time a project picks a mode, go through this list before running the s
 6. Write `a lock in .claude/resource-locks.json` in the resource's **How it is enforced** cell, and in the lesson's **Enforced by** line.
 
 Tell the owner what the lock does not do: it sees only commands Claude runs in this project. It does not stop another person, another tenant, a job started outside Claude, or a guarded command hidden inside a script.
+
+## ui
+
+`/mode ui <impeccable | taste | both>` chooses the design skill for this project. With no choice given, say which is on (`claude plugin list --json`) and explain the difference:
+
+- **impeccable** (the default, on everywhere): any interface, including app screens, dashboards and components. It critiques, audits and polishes existing UI, and flags generic-looking work as files are edited.
+- **taste-skill** (optional, off until chosen): builds marketing and company websites, one page kind at a time, from its own kit of layouts, photographs and effects, and checks the result in a real browser with its own finish gate. It does not cover app screens.
+- **both:** taste-skill builds the marketing pages; impeccable critiques them and handles everything else.
+
+Turning taste-skill on adds a plugin to this project, so the owner approves it first. Tell them, before installing: it needs Node 22 or newer and Chrome, Edge or Chromium; it is about 40 MB; while it is in use it holds the session open until its own checks pass (a finish gate of up to ten minutes); its browser checks load whatever the page references from the network; and the pinned version, 2.5.1, has an open report about its local preview servers (their issue 202), fixed upstream but not yet released.
+
+Run these from the project folder. They change only this project's `.claude/settings.local.json`:
+
+| Choice | Commands |
+|---|---|
+| `taste` | `claude plugin install taste-skill@peymanbuilds --scope local` then `claude plugin disable impeccable@peymanbuilds --scope local` |
+| `both` | `claude plugin install taste-skill@peymanbuilds --scope local` then `claude plugin enable impeccable@peymanbuilds --scope local` |
+| `impeccable` | `claude plugin uninstall taste-skill@peymanbuilds --scope local` then `claude plugin enable impeccable@peymanbuilds --scope local` |
+
+Then ask the owner to type `/reload-plugins`, which loads the change without a restart; you cannot run it for them. Confirm afterwards with `claude plugin list --json`, and say which design skill is on. Never install taste-skill at user scope: it would then compete with impeccable in every project.
 
 ## Do not
 

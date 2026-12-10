@@ -102,15 +102,41 @@ Shannon and Strix are for **web applications and APIs**. Neither one's documenta
 
 ### Optional
 
-| Tool | Add it when |
-|---|---|
-| [taste-skill](https://github.com/Leonxlnx/taste-skill) | you are building a new marketing or company site from nothing. Use it or impeccable on a project, not both. |
-| [claude-mem](https://github.com/thedotmack/claude-mem) | you want searchable memory of past sessions beyond Claude Code's built-in memory. It records all tool use, runs a background service, and sends anonymous usage analytics unless you run `npx claude-mem telemetry disable`. |
-| [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | you want a lighter alternative to ponytail: one 65-line rules file, no hooks. Use one or the other. |
+Everything above is on by default. Everything here is off until you turn it on.
+
+| What | Turn it on | Turn it off | Worth it when |
+|---|---|---|---|
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) | In the project: `/mode ui taste` or `/mode ui both`, then `/reload-plugins` | `/mode ui impeccable`, then `/reload-plugins` | the project is a marketing or company website |
+| A resource lock | In the project: `/mode lock` | Remove the resource from `.claude/resource-locks.json`; remove the hook from `.claude/settings.json` when the list is empty | the project uses something shared or breakable that must take one job at a time |
+| Skills for your own stack | In the project: `/stack-scout project` | `npx skills remove <skill> -a claude-code` in the project | the project is built in something the devkit's skills do not cover |
+| [Strix](https://github.com/usestrix/strix) | `/devkit:setup` offers it. It needs Docker running, and the `STRIX_LLM` and `LLM_API_KEY` variables set | Delete `~/.strix` and the Strix skill folders under `~/.claude/skills` | you want a flaw proved by exploit and pay for AI through an API key |
+| [Shannon](https://github.com/KeygraphHQ/shannon) | Follow its README. On Windows it runs only under WSL2 | Follow its README | you want the same on a Claude subscription and have the source code |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | `/plugin marketplace add thedotmack/claude-mem`, then `/plugin install claude-mem` | `/plugin uninstall claude-mem`, then check that its background worker has stopped and delete `~/.claude-mem` | you want to search past sessions beyond what the lessons file and Claude Code's built-in memory keep |
+
+**impeccable or taste-skill?** They overlap on "make this page look good", and differ in ways that matter:
+
+| | impeccable | taste-skill |
+|---|---|---|
+| Covers | Any interface: app screens, dashboards, components, native screens, websites | Marketing and company websites only |
+| Works by | Critique, audit and polish commands, plus a check that flags generic-looking UI as files are edited | Building the page from its own kit of layouts, photographs, effects and motion, one section per screen |
+| Checks | A design review you can ask for at any time | Its own browser checks at four screen widths, and a finish gate that holds the session until they pass |
+| Weight | Light | About 40 MB; needs Node 22 or newer and Chrome, Edge or Chromium |
+| On | Everywhere, by default | Only in a project where you choose it |
+
+Use impeccable alone for an application. Use taste-skill, alone or with impeccable, for a marketing or company site. With both on, taste-skill builds the marketing pages and impeccable reviews them and handles the app screens; they are never both the builder of one page.
+
+Things to know about taste-skill before turning it on: while it is in use its finish gate can hold a session for up to ten minutes; its browser checks load whatever the page references from the network; and the pinned version, 2.5.1, has an open report about its local preview servers (their issue 202), fixed upstream but not yet released. The weekly sweep watches for that release. A separate report (their issue 251) says a scanner flagged a bundled file as malicious; that file and the two flagged addresses are not in the pinned version, which was checked file by file.
+
+Things to know about claude-mem: it records all tool use, runs a background service, and sends anonymous usage analytics unless you run `npx claude-mem telemetry disable`. On the machine this devkit was built on, uninstalling the plugin left its background worker running and its data folder locked until the worker was stopped by hand.
 
 ### Left out, and why
 
-- **BMAD-METHOD** and **ruflo**: a cast of role-playing agents, and an agent swarm. Both run against rule 1. Reach for ruflo only for work that really is dozens of independent jobs.
+- **GSD Core:** its plugin listing pointed at a branch that did not exist, so it could only be installed machine-wide, with 19 hooks in every project. superpowers and the roadmap file cover what it did.
+- **gstack:** its plugin is only an installer; the real tool goes into global settings by its own script.
+- **icm-architect:** four bugs reproduced in its checking scripts, unfixed upstream. The devkit's own process template and superpowers' `writing-skills` replaced it. **agentless**, by the same author, was dropped with it.
+- **andrej-karpathy-skills:** one rules file that does the same job as ponytail with less. One tool per job.
+- **shadcn's skill:** it downloads and runs the latest package every time it loads, so it cannot be pinned. shadcn's components work the normal way without it.
+- **BMAD-METHOD** and **ruflo:** a cast of role-playing agents, and an agent swarm. Both run against rule 1.
 - **A second engine "on top"**: no. One engine, two modes.
 - **Any large always-on bundle** of agents, hooks and commands: it overlaps with the engine. Switch it off in projects that use this devkit.
 
@@ -283,9 +309,9 @@ The first time a project picks a mode, `/mode` looks at what is already in the p
 
 It checks three things:
 
-- **Methods.** New findings from Anthropic's engineering posts and the Claude Code docs and release notes, compared against the design rules. This is how "skills, not agents" got in.
+- **Methods.** New findings on how coding agents should be set up, compared against the design rules. Anthropic's engineering posts and the Claude Code docs and release notes come first; the other major AI labs' engineering and research posts are read too, for findings about method, not about their own products. This is how "skills, not agents" got in.
 - **The stack.** Each tool's releases since last time: renamed commands, new hooks, security problems, signs it has been abandoned.
-- **Challengers.** Whether anything now does a job better. A new tool has to replace something or fix something; popularity is not a reason. Every candidate is installed, switched off and uninstalled in a throwaway setup first, and one that fails is not proposed.
+- **Challengers.** Whether anything now does a job better. Candidates come from GitHub, developer forums and a search of the skills directory, and all of them are leads, not recommendations. A new tool has to replace something or fix something; popularity is not a reason. Every candidate is installed, switched off and uninstalled in a throwaway setup first, and one that fails is not proposed.
 
 If a tool in the stack breaks, the sweep proposes its replacement as urgent; it never writes a workaround.
 

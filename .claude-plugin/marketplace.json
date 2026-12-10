@@ -129,6 +129,22 @@
         "sha": "aed9cfd3277740755f6bfc1155c7aa645403b760"
       },
       "homepage": "https://github.com/greensock/gsap-skills"
+    },
+    {
+      "name": "taste-skill",
+      "description": "Optional, not installed with the devkit. Builds marketing and company websites to a high bar, with its own browser checks and finish gate. By leonxlnx. Pinned at 2.5.1.",
+      "version": "2.5.1",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Leonxlnx/taste-skill.git",
+        "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/taste-skill"
+      ],
+      "homepage": "https://github.com/Leonxlnx/taste-skill",
+      "license": "MIT"
     }
   ]
 }

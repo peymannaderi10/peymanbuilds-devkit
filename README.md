@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.3-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.1.4-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -116,6 +116,7 @@ The first time, `/mode` looks at what is already in the project (settings, hooks
 | `/mode hitl` | Human-in-the-Loop: you approve each plan and each diff |
 | `/mode auto` | Autonomous: works to a checked finish line |
 | `/mode status` | Shows the current mode and where the project stands on its roadmap |
+| `/mode ui` | Chooses the design skill for a project: impeccable, taste-skill, or both |
 | `/mode lock` | Puts a one-job-at-a-time lock on a shared resource, so a lesson is enforced and not only written down |
 | `/mockup` | Design a screen as a clickable mockup and review it with pinned comments |
 | `/devkit:setup` | First-time setup on a machine |
@@ -126,20 +127,45 @@ The short names work on their own. The full forms are `/devkit:mode`, `/devkit:m
 
 ## What is inside
 
-The devkit itself is small: four skills, a comment tool for mockups, two mode templates, a roadmap template, a process template, a set of design rules and one session-start hook. The heavy lifting is done by plugins from other authors, installed automatically and pinned to tested versions.
+The devkit itself is small: four skills, a comment tool for mockups, two mode templates, templates for the roadmap, the lessons file and a staged process, a set of design rules and two hooks. The heavy lifting is done by tools from other authors, pinned to tested versions.
 
-| Job | Plugin | By |
+### On by default
+
+Installed with the devkit and switched on in every project. Nothing to do.
+
+| Job | Tool | By |
 |---|---|---|
 | The workflow engine: questions, plan, worktree, tests first, review | [superpowers](https://github.com/obra/superpowers) | Jesse Vincent |
 | Sharpening a plan, research, writing for agents | [skills](https://github.com/mattpocock/skills) | Matt Pocock |
 | The finish-line gate for Autonomous mode | [planning-with-files](https://github.com/OthmanAdi/planning-with-files) | Ahmad Othman Ammar Adi |
 | Keeping code small | [ponytail](https://github.com/DietrichGebert/ponytail) | Dietrich Gebert |
-| UI quality checks | [impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus |
+| UI design, critique and polish | [impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus |
 | CSS transitions, and tuning motion | [transitions.dev](https://github.com/Jakubantalik/transitions.dev) | Jakub Antalik |
 | Screen-to-screen transitions in React | [react-view-transitions](https://github.com/vercel-labs/agent-skills) | Vercel |
 | Timelines, scroll effects and SVG drawing | [gsap-skills](https://github.com/greensock/gsap-skills) | GreenSock |
+| Browser checks | [playwright-cli](https://github.com/microsoft/playwright-cli), installed by `/devkit:setup` | Microsoft |
+| Security review of every change | `/security-review` | built into Claude Code |
 
-Also used: [playwright-cli](https://github.com/microsoft/playwright-cli) for browser checks, the [skills](https://github.com/vercel-labs/skills) directory's search when you ask `/stack-scout project` to look for options, and Claude Code's built-in `/security-review`. Optional exploit-proof security testing with [Strix](https://github.com/usestrix/strix) or [Shannon](https://github.com/KeygraphHQ/shannon).
+### Optional
+
+Off until you turn it on. Each one is a choice for a project or a machine, not part of the default.
+
+| What | Adds | Turn it on | Turn it off |
+|---|---|---|---|
+| [taste-skill](https://github.com/Leonxlnx/taste-skill), by leonxlnx | Builds marketing and company websites to a high bar, with its own browser checks. Use it in place of impeccable, or beside it | In the project: `/mode ui taste`, or `/mode ui both` | `/mode ui impeccable` |
+| A resource lock | One job at a time on something shared or breakable, such as a GPU machine or a test device | In the project: `/mode lock` | Remove the resource from `.claude/resource-locks.json` |
+| Skills for a stack the devkit does not cover | A design or framework skill for, say, a Rust desktop app or SwiftUI | In the project: `/stack-scout project` | `npx skills remove <skill> -a claude-code` |
+| [Strix](https://github.com/usestrix/strix) | Security testing that proves a flaw by exploiting it. Pay per use, needs Docker and an API key | `/devkit:setup` offers it | Delete `~/.strix` and its skills |
+| [Shannon](https://github.com/KeygraphHQ/shannon) | The same idea on a Claude subscription. Needs the source code; on Windows, WSL2 | Its own install steps, linked from the guide | Its own uninstall steps |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | Searchable memory of past sessions. Runs a background service and records all tool use | Its own install steps, linked from the guide | Its own uninstall steps |
+
+The [guide](docs/GUIDE.md#optional) says what each one costs and when it is worth it.
+
+### Left out
+
+Checked and not used, each for a stated reason: GSD Core, gstack, icm-architect, agentless, the Karpathy rules file, shadcn's skill, BMAD and ruflo. The reasons are in the [guide](docs/GUIDE.md#left-out-and-why) and the [decision log](devkit/SCOUT-LOG.md).
+
+Also used, on request only: the [skills](https://github.com/vercel-labs/skills) directory's search, by `/stack-scout`.
 
 All credit for those tools belongs to their authors. This repository contains none of their code; it references each one by address.
 
