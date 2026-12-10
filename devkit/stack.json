@@ -53,5 +53,6 @@
       "gsap-react",
       "gsap-frameworks"
     ]
-  }
+  },
+  "skills_cli": "1.10.1"
 }

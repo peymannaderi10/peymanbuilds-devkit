@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.1-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.1.2-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -125,7 +125,7 @@ The devkit itself is small: four skills, a comment tool for mockups, two mode te
 | Screen-to-screen transitions in React | [react-view-transitions](https://github.com/vercel-labs/agent-skills) | Vercel |
 | Timelines, scroll effects and SVG drawing | [gsap-skills](https://github.com/greensock/gsap-skills) | GreenSock |
 
-Also used: [playwright-cli](https://github.com/microsoft/playwright-cli) for browser checks, and Claude Code's built-in `/security-review`. Optional exploit-proof security testing with [Strix](https://github.com/usestrix/strix) or [Shannon](https://github.com/KeygraphHQ/shannon).
+Also used: [playwright-cli](https://github.com/microsoft/playwright-cli) for browser checks, the [skills](https://github.com/vercel-labs/skills) directory's search when you ask `/stack-scout project` to look for options, and Claude Code's built-in `/security-review`. Optional exploit-proof security testing with [Strix](https://github.com/usestrix/strix) or [Shannon](https://github.com/KeygraphHQ/shannon).
 
 All credit for those tools belongs to their authors. This repository contains none of their code; it references each one by address.
 

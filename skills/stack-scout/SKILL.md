@@ -35,7 +35,7 @@ Run the three sweeps as parallel subagents so the search results stay out of thi
 - Compare each finding with `PRINCIPLES.md`. Does it support a principle, contradict one, or add one? The principle "skills, not specialised agents" came from exactly this kind of finding.
 - Check whether Claude Code now ships something a plugin in the stack provides.
 
-**B. The current stack.** Each third-party plugin is pinned to one commit in `marketplace.json`, so nothing updates by itself: a newer upstream version is something to evaluate and propose, never something that has already arrived. Start by recording what is installed: run `claude plugin list --json` and each command-line tool's `--version` (call a tool by its full path if it is not on PATH). Then, for every plugin under `always`, `hitl` and `auto` and every tool under `cli` in `stack.json`, check the points below. For the tools under `optional` and `watch`, check only for security problems and signs of abandonment.
+**B. The current stack.** The skills directory's command-line tool is pinned too, as `skills_cli` in `stack.json`; check its releases and propose a newer number when there is a reason. Each third-party plugin is pinned to one commit in `marketplace.json`, so nothing updates by itself: a newer upstream version is something to evaluate and propose, never something that has already arrived. Start by recording what is installed: run `claude plugin list --json` and each command-line tool's `--version` (call a tool by its full path if it is not on PATH). Then, for every plugin under `always`, `hitl` and `auto` and every tool under `cli` in `stack.json`, check the points below. For the tools under `optional` and `watch`, check only for security problems and signs of abandonment.
 - releases and changelog since the last sweep: renamed commands, breaking changes, new hooks, new telemetry
 - open security problems
 - signs it is abandoned: no commits or releases for about 60 days, maintainers gone quiet
@@ -103,9 +103,28 @@ Research costs the owner's usage. So this scope looks cheaply, asks, and researc
    - **Are your reference links enough?** For how a screen should look, they usually are. A style guide taken from the references, plus the approved mockup, covers colour, type, spacing, component shapes and motion. A stack-specific skill is for a different thing: building correctly in that toolkit. If the look is the only gap, no skill is needed.
    - **Or shall I look for options?** Say roughly what it costs: a few minutes of research per gap.
    If the owner wants nothing researched, stop here. The toolkit's current documentation through `context7` is the fallback, and it is often enough.
-4. **Research only the gaps the owner picked.** Start with the toolkit's own repository and documentation, then GitHub and the skill directories. Bring back at most three candidates per gap, the established ones first. If the owner gave reference links, prefer the candidate whose components and style sit closest to them, and say why.
-5. **Apply the same bar as the devkit** to whatever is chosen: it installs by a documented route, can be switched off, removes cleanly, does what it says, and brings no hooks or analytics the owner has not agreed to. Read its open issues and pull requests. Run the admission test in a throwaway setup, as described above. A candidate that fails is not proposed.
-6. **Propose, one by one**: what it is, which gap it fills, how established it is, the evidence, the risk, how to remove it. Install only what the owner approves, and only for this project: `--scope project` for a plugin, or the project's `.claude/skills/` for a plain skill folder. Never at user scope, and never into the devkit.
+4. **Search only the gaps the owner picked.** Use the skills directory's search, with its version pinned (the number is in `${CLAUDE_PLUGIN_ROOT}/devkit/stack.json` under `skills_cli`) and its analytics off:
+
+   ```
+   DISABLE_TELEMETRY=1 npx -y skills@<version> find "<the toolkit or need, in two or three words>" --no-telemetry
+   ```
+
+   It prints up to 25 results, each as `owner/repo@skill`, an install count and a skills.sh address. It changes nothing on disk. Also look at the toolkit's own repository and documentation, which may publish a skill that the directory lists poorly.
+
+   **Treat every result as a lead, not a recommendation.** The directory does not vet what it lists, install counts can be inflated, and some listings point at skills that no longer exist. So for the few that look right:
+   - Open the repository. Note its GitHub stars, who maintains it, and when it last changed. A high install count beside a handful of stars is a warning, not a credential.
+   - Bring back at most three candidates per gap, the established ones first: real maintainers, a community, a track record. If the owner gave reference links, prefer the candidate whose components and style sit closest to them, and say why.
+   - Do **not** install the directory's own `find-skills` skill. It installs globally with prompts skipped, which this devkit does not allow.
+5. **Read before proposing.** For the candidate the owner leans towards, pick a specific commit (the full 40-character id of the current one) and read that version's `SKILL.md` and every script it ships. List the skills in the repository without installing anything: `npx -y skills@<version> add "<owner/repo>#<commit>" --list`. Check the same things the devkit checks: does what it says, no hooks, no analytics the owner has not agreed to, no download-and-run at load time, and read its open issues. A candidate that fails is not proposed.
+6. **Propose, then install only on a yes.** Say what it is, which gap it fills, how established it is, the evidence, the risk, and how to remove it. The install command skips its own confirmation when an agent runs it, so **the owner's yes in chat is the only confirmation there is. Do not run it before that.** Then install for this project only, pinned to the commit you read, as real files:
+
+   ```
+   DISABLE_TELEMETRY=1 npx -y skills@<version> add "<owner/repo>#<commit>@<skill>" -a claude-code --copy -p --audit
+   ```
+
+   Never add `-g`. Afterwards confirm the files are under the project's `.claude/skills/` and that `skills-lock.json` records the commit. If the audit prints a warning, show it to the owner and let them decide. To take a skill out again: `npx -y skills@<version> remove <skill> -a claude-code -y`.
+
+   If the candidate is a Claude Code plugin with its own marketplace, install it the plugin way instead, with `--scope project`.
 7. **Record it in the project**: under "Decided" in `docs/ROADMAP.md`, one line per skill added or turned down, with the date and the reason.
 
 A mockup made with `/mockup` is still the right first step for a non-web project: it settles the layout, the design tokens and the motion in a form the owner can click through and comment on. The project's own toolkit then builds it.
