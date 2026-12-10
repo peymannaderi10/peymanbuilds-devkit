@@ -111,7 +111,6 @@ Everything above is on by default. Everything here is off until you turn it on.
 | Skills for your own stack | In the project: `/stack-scout project` | `npx skills remove <skill> -a claude-code` in the project | the project is built in something the devkit's skills do not cover |
 | [Strix](https://github.com/usestrix/strix) | `/devkit:setup` offers it. It needs Docker running, and the `STRIX_LLM` and `LLM_API_KEY` variables set | Delete `~/.strix` and the Strix skill folders under `~/.claude/skills` | you want a flaw proved by exploit and pay for AI through an API key |
 | [Shannon](https://github.com/KeygraphHQ/shannon) | Follow its README. On Windows it runs only under WSL2 | Follow its README | you want the same on a Claude subscription and have the source code |
-| [claude-mem](https://github.com/thedotmack/claude-mem) | `/plugin marketplace add thedotmack/claude-mem`, then `/plugin install claude-mem` | `/plugin uninstall claude-mem`, then check that its background worker has stopped and delete `~/.claude-mem` | you want to search past sessions beyond what the lessons file and Claude Code's built-in memory keep |
 
 **impeccable or taste-skill?** They overlap on "make this page look good", and differ in ways that matter:
 
@@ -127,13 +126,13 @@ Use impeccable alone for an application. Use taste-skill, alone or with impeccab
 
 Things to know about taste-skill before turning it on: while it is in use its finish gate can hold a session for up to ten minutes; its browser checks load whatever the page references from the network; and the pinned version, 2.5.1, has an open report about its local preview servers (their issue 202), fixed upstream but not yet released. The weekly sweep watches for that release. A separate report (their issue 251) says a scanner flagged a bundled file as malicious; that file and the two flagged addresses are not in the pinned version, which was checked file by file.
 
-Things to know about claude-mem: it records all tool use, runs a background service, and sends anonymous usage analytics unless you run `npx claude-mem telemetry disable`. On the machine this devkit was built on, uninstalling the plugin left its background worker running and its data folder locked until the worker was stopped by hand.
-
 ### Left out, and why
 
 - **GSD Core:** its plugin listing pointed at a branch that did not exist, so it could only be installed machine-wide, with 19 hooks in every project. superpowers and the roadmap file cover what it did.
 - **gstack:** its plugin is only an installer; the real tool goes into global settings by its own script.
 - **icm-architect:** four bugs reproduced in its checking scripts, unfixed upstream. The devkit's own process template and superpowers' `writing-skills` replaced it. **agentless**, by the same author, was dropped with it.
+- **[claude-mem](https://github.com/thedotmack/claude-mem):** searchable memory of past sessions. It records all tool use, runs a background service, and has analytics on by default. On the machine this devkit was built on, uninstalling it left its background worker running and its data folder locked until the worker was stopped by hand, so it does not remove cleanly. The lessons file and Claude Code's built-in memory cover the need.
+- **pstack** (in cursor/plugins): a whole workflow of its own, with one entry skill, 22 playbooks and its own agents, built for Cursor with a Claude Code adapter. It would be a second engine beside superpowers. Read at its repository; not installed or tested.
 - **andrej-karpathy-skills:** one rules file that does the same job as ponytail with less. One tool per job.
 - **shadcn's skill:** it downloads and runs the latest package every time it loads, so it cannot be pinned. shadcn's components work the normal way without it.
 - **BMAD-METHOD** and **ruflo:** a cast of role-playing agents, and an agent swarm. Both run against rule 1.

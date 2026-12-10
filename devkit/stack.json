@@ -30,7 +30,6 @@
   },
   "watch": [
     "Shannon (KeygraphHQ/shannon)",
-    "claude-mem",
     "taste-skill",
     "shadcn skill (shadcn-ui/ui): runs an unpinned package at load"
   ],

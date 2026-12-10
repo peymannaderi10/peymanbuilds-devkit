@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.5-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.1.6-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -157,13 +157,12 @@ Off until you turn it on. Each one is a choice for a project or a machine, not p
 | Skills for a stack the devkit does not cover | A design or framework skill for, say, a Rust desktop app or SwiftUI | In the project: `/stack-scout project` | `npx skills remove <skill> -a claude-code` |
 | [Strix](https://github.com/usestrix/strix) | Security testing that proves a flaw by exploiting it. Pay per use, needs Docker and an API key | `/devkit:setup` offers it | Delete `~/.strix` and its skills |
 | [Shannon](https://github.com/KeygraphHQ/shannon) | The same idea on a Claude subscription. Needs the source code; on Windows, WSL2 | Its own install steps, linked from the guide | Its own uninstall steps |
-| [claude-mem](https://github.com/thedotmack/claude-mem) | Searchable memory of past sessions. Runs a background service and records all tool use | Its own install steps, linked from the guide | Its own uninstall steps |
 
 The [guide](docs/GUIDE.md#optional) says what each one costs and when it is worth it.
 
 ### Left out
 
-Checked and not used, each for a stated reason: GSD Core, gstack, icm-architect, agentless, the Karpathy rules file, shadcn's skill, BMAD and ruflo. The reasons are in the [guide](docs/GUIDE.md#left-out-and-why) and the [decision log](devkit/SCOUT-LOG.md).
+Checked and not used, each for a stated reason: GSD Core, gstack, pstack, icm-architect, agentless, claude-mem, the Karpathy rules file, shadcn's skill, BMAD and ruflo. The reasons are in the [guide](docs/GUIDE.md#left-out-and-why) and the [decision log](devkit/SCOUT-LOG.md).
 
 Also used, on request only: the [skills](https://github.com/vercel-labs/skills) directory's search, by `/stack-scout`.
 

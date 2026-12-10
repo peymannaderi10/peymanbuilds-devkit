@@ -26,6 +26,7 @@ This file and `stack.json` describe the general method of development on this ma
 4. **State lives on disk.** Plans, progress and decisions go in files, so a `/clear`, a compaction or a crash loses nothing. So do mistakes: what went wrong and the rule that came of it go in the project's `docs/LESSONS.md`, plans are checked against it, every agent is given it, and a rule that a lock can enforce is enforced. A rule that is only written down says so. Each project keeps one `docs/ROADMAP.md` that shows the whole project and its current position on one screen.
 
 5. **Builders do not grade their own work.** A fresh subagent that did not write the code reviews it.
+   Source: Anthropic, "How the Claude Code team thinks about verification" (Addy Osmani, 16 November 2026): a separate grader improved task success by up to 10 points in internal testing on structured file generation, which is not coding work; "Adding a second, more expensive, reviewer on top of the primary one is often a worse approach than tuning the primary."
 
 6. **A hook is code that runs without asking.** Every plugin with hooks adds latency to each turn and runs outside the model's permission checks. Install few, and read what changed before updating. Know what each tool sends home: analytics are switched off unless the owner decided to keep them, and that decision is written in `SCOUT-LOG.md`.
 
