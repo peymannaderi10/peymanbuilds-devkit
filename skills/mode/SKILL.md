@@ -83,15 +83,17 @@ Tell the owner what the lock does not do: it sees only commands Claude runs in t
 
 Turning taste-skill on adds a plugin to this project, so the owner approves it first. Tell them, before installing: it needs Node 22 or newer and Chrome, Edge or Chromium; it is about 40 MB; while it is in use it holds the session open until its own checks pass (a finish gate of up to ten minutes); its browser checks load whatever the page references from the network; and the pinned version, 2.5.1, has an open report about its local preview servers (their issue 202), fixed upstream but not yet released.
 
-Run these from the project folder. They change only this project's `.claude/settings.local.json`:
+Run these from the project folder. impeccable is part of the core and stays installed in every case; choosing `taste` blocks its skill and turns its automatic check off for this project only.
 
 | Choice | Commands |
 |---|---|
-| `taste` | `claude plugin install taste-skill@peymanbuilds --scope local` then `claude plugin disable impeccable@peymanbuilds --scope local` |
-| `both` | `claude plugin install taste-skill@peymanbuilds --scope local` then `claude plugin enable impeccable@peymanbuilds --scope local` |
-| `impeccable` | `claude plugin uninstall taste-skill@peymanbuilds --scope local` then `claude plugin enable impeccable@peymanbuilds --scope local` |
+| `taste` | `claude plugin install taste-skill@peymanbuilds --scope local` then `node "${CLAUDE_SKILL_DIR}/switch-mode.mjs" ui taste` |
+| `both` | `claude plugin install taste-skill@peymanbuilds --scope local` then `node "${CLAUDE_SKILL_DIR}/switch-mode.mjs" ui both` |
+| `impeccable` | `claude plugin uninstall taste-skill@peymanbuilds --scope local` then `node "${CLAUDE_SKILL_DIR}/switch-mode.mjs" ui impeccable` |
 
-Then ask the owner to type `/reload-plugins`, which loads the change without a restart; you cannot run it for them. Confirm afterwards with `claude plugin list --json`, and say which design skill is on. Never install taste-skill at user scope: it would then compete with impeccable in every project.
+The script writes two things and nothing else: a `Skill(impeccable:impeccable)` deny rule in `.claude/settings.local.json`, and `hook.enabled` in `.impeccable/config.json`. Do not try `claude plugin disable impeccable`: the devkit requires it, and the command is refused.
+
+Then ask the owner to type `/reload-plugins`, which loads taste-skill without a restart; you cannot run it for them. Confirm afterwards with `claude plugin list --json`, and say which design skill is on. Never install taste-skill at user scope: it would then compete with impeccable in every project.
 
 ## Do not
 

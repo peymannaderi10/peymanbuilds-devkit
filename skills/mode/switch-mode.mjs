@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Switches a project between the devkit's two modes.
 //   node switch-mode.mjs hitl|auto|status [projectDir]
+//   node switch-mode.mjs ui impeccable|taste|both [projectDir]   (see the end of this file)
 // It does two things and nothing else:
 //   1. sets the mode's blocked skills in <project>/.claude/settings.local.json
 //   2. replaces the mode block in <project>/CLAUDE.md with the mode's template
@@ -13,7 +14,8 @@ const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..
 const START = '<!-- DEVKIT-MODE:START -->';
 const END = '<!-- DEVKIT-MODE:END -->';
 
-const [mode, dirArg] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const [mode, dirArg] = argv[0] === 'ui' ? ['ui', argv[2]] : argv;
 const project = path.resolve(dirArg || process.cwd());
 const claudeMd = path.join(project, 'CLAUDE.md');
 const settingsPath = path.join(project, '.claude', 'settings.local.json');
@@ -28,8 +30,12 @@ if (mode === 'status') {
   console.log(`mode: ${currentMode() || 'none (this project has not picked a mode)'}`);
   process.exit(0);
 }
+if (mode === 'ui') {
+  ui(argv[1]);
+  process.exit(0);
+}
 if (mode !== 'hitl' && mode !== 'auto') {
-  console.error('usage: switch-mode.mjs hitl|auto|status [projectDir]');
+  console.error('usage: switch-mode.mjs hitl|auto|status [projectDir]  |  switch-mode.mjs ui impeccable|taste|both [projectDir]');
   process.exit(1);
 }
 
@@ -64,3 +70,43 @@ fs.writeFileSync(claudeMd, md);
 
 console.log(`mode: ${mode}`);
 console.log(`blocked skills: ${want.length}`);
+
+// The design skill for this project. impeccable is part of the core and stays installed, so
+// "taste" does not uninstall it: it blocks impeccable's skill here and turns its automatic
+// check off through impeccable's own per-project switch. Installing or removing taste-skill
+// itself is a `claude plugin` command, run by /mode.
+function ui(choice) {
+  if (!['impeccable', 'taste', 'both'].includes(choice)) {
+    console.error('usage: switch-mode.mjs ui impeccable|taste|both [projectDir]');
+    process.exit(1);
+  }
+  const RULE = 'Skill(impeccable:impeccable)';
+  const off = choice === 'taste';
+
+  const settings = fs.existsSync(settingsPath) ? JSON.parse(fs.readFileSync(settingsPath, 'utf8')) : {};
+  settings.permissions = settings.permissions || {};
+  const deny = (settings.permissions.deny || []).filter((r) => r !== RULE);
+  if (off) deny.push(RULE);
+  if (deny.length) settings.permissions.deny = deny; else delete settings.permissions.deny;
+  if (!Object.keys(settings.permissions).length) delete settings.permissions;
+  fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
+  fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + '\n');
+
+  const cfgPath = path.join(project, '.impeccable', 'config.json');
+  const cfg = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, 'utf8')) : {};
+  if (off) {
+    cfg.hook = { ...(cfg.hook || {}), enabled: false };
+  } else if (cfg.hook && cfg.hook.enabled === false) {
+    delete cfg.hook.enabled; // back to impeccable's default, which is on
+    if (!Object.keys(cfg.hook).length) delete cfg.hook;
+  }
+  if (Object.keys(cfg).length) {
+    fs.mkdirSync(path.dirname(cfgPath), { recursive: true });
+    fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n');
+  } else if (fs.existsSync(cfgPath)) {
+    fs.rmSync(cfgPath);
+  }
+  console.log(`design skill: ${choice}`);
+  console.log(`impeccable in this project: ${off ? 'skill blocked, automatic check off' : 'on'}`);
+}
+
