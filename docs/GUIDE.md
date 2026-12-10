@@ -132,7 +132,7 @@ Things to know about taste-skill before turning it on: while it is in use its fi
 - **gstack:** its plugin is only an installer; the real tool goes into global settings by its own script.
 - **icm-architect:** four bugs reproduced in its checking scripts, unfixed upstream. The devkit's own process template and superpowers' `writing-skills` replaced it. **agentless**, by the same author, was dropped with it.
 - **[claude-mem](https://github.com/thedotmack/claude-mem):** searchable memory of past sessions. It records all tool use, runs a background service, and has analytics on by default. On the machine this devkit was built on, uninstalling it left its background worker running and its data folder locked until the worker was stopped by hand, so it does not remove cleanly. The lessons file and Claude Code's built-in memory cover the need.
-- **pstack** (in cursor/plugins): a whole workflow of its own, with one entry skill, 22 playbooks and its own agents, built for Cursor with a Claude Code adapter. It would be a second engine beside superpowers. Read at its repository; not installed or tested.
+- **pstack** (in cursor/plugins): a whole workflow of its own, with 60 skills and 2 agents behind one entry skill and 22 playbooks, built for Cursor with a Claude Code adapter. It would be a second engine beside superpowers. Read at its repository; not installed or tested.
 - **andrej-karpathy-skills:** one rules file that does the same job as ponytail with less. One tool per job.
 - **shadcn's skill:** it downloads and runs the latest package every time it loads, so it cannot be pinned. shadcn's components work the normal way without it.
 - **BMAD-METHOD** and **ruflo:** a cast of role-playing agents, and an agent swarm. Both run against rule 1.
