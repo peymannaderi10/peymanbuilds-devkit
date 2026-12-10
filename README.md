@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.8-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.1.9-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -46,7 +46,7 @@ Setup installs the browser tool, checks for duplicate or conflicting installs, a
 
 To install for a single project instead of your whole machine, add `--scope project` to both commands.
 
-**Already in a Claude Code session?** Run the two install commands in another terminal, then type `/exit` and start a new session. The devkit's instructions and each project's lessons load when a session starts, so a session that was open before the install does not have them.
+Not sure which steps apply to you? [Quick start](#quick-start) lists them by situation.
 
 ## The two modes
 
@@ -86,48 +86,85 @@ The lock sees only the commands Claude runs in that project. It does not stop an
 
 ## Quick start
 
-Install and `/devkit:setup` are done once per machine. After that, each project needs one command.
+Find the line that matches where you are now, and follow that section.
 
-**A new project**
+| Where you are now | Go to |
+|---|---|
+| The devkit is not on this machine, and Claude Code is closed | [A](#a-first-time-on-this-machine) |
+| The devkit is not on this machine, and you are in a Claude Code session | [B](#b-first-time-from-inside-a-session) |
+| The devkit is installed, and you are starting a new project | [C](#c-a-new-project) |
+| The devkit is installed, and the project exists but has never used it | [D](#d-an-existing-project) |
+| You cloned a project that already uses the devkit | [E](#e-a-project-that-already-uses-the-devkit) |
+| The project has a mode, and you are coming back to it | [F](#f-coming-back-to-a-project) |
+| You want Claude to work without you | [G](#g-letting-it-run-unattended) |
 
-```
-mkdir my-project && cd my-project
-git init                 # and add a remote named origin
-claude
-/mode hitl
-```
+### A. First time on this machine
 
-`/mode` asks for the goal and whether the project uses anything shared or breakable, and creates the roadmap and lessons files. Then say what you want to build. Claude asks questions first, writes a plan, and waits for your approval. If the first thing is a screen, type `/mockup`.
+1. In a terminal:
+   ```bash
+   claude plugin marketplace add peymannaderi10/peymanbuilds-devkit
+   claude plugin install devkit@peymanbuilds
+   ```
+2. Start Claude Code in any folder: `claude`
+3. Type `/devkit:setup` and answer its questions. It runs once per machine.
+4. Continue with C, D or E for your project.
 
-**An existing project**
+### B. First time, from inside a session
 
-```
-cd my-project
-claude
-/mode hitl
-```
+1. Leave the session open and run the two install commands from A in another terminal.
+2. In the session, type `/exit`.
+3. Start a new session: `claude`. A session that was open before the install does not have the devkit's instructions.
+4. Type `/devkit:setup`, then continue with C, D or E.
 
-The first time, `/mode` looks at what is already in the project (settings, hooks, older instructions, copied skills, connectors) and tells you about anything that could get in the way. It changes none of it without asking, and drafts the roadmap from what is already built. If the project has no `CLAUDE.md` describing the code, run the built-in `/init` first.
+### C. A new project
 
-**Letting it run unattended**
+1. In a terminal:
+   ```bash
+   mkdir my-project && cd my-project
+   git init
+   claude
+   ```
+2. Type `/mode hitl`. It asks for the goal and whether the project uses anything shared or breakable, and creates `docs/ROADMAP.md` and `docs/LESSONS.md`.
+3. Say what you want to build. Claude asks questions first, writes a plan, and waits for your approval. If the first thing is a screen, type `/mockup`.
+4. Add a git remote named `origin` when you have one; the built-in security review compares against it.
 
-In a project that already has a mode, tests and a clear finish line:
+### D. An existing project
 
-```
-/mode auto
-```
+1. In a terminal, `cd` into the project and run `claude`.
+2. If the project has no `CLAUDE.md` describing the code, type `/init` first.
+3. Type `/mode hitl`. The first time, it looks at what is already there (settings, hooks, older instructions, copied skills, connectors) and tells you about anything that could get in the way. It changes none of it without asking. It also drafts the roadmap from what is already built, for you to correct.
+4. Say what you want to change.
 
-`/mode hitl` takes control back. Both take effect immediately, with no restart.
+### E. A project that already uses the devkit
 
-**As the project needs**
+Someone else set the project up, and its `CLAUDE.md`, roadmap and lessons came with the clone.
+
+1. If the devkit is not on your machine yet, do A first.
+2. In the project folder, run `claude`.
+3. Type `/mode hitl`. The mode's rules are shared through the repository, but each person's blocked skills are kept in their own `.claude/settings.local.json`, and this writes yours.
+
+### F. Coming back to a project
+
+1. In the project folder, run `claude`. The roadmap, the handoff and the lessons load themselves.
+2. Type `/mode status` to see the mode, the phase in progress and the next step.
+3. Carry on. Nothing else needs running.
+
+### G. Letting it run unattended
+
+The project needs a mode already, tests that run, no uncommitted changes, and a finish line you can check.
+
+1. Type `/mode auto`. It writes the goal, what "done" means and what you pre-approve into `docs/HANDOFF.md` with you, then starts.
+2. When you want control back, type `/mode hitl`. Both take effect immediately, with no restart.
+
+### As the project needs
 
 | Situation | Type |
 |---|---|
-| Where does this project stand? | `/mode status` |
 | It uses something that must take one job at a time | `/mode lock` |
 | It is a marketing or company website | `/mode ui taste` or `/mode ui both` |
 | It is built in something the devkit's skills do not cover | `/stack-scout project` |
 | The weekly reminder appeared | `/stack-scout` |
+| A new devkit version is out | `claude plugin update devkit@peymanbuilds`, then restart Claude Code |
 
 ## Commands
 
