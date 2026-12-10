@@ -1,5 +1,5 @@
 {
-  "description": "Loads the devkit's standing instructions and the weekly sweep reminder at session start.",
+  "description": "Loads the devkit's standing instructions, the weekly sweep reminder and the project's lessons file at session start, and gives the lessons to every agent Claude starts.",
   "hooks": {
     "SessionStart": [
       {
@@ -7,6 +7,16 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs\""
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/subagent-start.mjs\""
           }
         ]
       }

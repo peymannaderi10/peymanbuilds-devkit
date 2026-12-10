@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // SessionStart hook. Whatever this prints is added to the session's context.
 // It prints the devkit's standing instructions, and, when they apply, a
-// first-run note and the weekly sweep reminder. It writes nothing.
+// first-run note, the weekly sweep reminder and the project's lessons file. It writes nothing.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lessons } from './lessons.mjs';
 
 const root = process.env.CLAUDE_PLUGIN_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = process.env.CLAUDE_PLUGIN_DATA || '';
@@ -24,4 +25,6 @@ if (age >= DAYS) {
   const when = age === Infinity ? 'never run' : `last run ${Math.floor(age)} days ago`;
   out.push(`Devkit: the weekly stack sweep is due (${when}). Tell the user once, in one line, and offer to run /devkit:stack-scout in the background. Do not run it unasked.`);
 }
+const learned = lessons();
+if (learned) out.push(learned);
 console.log(out.join('\n\n'));

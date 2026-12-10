@@ -23,7 +23,7 @@ This file and `stack.json` describe the general method of development on this ma
 3. **One orchestrator per project at a time.** Two planning engines in one session give two sets of hooks, two state stores and two opinions about what to do next. Switch between them; never run both.
    Source: our own review, December 2026.
 
-4. **State lives on disk.** Plans, progress and decisions go in files, so a `/clear`, a compaction or a crash loses nothing. Each project keeps one `docs/ROADMAP.md` that shows the whole project and its current position on one screen.
+4. **State lives on disk.** Plans, progress and decisions go in files, so a `/clear`, a compaction or a crash loses nothing. So do mistakes: what went wrong and the rule that came of it go in the project's `docs/LESSONS.md`, plans are checked against it, every agent is given it, and a rule that a lock can enforce is enforced. A rule that is only written down says so. Each project keeps one `docs/ROADMAP.md` that shows the whole project and its current position on one screen.
 
 5. **Builders do not grade their own work.** A fresh subagent that did not write the code reviews it.
 

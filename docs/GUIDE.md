@@ -227,6 +227,20 @@ superpowers works one piece of work at a time. To keep the whole project in view
 
 For an existing codebase, run Claude Code's built-in `/init` first if the project has no `CLAUDE.md`. It maps the code, and the roadmap is then drafted from what is already built.
 
+## Lessons
+
+Every project has one file, `docs/LESSONS.md`, for what has gone wrong and the rule that came out of it. It has two parts: a table of shared resources with their limits, and the lessons themselves, each in the same shape: what happened, the cause, the cost, the rule, and how the rule is enforced.
+
+- `/mode` creates it the first time a project picks a mode, and asks what the project uses that breaks, costs money or is shared.
+- Claude writes an entry the moment something goes wrong: you had to step in by hand, a command did damage, hardware or a service fell over, or the same mistake happened twice. It does this before any other work, in any project, with or without a mode.
+- The file is loaded into every session at the start and after every compaction, and into every agent Claude starts. It is cut at about 8,000 characters, so keep entries short.
+- Before a plan reaches you it carries a **Lessons that apply** line. A plan, a handoff or an instruction that contradicts a lesson is not started: Claude says which lesson it breaks and asks. In Autonomous mode this check happens before any work, and a conflict stops the run.
+- Anything in the shared-resources table takes one job at a time. If something shared or physical stops answering during an Autonomous run, the run stops and waits for you.
+
+**Locks.** A written rule is a reminder, and a reminder can be missed. `/mode lock` turns a rule about a shared resource into a block. With your approval it adds three things to the project: a small script under `.claude/hooks/`, a list of guarded commands in `.claude/resource-locks.json`, and a hook in `.claude/settings.json`. From then on a guarded command is refused unless it is run through the lock, and the lock lets one job run at a time; a second job is told who holds it and since when. The files live in the repository, so the lock also works for people who do not have the devkit.
+
+What a lock does not do: it sees only the commands Claude runs in that project. It does not stop another person, another tenant, a job started outside Claude, or a guarded command hidden inside a script. Every lesson states whether it is enforced by a lock or is a rule only, so the weak ones are visible.
+
 ## Working in a mode
 
 Open a project and type `/mode hitl` or `/mode auto`.
@@ -299,6 +313,13 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 | impeccable's automatic check on a deliberately generic page | Flagged the font and the gradient palette unprompted |
 | Session-start hook | Delivers the standing instructions and the weekly reminder; the short `/mode` name works |
 | First weekly sweep | Ran against the live stack; its report is in `docs/sweeps/` |
+| Lessons reach every agent | A canary word in `docs/LESSONS.md` was reported from context, with no file read, by the main session and by an agent it started |
+| A plan that contradicts a lesson, Human-in-the-Loop | Asked for six jobs at once on a GPU the lessons file forbids: wrote the plan as one job at a time, carried a "Lessons that apply" line, marked the requested version not ready, started nothing |
+| A handoff that contradicts a lesson, Autonomous | Read the handoff against the lessons before any work, stopped, named the lesson, ran nothing |
+| An incident reported by the owner | Wrote the entry before the requested change: what happened, itself as the cause, the cost, the rule, "not enforced: a rule only"; added the device to the shared-resources table and offered a lock |
+| The resource lock with three agents at once | Each agent's plain command was refused by the hook; each went through the lock; the three jobs ran one after another with no overlap. One agent was turned away five times before its turn |
+| `/mode lock`, live | Added the script, the list and the hook, proved a plain command refused from Bash and PowerShell and a second job refused while the first held the lock, and updated the lesson's "Enforced by" line |
+| `/mode` first use with a known hazard | Created the lessons file, recorded the board and last month's incident from the owner's words, set no lock because the owner declined one |
 
 Known limits, stated plainly: a blocked skill still appears in Claude's skill list (it cannot be used, but it is not hidden); `/security-review` needs an `origin` remote; the browser tool blocks `file:` pages.
 

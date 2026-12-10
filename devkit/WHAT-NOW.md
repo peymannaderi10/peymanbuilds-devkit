@@ -67,4 +67,6 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 **Once a week:** run `/devkit:stack-scout` when the reminder appears, and approve or decline each proposal. Run it once now for the first sweep.
 
+**When something goes wrong:** Claude writes it into the project's `docs/LESSONS.md` (what happened, the cause, the cost, the rule) and checks every later plan against it. For something shared that must take one job at a time, such as a GPU machine or a test device, `/mode lock` turns the rule into a block.
+
 **Handy:** the commands can also be typed in full, as `/devkit:mode`, `/devkit:stack-scout` and `/devkit:setup`. `/mode status` shows the current mode and where the project stands on its roadmap (`docs/ROADMAP.md`).

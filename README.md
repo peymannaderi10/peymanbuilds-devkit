@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.2-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.1.3-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -69,6 +69,19 @@ Building a real screen and then finding you do not like it wastes a lot of work.
 4. Tell Claude you are done. Every comment comes back answered: done (green), done differently (blue), or not done with the reason (red).
 5. Repeat until you approve. The mockup then becomes the specification for the real build, in whatever stack the project uses.
 
+## Lessons that stick
+
+When something goes wrong (you have to step in by hand, a command does damage, a machine falls over), Claude writes it into the project's `docs/LESSONS.md` before doing anything else: what happened, the cause, the cost, the rule, and how the rule is enforced. The file is committed with the code, so it reaches every session, every teammate and every machine.
+
+Writing a lesson down is not enough on its own, so the devkit does four more things with it:
+
+- **It is loaded, not just available.** The lessons are put in front of Claude at the start of every session and after every compaction, and in front of every agent Claude starts.
+- **Plans are checked against it.** A plan or a handoff that contradicts a lesson is not started. Claude says which lesson it breaks and asks.
+- **Shared, breakable things have declared limits.** A GPU machine, a test device, a production database or a paid API is listed with its limit, and takes one job at a time unless you say otherwise.
+- **A rule can be turned into a lock.** `/mode lock` adds a small hook to the project that refuses a guarded command unless it goes through the lock, and the lock lets one job run at a time. Each lesson says whether it is enforced this way or is a rule only.
+
+The lock sees only the commands Claude runs in that project. It does not stop another person, another tenant, or a job started outside Claude.
+
 ## Quick start
 
 **A new project**
@@ -103,6 +116,7 @@ The first time, `/mode` looks at what is already in the project (settings, hooks
 | `/mode hitl` | Human-in-the-Loop: you approve each plan and each diff |
 | `/mode auto` | Autonomous: works to a checked finish line |
 | `/mode status` | Shows the current mode and where the project stands on its roadmap |
+| `/mode lock` | Puts a one-job-at-a-time lock on a shared resource, so a lesson is enforced and not only written down |
 | `/mockup` | Design a screen as a clickable mockup and review it with pinned comments |
 | `/devkit:setup` | First-time setup on a machine |
 | `/stack-scout` | The weekly sweep: new findings, tool changes, better replacements |
@@ -160,6 +174,8 @@ Everything here was run for real on 9 December 2026, on Windows, not read from d
 | Browser check, security review, UI check | Each caught the problem planted for it |
 | `/mockup`, live | Built a two-screen mockup with the comment tool on every page and no console errors; in the review round it did the sensible comment, declined the unreasonable one with its reason, and left the owner's comments file untouched |
 | The mockup comment tool, in a real browser | Pinned comments saved to disk; answers coloured the pins; stayed clickable above a maximum z-index panel, a modal dialog and a popover, with a comment saved from inside each |
+| Lessons, live | The lessons file reached the main session and an agent it started. A plan and an Autonomous handoff that each contradicted a lesson were both stopped before anything ran, with the lesson named. Told about a device it had frozen, Claude wrote the entry first, named itself as the cause, and marked the rule as not enforced |
+| The resource lock, live | Three agents started at once each had the plain command refused, went through the lock, and ran one after another with no overlap. `/mode lock` set the lock up in a project and proved it in the same session |
 
 Known limits, stated plainly:
 
@@ -168,6 +184,7 @@ Known limits, stated plainly:
 - A blocked skill still appears in Claude's skill list. It cannot be used, but it is not hidden.
 - The GSAP skills have known errors in a few ScrollTrigger and timeline details, unfixed upstream. Claude is told to check those against GSAP's current documentation.
 - The web UI and motion skills are for web projects. For another stack, `/stack-scout project` looks for skills that fit it.
+- A resource lock sees only the commands Claude runs in that project. It does not stop another person, a job started outside Claude, or a guarded command hidden inside a script. A job turned away by the lock retries until its turn comes; it is not queued.
 - Tested on Windows. macOS and Linux should work the same way but have not been run.
 
 ## Updating
