@@ -1,0 +1,307 @@
+# The devkit guide
+
+The full guide to the peymanbuilds devkit. For the short version, see the [README](../README.md).
+
+Two ways of working with Claude Code, one command to switch between them, and a weekly check that keeps the setup current.
+
+Every tool and command here was checked against its own repository on 9 December 2026.
+
+## The idea
+
+A project runs in one of two modes:
+
+| | **Human-in-the-Loop** | **Autonomous** |
+|---|---|---|
+| Use it when | the design is still open, the UI needs taste, or a mistake would be expensive | the goal is clear and checkable: a migration, a bug sweep, a well-specified feature |
+| You | approve each plan and each diff | approve the goal, then read the result |
+| Claude | plans, builds one phase, stops for you | works until the tests, browser checks and review all pass |
+| Engine | superpowers, with you at every gate | superpowers, with a finish-line gate that will not let the session end early |
+
+Both modes run on the same engine and the same supporting skills. Nothing useful is held back from either mode. What changes is who is at the gates: you, or a gated checklist that must be complete before the session can end. `/mode hitl` and `/mode auto` switch at any point, mid-session included, and the work carries across.
+
+Once a week, `/stack-scout` researches new findings and better tools and proposes updates, so the setup keeps improving.
+
+## Design rules
+
+These decided what is in the stack. The full list, with sources, is in [`devkit/PRINCIPLES.md`](../devkit/PRINCIPLES.md), and the weekly sweep keeps it current. Every decision so far is in [`devkit/SCOUT-LOG.md`](../devkit/SCOUT-LOG.md).
+
+1. **Skills, not specialised agents.** Anthropic's finding ("Don't Build Agents, Build Skills Instead") is that one general agent loading skill folders on demand does better than a cast of purpose-built agents. Everything below is a skill or a small plugin. Persona frameworks and agent swarms are left out for this reason.
+2. **One orchestrator.** One engine runs the work in both modes. Two planning systems in one session means two sets of hooks and two sets of instructions.
+3. **State on disk.** A crash or a `/clear` loses nothing. Every project keeps one roadmap file that shows where it stands.
+4. **Builders do not review their own work.**
+5. **Few hooks.** A hook is code that runs on every turn without asking.
+6. **Prefer what Claude Code already does.**
+7. **No caveats.** A tool that cannot be installed, switched off and removed cleanly is replaced, not excused. The weekly sweep tests every candidate that way before proposing it.
+
+## The stack
+
+### Always on
+
+| Job | Tool | Why |
+|---|---|---|
+| Keep code small | [ponytail](https://github.com/DietrichGebert/ponytail) | Stops over-engineering. `/ponytail-review` checks a diff for it. |
+| UI quality | [impeccable](https://github.com/pbakaus/impeccable) | Catches generic-looking UI as files are edited. `/impeccable critique`, `polish`, `audit`. |
+| Browser checks | [playwright-cli](https://github.com/microsoft/playwright-cli) | Drives a real browser from the shell: opens pages from your local dev server, clicks through flows, reads console errors and failed requests, takes screenshots. Uses far less context than a browser MCP server. |
+
+### The engine, in both modes
+
+| Job | Tool | Why |
+|---|---|---|
+| Engine | [superpowers](https://github.com/obra/superpowers) | Asks questions until the design is clear, writes a plan, builds in a git worktree with tests first, and has a fresh subagent review the result. |
+
+### Supporting skills, in both modes
+
+| Job | Tool | Why |
+|---|---|---|
+| Sharpening and research | [mattpocock/skills](https://github.com/mattpocock/skills) | `/grill-me` and `/grill-with-docs` question a plan until it holds up. `research` answers questions from primary sources. `domain-modeling` and `codebase-design` help with naming and module design. `prototype` builds a throwaway to settle a design question. `writing-for-agents` guides the wording of any skill, `CLAUDE.md` or `AGENTS.md`. |
+
+Two tools doing the same job is a collision, so `/mode` blocks the few skills in this pack that duplicate the engine: its own test-first, bug-diagnosis and code-review skills. In Autonomous mode it also blocks `grilling`, because that skill stops to interview you. Everything else in the pack is available in both modes.
+
+### What Autonomous adds
+
+| Job | Tool | Why |
+|---|---|---|
+| The finish line | [planning-with-files](https://github.com/OthmanAdi/planning-with-files) | A gated plan whose phases are the six gates: built, tests, browser, review, security, recorded. If Claude tries to end the session with a gate open, it is sent back to finish. |
+
+Build progress itself is tracked by superpowers, in one place. The gated plan holds only the finish line, so there are not two plans to keep in step.
+
+In Human-in-the-Loop this gate is off, because there you are the gate: Claude must be able to stop and wait for your approval.
+
+### Building know-how as files, not agents
+
+No extra tool is needed for this. Both parts come with the devkit.
+
+| You want to capture | Use | What you get |
+|---|---|---|
+| One piece of know-how: a procedure, a checklist, a house style | superpowers' `writing-skills`, with `writing-for-agents` for the wording | A skill folder, tested against a fresh subagent before you rely on it |
+| A job with several steps or "roles" | The devkit's `PROCESS.md` template | A folder with a one-screen map and numbered stages. Each stage has its instructions, its output folder, and a `check.md` whose first line is `pass` or `fail`. Status is whatever is on disk |
+
+### Security checks
+
+Three levels. The first is built in and used in both modes. The other two are optional; pick the one that matches how you pay for AI.
+
+| Level | Tool | Runs on | What it does |
+|---|---|---|---|
+| Every change | `/security-review` (built into Claude Code) | Your Claude login. Nothing to install | Reads your pending changes for vulnerabilities. Works on any code in any language. It does not attack anything. It needs an `origin` remote to compare against; in a repository without one, Claude reviews the diff by hand |
+| Proof by exploit | [Shannon](https://github.com/KeygraphHQ/shannon) | Your Claude Pro or Max subscription, or an API key | Reads the source, then attacks the running app and reports only what it could exploit. Web apps and APIs. Needs the source code, Docker and Node.js 22+. On Windows it needs WSL2. A run takes about 1 to 1.5 hours |
+| Proof by exploit | [Strix](https://github.com/usestrix/strix) | A separate pay-per-use API key | The same idea, and it can also test from outside without the source. Web apps, APIs, codebases and cloud configuration. Needs Docker |
+
+**Shannon or Strix?** Both prove a vulnerability by exploiting it. The differences:
+
+| | Shannon | Strix |
+|---|---|---|
+| Cost | Included in a Claude Pro or Max subscription | Extra: pay per use through an API key. Set a ceiling with `--max-budget` |
+| Needs your source code | Yes | No. It can also test a running app from outside, the way an attacker would |
+| What it covers | Injection, XSS, SSRF, broken login and broken permissions | Those, plus business-logic flaws, client-side attacks, API-specific checks, and cloud and infrastructure misconfiguration |
+| Windows | Only under WSL2 | Runs directly |
+| Limits on a run | Your subscription allowance; Anthropic's safety checks can stop it | Your budget |
+
+Start with Shannon if you already pay for Claude and have the source code. Pay for Strix when you need what Shannon does not do: testing without the source, the wider list of checks, cloud configuration, or running on Windows without WSL2.
+
+Shannon and Strix are for **web applications and APIs**. Neither one's documentation claims mobile apps, desktop apps, command-line tools, libraries or games, so for those use `/security-review`. Neither states which programming languages it supports.
+
+### Optional
+
+| Tool | Add it when |
+|---|---|
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) | you are building a new marketing or company site from nothing. Use it or impeccable on a project, not both. |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | you want searchable memory of past sessions beyond Claude Code's built-in memory. It records all tool use, runs a background service, and sends anonymous usage analytics unless you run `npx claude-mem telemetry disable`. |
+| [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | you want a lighter alternative to ponytail: one 65-line rules file, no hooks. Use one or the other. |
+
+### Left out, and why
+
+- **BMAD-METHOD** and **ruflo**: a cast of role-playing agents, and an agent swarm. Both run against rule 1. Reach for ruflo only for work that really is dozens of independent jobs.
+- **A second engine "on top"**: no. One engine, two modes.
+- **Any large always-on bundle** of agents, hooks and commands: it overlaps with the engine. Switch it off in projects that use this devkit.
+
+## Install
+
+**What you need first:** a recent Claude Code, Node.js and git. Docker is needed only for the optional exploit scans.
+
+Two commands:
+
+```
+claude plugin marketplace add peymannaderi10/peymanbuilds-devkit
+claude plugin install devkit@peymanbuilds
+```
+
+That installs the devkit and the five plugins it depends on, each pinned to the exact version that was tested. Add `--scope project` to both commands to install for one project only; teammates who clone the repository are then offered the same plugins.
+
+Then start Claude Code and type `/devkit:setup`. It installs the browser tool, checks for duplicate or conflicting installs, offers the optional security tools, and finishes by telling you exactly what to type next. It shows what it will do and waits for your yes before changing anything.
+
+**Each project should have a git remote named `origin`** (for example on GitHub). The built-in `/security-review` compares your changes against it and will not load without one. Without a remote the modes still work, and Claude reviews the changes by hand, but the built-in reviewer is the better check.
+
+**Updates.** The third-party plugins do not update on their own. When the weekly sweep finds a newer version worth having and the maintainer approves it, the pin in this repository changes and a new devkit version is released. `claude plugin update devkit@peymanbuilds` then brings you up to date.
+
+## Quick start
+
+Do the install above once. After that, every project starts the same way. The commands can be typed short, as below, or in full as `/devkit:mode`, `/devkit:stack-scout` and `/devkit:setup`.
+
+**Set ponytail once**
+
+Ponytail is the strip above the prompt. It keeps code small. Set it like this and leave it:
+
+1. Click **Details** on the right of the strip. It opens the full view.
+2. In the row `off lite full ultra`, click **full**. The brackets `[ ]` show which one is active.
+3. Click **Compact** to fold the strip back to one line.
+
+Each click on a level sends a message to Claude and uses a turn, so pick once and leave it.
+
+What the other controls do, if you want to change something later:
+
+| Control | What it does |
+|---|---|
+| `off` | Ponytail does nothing |
+| `lite` | Builds what you asked and mentions a smaller option in one line |
+| `full` | Recommended. Always takes the smallest change that fully solves the task |
+| `ultra` | Also pushes back on parts of the request that are not needed. For badly bloated code |
+| **Review** | Checks your current changes for bugs, security problems, missing tests and code to cut. Use it before you approve or merge |
+| **Audit** | The same check across the whole repository. Occasional health check |
+| **Board** | Opens a local page with cost, time and tokens across your projects |
+| **Copy** | Copies the current task as Markdown |
+| **Details** / **Compact** | Open or fold the strip |
+| `/ponytail band` | Hide or show the strip. Ponytail keeps working either way |
+
+The numbers on the strip (cost, tokens, agent time, tests) are information only. They stay on your machine.
+
+**The other tools**
+
+Ponytail is the only tool with a setting to choose. The rest work as installed. A few have a one-time step, per project, when you first use them:
+
+| Tool | One-time step | When |
+|---|---|---|
+| impeccable | `/impeccable init` | Once in any project with a user interface. It learns who the product is for |
+| Matt Pocock's skills | none. **Do not run `/setup-matt-pocock-skills`** | That command sets up his own spec, ticket and build workflow, which does the same job as the engine. Running both gives a project two planning systems. This devkit uses only `/grill-me` and `/grill-with-docs` from his pack, and they need no setup. Run his setup only if you have decided to use his workflow instead of this one in that project |
+| `/security-review` | none | Built in. Run it before merging; it checks your changes for vulnerabilities |
+| Strix | set `STRIX_LLM` and `LLM_API_KEY`, and have Docker running | Only if you want exploit-proof scans paid by API key |
+| Shannon | Docker, Node.js 22+, WSL2 on Windows; `claude setup-token` into `SHANNON_AI_API_KEY` | Only if you want exploit-proof scans on your Claude subscription. Use it or Strix, not both |
+| superpowers, planning-with-files, playwright-cli | none | |
+
+**A new project**
+
+1. Create the folder, run `git init`, add a remote named `origin`, and open Claude Code in it.
+2. Type `/mode hitl`.
+3. Say what you want to build. Claude asks questions first, then writes a plan.
+4. Approve the plan. Claude builds it step by step and stops for you at each checkpoint.
+
+**An existing project**
+
+1. Open Claude Code in the project.
+2. If the repository carries its own copies of skills, agents, commands or hooks, move them out first. Shared tooling lives in the global setup only.
+3. Type `/mode hitl`.
+4. If the project has no `CLAUDE.md`, type `/init` so Claude maps the code first.
+5. Say what you want to change. Claude reads the code, asks questions, then writes a plan for you to approve.
+6. If the project's `CLAUDE.md` describes an older way of working, trim it to facts about the project. The mode section now says how work is run.
+
+**Either kind, when the goal is clear and testable**
+
+1. Type `/mode auto`. It writes the goal and what "done" means into `docs/HANDOFF.md` with you.
+2. Let it work.
+3. Type `/mode hitl` to take control back.
+
+**Every week:** run `/stack-scout` when the reminder appears, and approve or decline each proposal.
+
+## The roadmap
+
+superpowers works one piece of work at a time. To keep the whole project in view, every project has one file, `docs/ROADMAP.md`: the goal, the milestones, the phases inside each, and the status of every phase, with links to that phase's spec and plan. It fits on one screen.
+
+- `/mode` creates it the first time a project picks a mode.
+- Claude reads it at the start of every session and updates it whenever a phase starts, goes to review, or finishes.
+- `/mode status` tells you the current milestone, the phase in progress and the next step.
+- Adding or reordering phases is your decision. Claude proposes; it does not add them.
+
+For an existing codebase, run Claude Code's built-in `/init` first if the project has no `CLAUDE.md`. It maps the code, and the roadmap is then drafted from what is already built.
+
+## Working in a mode
+
+Open a project and type `/mode hitl` or `/mode auto`.
+
+**Human-in-the-Loop**
+
+1. Say what you want. Claude starts with questions (`brainstorming`) until the design is clear.
+2. `/grill-me` on anything non-trivial before planning it.
+3. Claude writes a plan. **You approve it.**
+4. It builds on a branch, tests first, and stops at each checkpoint. A fresh subagent reviews the result. **You approve it** before anything is merged.
+
+**Autonomous**
+
+1. `docs/HANDOFF.md` states the goal, what "done" means, the budget and what is pre-approved. `/mode auto` writes it with you.
+2. Claude does not interview you. It writes a plan, builds on a branch in a worktree, tests first, with subagents doing the building.
+3. It sets up a gated checklist of six gates and cannot end the session until all are closed: built, tests pass, browser flows clean, a fresh subagent has reviewed the diff, `/security-review` has run, and the roadmap and handoff are updated.
+4. It leaves the work on its branch. If you pre-approved it, it pushes the branch and opens a pull request. It never merges.
+5. It stops to ask only for money beyond the budget, a push or merge to the main branch, deleting data or touching production, a missing secret, or a goal that turns out to be wrong. Everything else it decides, and lists in the handoff under "decisions made alone".
+
+Use Claude Code's auto mode or a permission allowlist for unattended runs. Do not use `--dangerously-skip-permissions` outside a container.
+
+## Switching mid-project
+
+`/mode auto` or `/mode hitl`, at any point, including the middle of a session. It does two things:
+
+1. Writes `docs/HANDOFF.md`: goal, done, in progress, next, decisions. The next session starts from this file.
+2. Runs a small script that sets the mode's blocked skills in `.claude/settings.local.json` and replaces the mode section of the project's `CLAUDE.md`. Nothing else in either file is touched.
+
+Every plugin stays on in both modes, so nothing has to be reloaded and the switch takes effect straight away.
+
+Specs, plans and plan folders are never deleted. Switching back finds them where they were. `/mode status` shows the current mode.
+
+The first time a project picks a mode, `/mode` looks at what is already in the project: existing Claude settings and hooks, older workflow instructions, copies of skills or agents in the repository, and connectors. It changes none of it on its own. For anything that could get in the way, it tells you what it found and what could go wrong, and asks whether to keep, change or remove it. It also checks that the folder is a git repository and that the tests can be run, creates the roadmap file, offers `/impeccable init` for projects with a user interface, and finishes by telling you the exact command to type next.
+
+`.claude/settings.local.json` is personal and is not committed, so each engineer on a shared repository picks their own mode.
+
+## The weekly sweep
+
+`/stack-scout` asks one question: knowing what is known this week, would we still set things up this way?
+
+It checks three things:
+
+- **Methods.** New findings from Anthropic's engineering posts and the Claude Code docs and release notes, compared against the design rules. This is how "skills, not agents" got in.
+- **The stack.** Each tool's releases since last time: renamed commands, new hooks, security problems, signs it has been abandoned.
+- **Challengers.** Whether anything now does a job better. A new tool has to replace something or fix something; popularity is not a reason. Every candidate is installed, switched off and uninstalled in a throwaway setup first, and one that fails is not proposed.
+
+If a tool in the stack breaks, the sweep proposes its replacement as urgent; it never writes a workaround.
+
+It writes a one-page report and proposes changes. It installs and changes nothing until you approve, and you approve or decline each change separately. Claude never changes the stack on its own, mid-project included. The sweep is about the general method of development, not the project that happens to be open. "No changes" is the normal result.
+
+A session-start reminder raises it when seven days have passed. Approved changes are made in this repository: the stack list, the design rules, the mode templates, and the pinned version of each plugin. A new devkit version then carries them to everyone who has it installed. If you do not maintain the repository, the sweep offers to open an issue here with what you approved.
+
+## What was tested
+
+Everything below was run for real on 9 December 2026, on Windows, not read from documentation.
+
+| What | Result |
+|---|---|
+| The two-command install, in a throwaway setup | One command added the marketplace; one installed the devkit and all five pinned plugins at the tested versions. Uninstall left nothing behind |
+| `/devkit:setup`, live | Checked versions, duplicates and conflicts, confirmed the browser tool, ran the mode switch test, changed nothing it was not asked to |
+| Switching mode inside one session | A skill that loaded before `/mode auto` was blocked straight after it, with no reload |
+| Human-in-the-Loop, live | Asked for a change: it questioned and proposed a design, wrote no code. After approval: wrote the spec and plan, updated the roadmap, stopped for plan approval |
+| Autonomous, live, local repository | Finished in 4 minutes with no questions: plan, worktree, test-first build by a subagent, all six gates, roadmap and handoff updated, main branch untouched |
+| Autonomous, live, GitHub repository with a pull request pre-approved | Finished in 3 minutes: pushed its branch, opened the pull request, did not merge |
+| The finish-line gate | Claude tried to end a session with a gate open; it was sent back, finished the work, and was then released |
+| Blocking one skill inside an enabled plugin | Blocked, with the rest of the plugin still available |
+| `/mode` on a project with a conflicting hook, a deny rule, old instructions and a local skill | Found all four, said what each could break, changed none of them, set the mode |
+| Browser check | Loaded a page, clicked, caught a console error and a failed request, saved a screenshot |
+| `/security-review` on a change with two planted vulnerabilities | Found both |
+| impeccable's automatic check on a deliberately generic page | Flagged the font and the gradient palette unprompted |
+| Session-start hook | Delivers the standing instructions and the weekly reminder; the short `/mode` name works |
+| First weekly sweep | Ran against the live stack; its report is in `docs/sweeps/` |
+
+Known limits, stated plainly: a blocked skill still appears in Claude's skill list (it cannot be used, but it is not hidden); `/security-review` needs an `origin` remote; the browser tool blocks `file:` pages.
+
+## Removing it
+
+```
+claude plugin uninstall devkit@peymanbuilds
+claude plugin marketplace remove peymanbuilds
+```
+
+Uninstalling the devkit leaves the five plugins it brought in. `claude plugin prune` removes them if nothing else needs them.
+
+In each project that picked a mode, remove the block between `DEVKIT-MODE:START` and `DEVKIT-MODE:END` from its `CLAUDE.md`, and the `Skill(...)` deny rules from `.claude/settings.local.json`.
+
+## Cautions
+
+- **Plugin updates can change hooks,** and hooks run without asking. Update after a sweep, not automatically.
+- **Strix and Shannon run real attacks** and change the target's data. Point them only at a local or staging copy of a system you own, or have written permission to test. Never production.
+- **Strix** needs its own LLM key and spends money: always pass `--max-budget`. Its `strix cloud` commands upload source code; do not use them on private code without deciding to.
+- **Shannon on a Claude subscription** uses a lot of your allowance in one run, and Anthropic's safety checks can stop a scan part way; run it with `--validate-model` first. Check that Anthropic's terms allow using your subscription this way before you rely on it. Its licence is AGPL-3.0, and outside-only testing is a paid feature.
+- **Autonomous mode is only as good as its finish line.** If "done" cannot be checked by a test or a browser flow, stay in Human-in-the-Loop.
