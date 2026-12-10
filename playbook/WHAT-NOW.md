@@ -1,0 +1,63 @@
+## You're set up. What to do now
+
+**First, restart.** Type `/exit`, close this terminal, open a new one, and run `claude`. New command-line tools only load in a fresh session. `/clear` is not enough.
+
+**Set ponytail once**
+
+Ponytail is the strip above the prompt. It keeps code small. Set it like this and leave it:
+
+1. Click **Details** on the right of the strip. It opens the full view.
+2. In the row `off lite full ultra`, click **full**. The brackets `[ ]` show which one is active.
+3. Click **Compact** to fold the strip back to one line.
+
+Each click on a level sends a message to Claude and uses a turn, so pick once and leave it.
+
+What the other controls do, if you want to change something later:
+
+| Control | What it does |
+|---|---|
+| `off` | Ponytail does nothing |
+| `lite` | Builds what you asked and mentions a smaller option in one line |
+| `full` | Recommended. Always takes the smallest change that fully solves the task |
+| `ultra` | Also pushes back on parts of the request that are not needed. For badly bloated code |
+| **Review** | Checks your current changes for bugs, security problems, missing tests and code to cut. Use it before you approve or merge |
+| **Audit** | The same check across the whole repository. Occasional health check |
+| **Board** | Opens a local page with cost, time and tokens across your projects |
+| **Copy** | Copies the current task as Markdown |
+| **Details** / **Compact** | Open or fold the strip |
+| `/ponytail band` | Hide or show the strip. Ponytail keeps working either way |
+
+The numbers on the strip (cost, tokens, agent time, tests) are information only. They stay on your machine.
+
+**The other tools**
+
+Ponytail is the only tool with a setting to choose. The rest work as installed. A few have a one-time step, per project, when you first use them:
+
+| Tool | One-time step | When |
+|---|---|---|
+| impeccable | `/impeccable init` | Once in any project with a user interface. It learns who the product is for |
+| Matt Pocock's skills | none. **Do not run `/setup-matt-pocock-skills`** | That command sets up his own spec, ticket and build workflow, which does the same job as the engine. Running both gives a project two planning systems. This playbook uses only `/grill-me` and `/grill-with-docs` from his pack, and they need no setup. Run his setup only if you have decided to use his workflow instead of this one in that project |
+| `/security-review` | none | Built in. Run it before merging; it checks your changes for vulnerabilities. It needs an `origin` remote; in a repository without one, Claude reviews the diff by hand instead |
+| Strix | set `STRIX_LLM` and `LLM_API_KEY`, and have Docker running | Only if you want exploit-proof scans paid by API key |
+| Shannon | Docker, Node.js 22+, WSL2 on Windows; `claude setup-token` into `SHANNON_AI_API_KEY` | Only if you want exploit-proof scans on your Claude subscription. Use it or Strix, not both |
+| superpowers, planning-with-files | none | |
+| playwright-cli | none | It opens pages from a local dev server; it blocks `file:` pages |
+
+**Starting a new project**
+1. Make the folder, run `git init` in it, add a remote named `origin` (the built-in security review needs one), and run `claude` there.
+2. `/mode hitl`
+3. Say what you want to build. Claude asks questions first, then writes a plan for you to approve.
+
+**Picking up an existing project**
+1. Run `claude` in the project folder.
+2. `/mode hitl`
+3. If the project has no `CLAUDE.md`, type `/init` so Claude maps the code first.
+4. Say what you want to change. Claude reads the code, asks questions, then writes a plan for you to approve.
+
+**Letting it work on its own** (only when the goal is clear and can be tested)
+1. `/mode auto`
+2. `/mode hitl` when you want control back.
+
+**Once a week:** run `/playbook:stack-scout` when the reminder appears, and approve or decline each proposal. Run it once now for the first sweep.
+
+**Handy:** the commands can also be typed in full, as `/playbook:mode`, `/playbook:stack-scout` and `/playbook:setup`. `/mode status` shows the current mode and where the project stands on its roadmap (`docs/ROADMAP.md`).

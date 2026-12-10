@@ -1,0 +1,33 @@
+{
+  "verified": "2026-12-09",
+  "marketplace": "peymanbuilds",
+  "plugins": [
+    "playbook",
+    "superpowers",
+    "mattpocock-skills",
+    "planning-with-files",
+    "ponytail",
+    "impeccable"
+  ],
+  "blocked_skills": {
+    "always": [
+      "mattpocock-skills:tdd",
+      "mattpocock-skills:diagnosing-bugs",
+      "mattpocock-skills:code-review"
+    ],
+    "hitl": [],
+    "auto": [
+      "mattpocock-skills:grilling"
+    ]
+  },
+  "cli": {
+    "playwright-cli": "npm install -g @playwright/cli@latest",
+    "strix": "strix --update"
+  },
+  "watch": [
+    "Shannon (KeygraphHQ/shannon)",
+    "claude-mem",
+    "taste-skill",
+    "andrej-karpathy-skills"
+  ]
+}

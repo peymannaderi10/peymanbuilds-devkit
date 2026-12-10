@@ -1,0 +1,19 @@
+{
+  "name": "playbook",
+  "version": "1.0.0",
+  "description": "Two tested ways of working with Claude Code (Human-in-the-Loop and Autonomous), /mode to switch, a roadmap convention, and a weekly sweep that proposes improvements for your approval.",
+  "author": {
+    "name": "peymanbuilds",
+    "url": "https://github.com/peymannaderi10"
+  },
+  "homepage": "https://github.com/peymannaderi10/peymanbuilds-playbook",
+  "repository": "https://github.com/peymannaderi10/peymanbuilds-playbook",
+  "license": "MIT",
+  "dependencies": [
+    "superpowers",
+    "mattpocock-skills",
+    "planning-with-files",
+    "ponytail",
+    "impeccable"
+  ]
+}

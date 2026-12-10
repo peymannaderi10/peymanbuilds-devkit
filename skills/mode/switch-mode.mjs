@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+// Switches a project between the playbook's two modes.
+//   node switch-mode.mjs hitl|auto|status [projectDir]
+// It does two things and nothing else:
+//   1. sets the mode's blocked skills in <project>/.claude/settings.local.json
+//   2. replaces the mode block in <project>/CLAUDE.md with the mode's template
+// Every plugin stays on in both modes, so nothing needs reloading.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'playbook');
+const START = '<!-- PLAYBOOK-MODE:START -->';
+const END = '<!-- PLAYBOOK-MODE:END -->';
+
+const [mode, dirArg] = process.argv.slice(2);
+const project = path.resolve(dirArg || process.cwd());
+const claudeMd = path.join(project, 'CLAUDE.md');
+const settingsPath = path.join(project, '.claude', 'settings.local.json');
+
+function currentMode() {
+  if (!fs.existsSync(claudeMd)) return null;
+  const m = fs.readFileSync(claudeMd, 'utf8').match(/PLAYBOOK-MODE:START -->\s*<!-- mode: (\w+) -->/);
+  return m ? m[1] : null;
+}
+
+if (mode === 'status') {
+  console.log(`mode: ${currentMode() || 'none (this project has not picked a mode)'}`);
+  process.exit(0);
+}
+if (mode !== 'hitl' && mode !== 'auto') {
+  console.error('usage: switch-mode.mjs hitl|auto|status [projectDir]');
+  process.exit(1);
+}
+
+const stack = JSON.parse(fs.readFileSync(path.join(KIT, 'stack.json'), 'utf8'));
+const template = fs.readFileSync(path.join(KIT, 'templates', `mode-${mode}.md`), 'utf8').trim();
+
+// 1. blocked skills: the ones another tool in the stack already does, and in auto
+//    the ones that would stop to interview the user. Rules that are not ours stay.
+let settings = {};
+if (fs.existsSync(settingsPath)) {
+  settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8')); // a broken file stops here, unchanged
+}
+const blocked = stack.blocked_skills || {};
+const rule = (n) => `Skill(${n})`;
+const ours = new Set([...(blocked.always || []), ...(blocked.hitl || []), ...(blocked.auto || [])].map(rule));
+const want = [...(blocked.always || []), ...(blocked[mode] || [])].map(rule);
+settings.permissions = settings.permissions || {};
+settings.permissions.deny = [...(settings.permissions.deny || []).filter((r) => !ours.has(r)), ...want];
+if (!settings.permissions.deny.length) delete settings.permissions.deny;
+if (!Object.keys(settings.permissions).length) delete settings.permissions;
+fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
+fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + '\n');
+
+// 2. CLAUDE.md: swap the marked block, keep everything outside it
+const block = `${START}\n<!-- mode: ${mode} -->\n${template}\n${END}`;
+let md = fs.existsSync(claudeMd) ? fs.readFileSync(claudeMd, 'utf8') : '# Project rules\n';
+const s = md.indexOf(START);
+const e = md.indexOf(END);
+if (s !== -1 && e > s) md = md.slice(0, s) + block + md.slice(e + END.length);
+else md = md.trimEnd() + '\n\n' + block + '\n';
+fs.writeFileSync(claudeMd, md);
+
+console.log(`mode: ${mode}`);
+console.log(`blocked skills: ${want.length}`);

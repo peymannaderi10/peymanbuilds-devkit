@@ -1,0 +1,75 @@
+{
+  "name": "peymanbuilds",
+  "owner": {
+    "name": "peymanbuilds",
+    "url": "https://github.com/peymannaderi10"
+  },
+  "metadata": {
+    "description": "An engineering playbook for Claude Code: two modes, one command to switch, and a weekly sweep that keeps the stack current. The third-party plugins it relies on are listed here pinned to the exact commits that were tested."
+  },
+  "plugins": [
+    {
+      "name": "playbook",
+      "source": "./",
+      "description": "Human-in-the-Loop and Autonomous modes for Claude Code, /mode to switch between them, a roadmap convention, and a weekly research sweep. Installs the tested stack it depends on.",
+      "category": "development",
+      "homepage": "https://github.com/peymannaderi10/peymanbuilds-playbook"
+    },
+    {
+      "name": "superpowers",
+      "description": "The workflow engine: questions, written plan, worktree, tests first, subagent build, fresh review. Pinned.",
+      "category": "development",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/superpowers.git",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "homepage": "https://github.com/obra/superpowers"
+    },
+    {
+      "name": "mattpocock-skills",
+      "description": "Grilling, research, domain modelling, writing for agents. Pinned.",
+      "category": "development",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/mattpocock/skills.git",
+        "sha": "49dd158d1076134a641b33efb035946536778336"
+      },
+      "homepage": "https://github.com/mattpocock/skills"
+    },
+    {
+      "name": "planning-with-files",
+      "description": "The finish-line gate for Autonomous mode. Pinned.",
+      "category": "development",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/OthmanAdi/planning-with-files.git",
+        "sha": "e400c9c974a2c955d3b50ec00e3b5025ecd670ec"
+      },
+      "homepage": "https://github.com/OthmanAdi/planning-with-files"
+    },
+    {
+      "name": "ponytail",
+      "description": "Keeps code small. Pinned.",
+      "category": "development",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/DietrichGebert/ponytail.git",
+        "sha": "386199a97450e45314772049c268b9a7f1312380"
+      },
+      "homepage": "https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "name": "impeccable",
+      "description": "UI quality checks. Pinned.",
+      "category": "design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": "plugin",
+        "sha": "6b31da1dc1b88259f599e00dd33099cf17b0dda2"
+      },
+      "homepage": "https://github.com/pbakaus/impeccable"
+    }
+  ]
+}
