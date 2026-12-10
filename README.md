@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.7-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.1.8-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -46,6 +46,8 @@ Setup installs the browser tool, checks for duplicate or conflicting installs, a
 
 To install for a single project instead of your whole machine, add `--scope project` to both commands.
 
+**Already in a Claude Code session?** Run the two install commands in another terminal, then type `/exit` and start a new session. The devkit's instructions and each project's lessons load when a session starts, so a session that was open before the install does not have them.
+
 ## The two modes
 
 | | **Human-in-the-Loop** | **Autonomous** |
@@ -84,30 +86,48 @@ The lock sees only the commands Claude runs in that project. It does not stop an
 
 ## Quick start
 
+Install and `/devkit:setup` are done once per machine. After that, each project needs one command.
+
 **A new project**
 
 ```
+mkdir my-project && cd my-project
 git init                 # and add a remote named origin
 claude
 /mode hitl
 ```
 
-Then say what you want to build. Claude asks questions first, writes a plan, and waits for your approval.
+`/mode` asks for the goal and whether the project uses anything shared or breakable, and creates the roadmap and lessons files. Then say what you want to build. Claude asks questions first, writes a plan, and waits for your approval. If the first thing is a screen, type `/mockup`.
 
 **An existing project**
 
 ```
+cd my-project
 claude
 /mode hitl
 ```
 
-The first time, `/mode` looks at what is already in the project (settings, hooks, older instructions, copied skills) and tells you about anything that could get in the way. It changes none of it without asking.
+The first time, `/mode` looks at what is already in the project (settings, hooks, older instructions, copied skills, connectors) and tells you about anything that could get in the way. It changes none of it without asking, and drafts the roadmap from what is already built. If the project has no `CLAUDE.md` describing the code, run the built-in `/init` first.
 
-**When the goal is clear and testable**
+**Letting it run unattended**
+
+In a project that already has a mode, tests and a clear finish line:
 
 ```
 /mode auto
 ```
+
+`/mode hitl` takes control back. Both take effect immediately, with no restart.
+
+**As the project needs**
+
+| Situation | Type |
+|---|---|
+| Where does this project stand? | `/mode status` |
+| It uses something that must take one job at a time | `/mode lock` |
+| It is a marketing or company website | `/mode ui taste` or `/mode ui both` |
+| It is built in something the devkit's skills do not cover | `/stack-scout project` |
+| The weekly reminder appeared | `/stack-scout` |
 
 ## Commands
 
