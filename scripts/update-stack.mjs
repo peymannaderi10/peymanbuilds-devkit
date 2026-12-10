@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Brings this machine up to the versions the playbook currently pins.
-// Third-party plugins are pinned to exact commits in the playbook's marketplace,
+// Brings this machine up to the versions the devkit currently pins.
+// Third-party plugins are pinned to exact commits in the devkit's marketplace,
 // so this never pulls anything the maintainer has not approved.
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const stack = JSON.parse(fs.readFileSync(path.join(root, 'playbook', 'stack.json'), 'utf8'));
+const stack = JSON.parse(fs.readFileSync(path.join(root, 'devkit', 'stack.json'), 'utf8'));
 const failed = [];
 function run(cmd) {
   console.log(`\n> ${cmd}`);

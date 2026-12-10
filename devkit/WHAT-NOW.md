@@ -36,7 +36,7 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 | Tool | One-time step | When |
 |---|---|---|
 | impeccable | `/impeccable init` | Once in any project with a user interface. It learns who the product is for |
-| Matt Pocock's skills | none. **Do not run `/setup-matt-pocock-skills`** | That command sets up his own spec, ticket and build workflow, which does the same job as the engine. Running both gives a project two planning systems. This playbook uses only `/grill-me` and `/grill-with-docs` from his pack, and they need no setup. Run his setup only if you have decided to use his workflow instead of this one in that project |
+| Matt Pocock's skills | none. **Do not run `/setup-matt-pocock-skills`** | That command sets up his own spec, ticket and build workflow, which does the same job as the engine. Running both gives a project two planning systems. This devkit uses only `/grill-me` and `/grill-with-docs` from his pack, and they need no setup. Run his setup only if you have decided to use his workflow instead of this one in that project |
 | `/security-review` | none | Built in. Run it before merging; it checks your changes for vulnerabilities. It needs an `origin` remote; in a repository without one, Claude reviews the diff by hand instead |
 | Strix | set `STRIX_LLM` and `LLM_API_KEY`, and have Docker running | Only if you want exploit-proof scans paid by API key |
 | Shannon | Docker, Node.js 22+, WSL2 on Windows; `claude setup-token` into `SHANNON_AI_API_KEY` | Only if you want exploit-proof scans on your Claude subscription. Use it or Strix, not both |
@@ -58,6 +58,6 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 1. `/mode auto`
 2. `/mode hitl` when you want control back.
 
-**Once a week:** run `/playbook:stack-scout` when the reminder appears, and approve or decline each proposal. Run it once now for the first sweep.
+**Once a week:** run `/devkit:stack-scout` when the reminder appears, and approve or decline each proposal. Run it once now for the first sweep.
 
-**Handy:** the commands can also be typed in full, as `/playbook:mode`, `/playbook:stack-scout` and `/playbook:setup`. `/mode status` shows the current mode and where the project stands on its roadmap (`docs/ROADMAP.md`).
+**Handy:** the commands can also be typed in full, as `/devkit:mode`, `/devkit:stack-scout` and `/devkit:setup`. `/mode status` shows the current mode and where the project stands on its roadmap (`docs/ROADMAP.md`).

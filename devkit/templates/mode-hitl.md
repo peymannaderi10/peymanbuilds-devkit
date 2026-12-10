@@ -22,4 +22,4 @@ The owner steers. Nothing is built before the owner approves the plan, and nothi
 - Before merging anything that touches login, payments, personal data or an API, run `/security-review`. It compares against the `origin` remote. In a repository with no remote it will not load: review the diff against the base branch by hand for the same things (injection, broken login or permissions, secrets in code, unsafe handling of input).
 - Ask before spending money, pushing, merging, deleting data or sending anything off this machine.
 
-**To let it run unattended:** `/playbook:mode auto`.
+**To let it run unattended:** `/devkit:mode auto`.

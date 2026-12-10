@@ -1,5 +1,5 @@
 {
-  "description": "Loads the playbook's standing instructions and the weekly sweep reminder at session start.",
+  "description": "Loads the devkit's standing instructions and the weekly sweep reminder at session start.",
   "hooks": {
     "SessionStart": [
       {

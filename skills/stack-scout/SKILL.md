@@ -1,6 +1,6 @@
 ---
 name: stack-scout
-description: Weekly research sweep of the engineering playbook. Checks for new findings on how to set up coding agents, for changes to the tools in the stack, and for better replacements, then proposes changes for approval. Use when the user types /playbook:stack-scout, when the session-start note says the weekly sweep is due, or when the user asks whether the stack or its methods are still the best available.
+description: Weekly research sweep of the engineering devkit. Checks for new findings on how to set up coding agents, for changes to the tools in the stack, and for better replacements, then proposes changes for approval. Use when the user types /devkit:stack-scout, when the session-start note says the weekly sweep is due, or when the user asks whether the stack or its methods are still the best available.
 ---
 
 # Stack scout
@@ -11,10 +11,10 @@ It proposes. It never installs, updates or edits the stack without the owner's a
 
 ## Read first
 
-- `${CLAUDE_PLUGIN_ROOT}/playbook/stack.json`: the tools, by role
+- `${CLAUDE_PLUGIN_ROOT}/devkit/stack.json`: the tools, by role
 - `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/marketplace.json`: the exact commit each third-party plugin is pinned to
-- `${CLAUDE_PLUGIN_ROOT}/playbook/PRINCIPLES.md`: the design rules and their sources
-- `${CLAUDE_PLUGIN_ROOT}/playbook/SCOUT-LOG.md`: what earlier sweeps decided, so settled questions are not reopened without new evidence
+- `${CLAUDE_PLUGIN_ROOT}/devkit/PRINCIPLES.md`: the design rules and their sources
+- `${CLAUDE_PLUGIN_ROOT}/devkit/SCOUT-LOG.md`: what earlier sweeps decided, so settled questions are not reopened without new evidence
 - the last sweep's report: run `node "${CLAUDE_PLUGIN_ROOT}/scripts/state.mjs" "${CLAUDE_PLUGIN_DATA}" last-sweep` for its path. Its date is the date of the last sweep, and its "Installed versions" table is the baseline to compare against. If it prints `none`, this is the first sweep: look at the last 30 days
 
 ## Research
@@ -31,7 +31,7 @@ Run the three sweeps as parallel subagents so the search results stay out of thi
 - releases and changelog since the last sweep: renamed commands, breaking changes, new hooks, new telemetry
 - open security problems
 - signs it is abandoned: no commits or releases for about 60 days, maintainers gone quiet
-- whether the commands in `${CLAUDE_PLUGIN_ROOT}/playbook/templates/` still exist
+- whether the commands in `${CLAUDE_PLUGIN_ROOT}/devkit/templates/` still exist
 
 **C. Challengers.** For each role (HITL engine, autonomous engine, plan state, restraint, UI quality, browser checks, security testing):
 - look at GitHub trending and topics, Hacker News, and r/ClaudeCode for candidates
@@ -74,9 +74,9 @@ Present each proposed change on its own, so it can be approved or declined separ
 
 Apply only the changes the owner approved, one by one, and nothing they did not answer.
 
-The playbook is a plugin, so its files are replaced on every update. Changes are made in the playbook's repository, not in the installed copy:
+The devkit is a plugin, so its files are replaced on every update. Changes are made in the devkit's repository, not in the installed copy:
 
-- **If the owner maintains the playbook repository** (they have a clone they can push to): make the edits there. That means `playbook/stack.json`, `playbook/PRINCIPLES.md`, the templates, and for a version change the pinned `sha` in `.claude-plugin/marketplace.json`. Add one line per decision to `playbook/SCOUT-LOG.md` with the date, the decision and the reason, including the things the owner turned down. Raise `version` in `.claude-plugin/plugin.json`, commit, and push when the owner says so. Then `node "${CLAUDE_PLUGIN_ROOT}/scripts/update-stack.mjs"` brings this machine up to date.
-- **Otherwise:** offer to open an issue on the playbook's repository (its address is in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) containing the approved proposals and their evidence, so the maintainer can apply them for everyone. Do not edit the installed copy.
+- **If the owner maintains the devkit repository** (they have a clone they can push to): make the edits there. That means `devkit/stack.json`, `devkit/PRINCIPLES.md`, the templates, and for a version change the pinned `sha` in `.claude-plugin/marketplace.json`. Add one line per decision to `devkit/SCOUT-LOG.md` with the date, the decision and the reason, including the things the owner turned down. Raise `version` in `.claude-plugin/plugin.json`, commit, and push when the owner says so. Then `node "${CLAUDE_PLUGIN_ROOT}/scripts/update-stack.mjs"` brings this machine up to date.
+- **Otherwise:** offer to open an issue on the devkit's repository (its address is in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) containing the approved proposals and their evidence, so the maintainer can apply them for everyone. Do not edit the installed copy.
 
 A change to a setting or an environment variable on this machine (for example switching a tool's analytics off) is applied here, after approval, and noted in the issue or the log.

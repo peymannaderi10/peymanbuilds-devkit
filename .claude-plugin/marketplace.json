@@ -5,15 +5,15 @@
     "url": "https://github.com/peymannaderi10"
   },
   "metadata": {
-    "description": "An engineering playbook for Claude Code: two modes, one command to switch, and a weekly sweep that keeps the stack current. The third-party plugins it relies on are listed here pinned to the exact commits that were tested."
+    "description": "An engineering devkit for Claude Code: two modes, one command to switch, and a weekly sweep that keeps the stack current. The third-party plugins it relies on are listed here pinned to the exact commits that were tested."
   },
   "plugins": [
     {
-      "name": "playbook",
+      "name": "devkit",
       "source": "./",
       "description": "Human-in-the-Loop and Autonomous modes for Claude Code, /mode to switch between them, a roadmap convention, and a weekly research sweep. Installs the tested stack it depends on.",
       "category": "development",
-      "homepage": "https://github.com/peymannaderi10/peymanbuilds-playbook"
+      "homepage": "https://github.com/peymannaderi10/peymanbuilds-devkit"
     },
     {
       "name": "superpowers",

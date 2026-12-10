@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Keeps the playbook's small bits of state in the plugin's data folder, which
+// Keeps the devkit's small bits of state in the plugin's data folder, which
 // survives plugin updates. Claude Code treats that folder as sensitive for its
 // file tools, so skills call this script instead of writing there directly.
 //   node state.mjs <dataDir> setup-done            mark first-time setup as done

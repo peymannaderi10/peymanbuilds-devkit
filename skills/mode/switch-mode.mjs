@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Switches a project between the playbook's two modes.
+// Switches a project between the devkit's two modes.
 //   node switch-mode.mjs hitl|auto|status [projectDir]
 // It does two things and nothing else:
 //   1. sets the mode's blocked skills in <project>/.claude/settings.local.json
@@ -9,9 +9,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'playbook');
-const START = '<!-- PLAYBOOK-MODE:START -->';
-const END = '<!-- PLAYBOOK-MODE:END -->';
+const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'devkit');
+const START = '<!-- DEVKIT-MODE:START -->';
+const END = '<!-- DEVKIT-MODE:END -->';
 
 const [mode, dirArg] = process.argv.slice(2);
 const project = path.resolve(dirArg || process.cwd());
@@ -20,7 +20,7 @@ const settingsPath = path.join(project, '.claude', 'settings.local.json');
 
 function currentMode() {
   if (!fs.existsSync(claudeMd)) return null;
-  const m = fs.readFileSync(claudeMd, 'utf8').match(/PLAYBOOK-MODE:START -->\s*<!-- mode: (\w+) -->/);
+  const m = fs.readFileSync(claudeMd, 'utf8').match(/DEVKIT-MODE:START -->\s*<!-- mode: (\w+) -->/);
   return m ? m[1] : null;
 }
 

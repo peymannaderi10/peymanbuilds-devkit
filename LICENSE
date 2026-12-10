@@ -20,5 +20,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This repository contains only the playbook's own files. The third-party plugins
+This repository contains only the devkit's own files. The third-party plugins
 it depends on are referenced by address and are covered by their own licences.

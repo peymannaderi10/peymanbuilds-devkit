@@ -1,6 +1,6 @@
-# peymanbuilds playbook
+# peymanbuilds devkit
 
-An engineering playbook for Claude Code, packaged as a plugin.
+An engineering devkit for Claude Code, packaged as a plugin.
 
 Two ways of working with Claude Code, one command to switch between them, and a weekly check that keeps the setup current.
 
@@ -23,7 +23,7 @@ Once a week, `/stack-scout` researches new findings and better tools and propose
 
 ## Design rules
 
-These decided what is in the stack. The full list, with sources, is in [`playbook/PRINCIPLES.md`](playbook/PRINCIPLES.md), and the weekly sweep keeps it current. Every decision so far is in [`playbook/SCOUT-LOG.md`](playbook/SCOUT-LOG.md).
+These decided what is in the stack. The full list, with sources, is in [`devkit/PRINCIPLES.md`](devkit/PRINCIPLES.md), and the weekly sweep keeps it current. Every decision so far is in [`devkit/SCOUT-LOG.md`](devkit/SCOUT-LOG.md).
 
 1. **Skills, not specialised agents.** Anthropic's finding ("Don't Build Agents, Build Skills Instead") is that one general agent loading skill folders on demand does better than a cast of purpose-built agents. Everything below is a skill or a small plugin. Persona frameworks and agent swarms are left out for this reason.
 2. **One orchestrator.** One engine runs the work in both modes. Two planning systems in one session means two sets of hooks and two sets of instructions.
@@ -69,12 +69,12 @@ In Human-in-the-Loop this gate is off, because there you are the gate: Claude mu
 
 ### Building know-how as files, not agents
 
-No extra tool is needed for this. Both parts come with the playbook.
+No extra tool is needed for this. Both parts come with the devkit.
 
 | You want to capture | Use | What you get |
 |---|---|---|
 | One piece of know-how: a procedure, a checklist, a house style | superpowers' `writing-skills`, with `writing-for-agents` for the wording | A skill folder, tested against a fresh subagent before you rely on it |
-| A job with several steps or "roles" | The playbook's `PROCESS.md` template | A folder with a one-screen map and numbered stages. Each stage has its instructions, its output folder, and a `check.md` whose first line is `pass` or `fail`. Status is whatever is on disk |
+| A job with several steps or "roles" | The devkit's `PROCESS.md` template | A folder with a one-screen map and numbered stages. Each stage has its instructions, its output folder, and a `check.md` whose first line is `pass` or `fail`. Status is whatever is on disk |
 
 ### Security checks
 
@@ -112,7 +112,7 @@ Shannon and Strix are for **web applications and APIs**. Neither one's documenta
 
 - **BMAD-METHOD** and **ruflo**: a cast of role-playing agents, and an agent swarm. Both run against rule 1. Reach for ruflo only for work that really is dozens of independent jobs.
 - **A second engine "on top"**: no. One engine, two modes.
-- **Any large always-on bundle** of agents, hooks and commands: it overlaps with the engine. Switch it off in projects that use this playbook.
+- **Any large always-on bundle** of agents, hooks and commands: it overlaps with the engine. Switch it off in projects that use this devkit.
 
 ## Install
 
@@ -121,21 +121,21 @@ Shannon and Strix are for **web applications and APIs**. Neither one's documenta
 Two commands:
 
 ```
-claude plugin marketplace add peymannaderi10/peymanbuilds-playbook
-claude plugin install playbook@peymanbuilds
+claude plugin marketplace add peymannaderi10/peymanbuilds-devkit
+claude plugin install devkit@peymanbuilds
 ```
 
-That installs the playbook and the five plugins it depends on, each pinned to the exact version that was tested. Add `--scope project` to both commands to install for one project only; teammates who clone the repository are then offered the same plugins.
+That installs the devkit and the five plugins it depends on, each pinned to the exact version that was tested. Add `--scope project` to both commands to install for one project only; teammates who clone the repository are then offered the same plugins.
 
-Then start Claude Code and type `/playbook:setup`. It installs the browser tool, checks for duplicate or conflicting installs, offers the optional security tools, and finishes by telling you exactly what to type next. It shows what it will do and waits for your yes before changing anything.
+Then start Claude Code and type `/devkit:setup`. It installs the browser tool, checks for duplicate or conflicting installs, offers the optional security tools, and finishes by telling you exactly what to type next. It shows what it will do and waits for your yes before changing anything.
 
 **Each project should have a git remote named `origin`** (for example on GitHub). The built-in `/security-review` compares your changes against it and will not load without one. Without a remote the modes still work, and Claude reviews the changes by hand, but the built-in reviewer is the better check.
 
-**Updates.** The third-party plugins do not update on their own. When the weekly sweep finds a newer version worth having and the maintainer approves it, the pin in this repository changes and a new playbook version is released. `claude plugin update playbook@peymanbuilds` then brings you up to date.
+**Updates.** The third-party plugins do not update on their own. When the weekly sweep finds a newer version worth having and the maintainer approves it, the pin in this repository changes and a new devkit version is released. `claude plugin update devkit@peymanbuilds` then brings you up to date.
 
 ## Quick start
 
-Do the install above once. After that, every project starts the same way. The commands can be typed short, as below, or in full as `/playbook:mode`, `/playbook:stack-scout` and `/playbook:setup`.
+Do the install above once. After that, every project starts the same way. The commands can be typed short, as below, or in full as `/devkit:mode`, `/devkit:stack-scout` and `/devkit:setup`.
 
 **Set ponytail once**
 
@@ -171,7 +171,7 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 | Tool | One-time step | When |
 |---|---|---|
 | impeccable | `/impeccable init` | Once in any project with a user interface. It learns who the product is for |
-| Matt Pocock's skills | none. **Do not run `/setup-matt-pocock-skills`** | That command sets up his own spec, ticket and build workflow, which does the same job as the engine. Running both gives a project two planning systems. This playbook uses only `/grill-me` and `/grill-with-docs` from his pack, and they need no setup. Run his setup only if you have decided to use his workflow instead of this one in that project |
+| Matt Pocock's skills | none. **Do not run `/setup-matt-pocock-skills`** | That command sets up his own spec, ticket and build workflow, which does the same job as the engine. Running both gives a project two planning systems. This devkit uses only `/grill-me` and `/grill-with-docs` from his pack, and they need no setup. Run his setup only if you have decided to use his workflow instead of this one in that project |
 | `/security-review` | none | Built in. Run it before merging; it checks your changes for vulnerabilities |
 | Strix | set `STRIX_LLM` and `LLM_API_KEY`, and have Docker running | Only if you want exploit-proof scans paid by API key |
 | Shannon | Docker, Node.js 22+, WSL2 on Windows; `claude setup-token` into `SHANNON_AI_API_KEY` | Only if you want exploit-proof scans on your Claude subscription. Use it or Strix, not both |
@@ -262,7 +262,7 @@ If a tool in the stack breaks, the sweep proposes its replacement as urgent; it 
 
 It writes a one-page report and proposes changes. It installs and changes nothing until you approve, and you approve or decline each change separately. Claude never changes the stack on its own, mid-project included. The sweep is about the general method of development, not the project that happens to be open. "No changes" is the normal result.
 
-A session-start reminder raises it when seven days have passed. Approved changes are made in this repository: the stack list, the design rules, the mode templates, and the pinned version of each plugin. A new playbook version then carries them to everyone who has it installed. If you do not maintain the repository, the sweep offers to open an issue here with what you approved.
+A session-start reminder raises it when seven days have passed. Approved changes are made in this repository: the stack list, the design rules, the mode templates, and the pinned version of each plugin. A new devkit version then carries them to everyone who has it installed. If you do not maintain the repository, the sweep offers to open an issue here with what you approved.
 
 ## What was tested
 
@@ -270,8 +270,8 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 
 | What | Result |
 |---|---|
-| The two-command install, in a throwaway setup | One command added the marketplace; one installed the playbook and all five pinned plugins at the tested versions. Uninstall left nothing behind |
-| `/playbook:setup`, live | Checked versions, duplicates and conflicts, confirmed the browser tool, ran the mode switch test, changed nothing it was not asked to |
+| The two-command install, in a throwaway setup | One command added the marketplace; one installed the devkit and all five pinned plugins at the tested versions. Uninstall left nothing behind |
+| `/devkit:setup`, live | Checked versions, duplicates and conflicts, confirmed the browser tool, ran the mode switch test, changed nothing it was not asked to |
 | Switching mode inside one session | A skill that loaded before `/mode auto` was blocked straight after it, with no reload |
 | Human-in-the-Loop, live | Asked for a change: it questioned and proposed a design, wrote no code. After approval: wrote the spec and plan, updated the roadmap, stopped for plan approval |
 | Autonomous, live, local repository | Finished in 4 minutes with no questions: plan, worktree, test-first build by a subagent, all six gates, roadmap and handoff updated, main branch untouched |
@@ -290,13 +290,13 @@ Known limits, stated plainly: a blocked skill still appears in Claude's skill li
 ## Removing it
 
 ```
-claude plugin uninstall playbook@peymanbuilds
+claude plugin uninstall devkit@peymanbuilds
 claude plugin marketplace remove peymanbuilds
 ```
 
-Uninstalling the playbook leaves the five plugins it brought in. `claude plugin prune` removes them if nothing else needs them.
+Uninstalling the devkit leaves the five plugins it brought in. `claude plugin prune` removes them if nothing else needs them.
 
-In each project that picked a mode, remove the block between `PLAYBOOK-MODE:START` and `PLAYBOOK-MODE:END` from its `CLAUDE.md`, and the `Skill(...)` deny rules from `.claude/settings.local.json`.
+In each project that picked a mode, remove the block between `DEVKIT-MODE:START` and `DEVKIT-MODE:END` from its `CLAUDE.md`, and the `Skill(...)` deny rules from `.claude/settings.local.json`.
 
 ## Cautions
 

@@ -31,4 +31,4 @@ The owner has approved the goal. Work until it is done and verified, without ask
 
 Everything else: decide, record the decision, and continue. Do not add or reorder roadmap phases.
 
-**To hand control back:** `/playbook:mode hitl`.
+**To hand control back:** `/devkit:mode hitl`.

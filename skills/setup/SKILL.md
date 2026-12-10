@@ -1,25 +1,25 @@
 ---
 name: setup
-description: First-time setup of the engineering playbook on this machine, after the plugin is installed. Installs the browser tool, checks for duplicate installs and conflicts, and offers the optional security tools. Use when the user types /playbook:setup, or when the session-start note says setup has not been run.
+description: First-time setup of the engineering devkit on this machine, after the plugin is installed. Installs the browser tool, checks for duplicate installs and conflicts, and offers the optional security tools. Use when the user types /devkit:setup, or when the session-start note says setup has not been run.
 ---
 
-# Playbook setup
+# Devkit setup
 
-The plugin and the plugins it depends on are already installed; that happened when `playbook` was installed. This skill does the rest, once per machine. Report at the end exactly what you did, skipped and could not do.
+The plugin and the plugins it depends on are already installed; that happened when `devkit` was installed. This skill does the rest, once per machine. Report at the end exactly what you did, skipped and could not do.
 
 ## Ground rules
 
 - Show the person the full list of what you will install or change, and wait for a yes, before changing anything. After that, ask again only where a step says to.
 - Never overwrite a file or setting without showing the difference and asking.
 - If a command fails or a flag is rejected, open that tool's own README and use what it says. Do not guess. Note the difference in your report.
-- Leave every plugin and skill that is not part of the playbook alone.
+- Leave every plugin and skill that is not part of the devkit alone.
 
 ## 1. Look at what is there
 
 - `node --version`, `git --version`, `claude --version`. Node and git are required; stop if either is missing.
-- `claude plugin list --json`. Confirm `playbook`, `superpowers`, `mattpocock-skills`, `planning-with-files`, `ponytail` and `impeccable` are installed from the `peymanbuilds` marketplace and enabled.
+- `claude plugin list --json`. Confirm `devkit`, `superpowers`, `mattpocock-skills`, `planning-with-files`, `ponytail` and `impeccable` are installed from the `peymanbuilds` marketplace and enabled.
 - **Duplicates.** If any of those five is also installed from another marketplace (for example `superpowers@claude-plugins-official`), tell the person: two copies of the same plugin means every skill and hook twice. Ask whether to uninstall the other copy. Do it only on a yes.
-- **An older, file-based install of this playbook.** If `~/.claude/playbook/`, `~/.claude/skills/mode/` or `~/.claude/skills/stack-scout/` exist, or `~/.claude/CLAUDE.md` has a `PLAYBOOK:START` block, or `~/.claude/settings.json` has a `sweep-due.mjs` hook, tell the person these are the old version and would run alongside the plugin. Ask whether to remove them. Back up `settings.json` and `CLAUDE.md` before editing either.
+- **An older, file-based install of this devkit.** If `~/.claude/devkit/`, `~/.claude/skills/mode/` or `~/.claude/skills/stack-scout/` exist, or `~/.claude/CLAUDE.md` has a `DEVKIT:START` block, or `~/.claude/settings.json` has a `sweep-due.mjs` hook, tell the person these are the old version and would run alongside the plugin. Ask whether to remove them. Back up `settings.json` and `CLAUDE.md` before editing either.
 
 ## 2. The browser tool
 
@@ -63,4 +63,4 @@ Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/state.mjs" "${CLAUDE_PLUGIN_DATA}" setu
 
 A short table: each item, and whether it was installed, already present, skipped (and why) or failed (with the error). Then anything from step 5.
 
-Then finish with the contents of `${CLAUDE_PLUGIN_ROOT}/playbook/WHAT-NOW.md`, word for word, leaving out the rows for tools the person declined. If PATH was not changed, say in the playwright-cli row that it will not work until npm's global folder is on PATH.
+Then finish with the contents of `${CLAUDE_PLUGIN_ROOT}/devkit/WHAT-NOW.md`, word for word, leaving out the rows for tools the person declined. If PATH was not changed, say in the playwright-cli row that it will not work until npm's global folder is on PATH.
