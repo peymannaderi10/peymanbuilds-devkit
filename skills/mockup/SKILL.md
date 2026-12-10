@@ -1,0 +1,103 @@
+---
+name: mockup
+description: Design a user interface as a clickable mockup in plain HTML, CSS and JavaScript, let the owner pin comments on it in the browser, fix what they ask, and repeat until they approve, before any of it is built in the project's real stack. Use when the user types /mockup, asks for a mockup, prototype or design to review, starts UI work on a new screen or a redesign, or gives a reference site to base a design on.
+argument-hint: <what to design> | review | approve
+---
+
+# Mockup first
+
+Building a real screen and then finding the owner does not like it wastes a great deal of work. So the look and feel is agreed in a cheap, static mockup first: plain HTML, CSS and JavaScript, no framework and no build step. The owner clicks through it, pins comments on the exact things they want changed, and the rounds repeat until they say it is right. Only then is it built in the project's real stack.
+
+Argument: `$ARGUMENTS`. With a description, start a new mockup. `review` picks up the owner's latest comments. `approve` closes it out.
+
+This is owner-in-the-loop work. In Autonomous mode, build a mockup only if the handoff asks for one, and stop when it is ready for review.
+
+## 1. Understand what is wanted
+
+Ask until these are clear, a few questions at a time:
+
+- What screens and flows the mockup must show, and who uses them.
+- The feel: calm or dense, playful or serious, light or dark, brand colours and fonts if there are any.
+- **Reference sites.** Ask whether there are sites or templates whose look, layout or motion they want this to follow. A reference saves more rounds than any description.
+
+If `PRODUCT.md` or `DESIGN.md` exist, read them first and do not ask what they already answer.
+
+## 2. Capture the references, if there are any
+
+For each link the owner gives:
+
+- **With the Claude in Chrome extension connected** (its tools are named `mcp__claude-in-chrome__*`): open the page in the owner's browser and recreate it as a single self-contained file of plain HTML, CSS and JavaScript: layout, spacing, type, colour, components, hover and focus states, and its animations and transitions. Save it as `references/<name>.html` in the mockup folder. Scroll and interact with the page before writing, so that states and motion that only appear on interaction are captured too.
+- **Without it:** say that connecting the extension gives a far more faithful capture, and offer to carry on from `playwright-cli` screenshots and the page's styles instead.
+
+Then write `references/NOTES.md`: for each reference, what the owner likes about it and what to carry over (layout, spacing rhythm, type scale, colour, component shapes, motion). The reference is the starting point for the owner's own screens, with their content and their product in it.
+
+## 3. Build the mockup
+
+Folder: `docs/mockups/<name>/`, one HTML file per screen, with shared `styles.css` and `app.js`.
+
+- **Plain HTML, CSS and JavaScript only.** No framework, no bundler, no install. It must open by serving the folder.
+- **Real-looking content.** Believable names, numbers and states, including the awkward ones: an empty list, a long name, an error, loading.
+- **Clickable.** Navigation between screens works, and so do the interactions the owner needs to judge: menus, tabs, dialogs, form states.
+- **Design tokens at the top of `styles.css`** as CSS custom properties: colours, type scale, spacing, radii, shadows, durations and easings. The real build takes these over, so name them plainly.
+- **Quality bar.** Use `impeccable` for the design and for a critique before the owner sees anything. Keyboard focus is visible, contrast passes, and it holds together at a phone width and a wide desktop.
+- **Motion.** Screen changes and state changes are part of what the owner is judging. Use the motion skills that are installed (see `${CLAUDE_PLUGIN_ROOT}/devkit/stack.json`) and keep to CSS unless the design needs more. Respect `prefers-reduced-motion`.
+
+Add the comment tool to every page, last thing before `</body>`:
+
+```html
+<script src="/__devkit/comments.js" data-mockup="<name>"></script>
+```
+
+## 4. Put it in front of the owner
+
+Start the mockup server in the background and give the owner the address it prints:
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/devkit/mockup/serve.mjs" docs/mockups/<name>
+```
+
+Check it yourself first with `playwright-cli`: every screen loads, `console` shows no errors, and a screenshot of each screen looks right.
+
+Then tell the owner how to review, in these words or close to them:
+
+> Open the address. Press **Comment** (bottom right), then click the exact thing you want changed and type what should change. Do that for everything you notice, on every screen. To comment on a menu, dropdown or popover that closes when you click elsewhere, open it and press **Alt+C** instead of the button. The comment bar stays on top of anything the page opens, and you can drag it by its grip if it is in the way. Your comments save as you go. Tell me when you are done.
+
+## 5. Answer a round of comments
+
+When the owner says they are done (or `review` is given), read `docs/mockups/<name>/comments.json`. Each comment has the page, a path to the thing they clicked (`el`), a description of it (`thing`), where in it they clicked, the window size, light or dark, and their words. If the server was not used, the owner pastes the comments instead; treat that text the same way.
+
+For every comment in the current round:
+
+1. Find the thing they meant. Use `el` first; if the markup has changed, use `thing` and the page.
+2. Make the change. If a comment is unclear, or asks for something that would break another part of the design, do not guess: mark it `not done` and say why, or ask.
+3. Record the outcome.
+
+Write `docs/mockups/<name>/answers.json` with an entry for **every** comment id so far, not only the new ones:
+
+```json
+{ "round": 2, "answers": { "<comment id>": { "state": "done", "say": "One plain sentence on what changed." } } }
+```
+
+`state` is `done`, `changed` (done differently from what was asked; say how and why) or `not done` (say why). Never mark something `done` that you did not do.
+
+Check the changed screens again with `playwright-cli`, then tell the owner, in a few lines: how many done, changed and not done, and anything they need to decide. Ask them to reload, look at the pins (green done, blue changed, red not done), press **Comments** then **Start next round**, and comment again.
+
+Repeat until the owner says it is right. Do not suggest moving on to the build while comments are open.
+
+## 6. Approval and the real build
+
+When the owner approves (or `approve` is given):
+
+1. Stop the mockup server you started.
+2. Write `docs/mockups/<name>/APPROVED.md`: the date, the screens approved, the design tokens, the components that appear and their states, the motion (what moves, how long, which easing), and anything the owner said to leave for later.
+3. If the project has a `DESIGN.md`, update it from the approved tokens; if it has a roadmap, record the approval there.
+4. If the project's real stack is not the web (a desktop toolkit, a mobile framework, a game engine), run `/stack-scout project` first, so the build has skills that fit that stack.
+5. The mockup is now the specification for the look. Building it for real is ordinary work in the project's mode and stack: plan it, then build it, taking the tokens and the motion from the mockup and checking each finished screen against the mockup with `playwright-cli` screenshots at the same window size.
+
+Leave the comment tool's script out of anything that is not the mockup.
+
+## Do not
+
+- Do not build the mockup in the project's framework. It stops being cheap to change.
+- Do not start the real build before the owner has approved the mockup.
+- Do not write into `comments.json`. It is the owner's record; yours is `answers.json`.

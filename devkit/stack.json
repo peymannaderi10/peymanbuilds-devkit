@@ -7,7 +7,11 @@
     "mattpocock-skills",
     "planning-with-files",
     "ponytail",
-    "impeccable"
+    "impeccable",
+    "transitions-dev",
+    "transitions-polish",
+    "react-view-transitions",
+    "gsap-skills"
   ],
   "blocked_skills": {
     "always": [
@@ -28,6 +32,26 @@
     "Shannon (KeygraphHQ/shannon)",
     "claude-mem",
     "taste-skill",
-    "andrej-karpathy-skills"
-  ]
+    "andrej-karpathy-skills",
+    "shadcn skill (shadcn-ui/ui): runs an unpinned package at load"
+  ],
+  "motion": {
+    "plain CSS, any project and every mockup": [
+      "transitions-dev",
+      "transitions-polish"
+    ],
+    "React 19.3+ or Next.js App Router, real build only": [
+      "vercel-react-view-transitions"
+    ],
+    "when the design calls for GSAP (timelines, scroll, SVG drawing, three.js)": [
+      "gsap-core",
+      "gsap-timeline",
+      "gsap-scrolltrigger",
+      "gsap-plugins",
+      "gsap-utils",
+      "gsap-performance",
+      "gsap-react",
+      "gsap-frameworks"
+    ]
+  }
 }

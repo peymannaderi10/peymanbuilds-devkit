@@ -1,6 +1,7 @@
 ---
 name: stack-scout
-description: Weekly research sweep of the engineering devkit. Checks for new findings on how to set up coding agents, for changes to the tools in the stack, and for better replacements, then proposes changes for approval. Use when the user types /devkit:stack-scout, when the session-start note says the weekly sweep is due, or when the user asks whether the stack or its methods are still the best available.
+description: Research sweep for the engineering devkit. With no argument it is the weekly sweep of the devkit itself: new findings on how to set up coding agents, changes to the tools in the stack, and better replacements. With the argument `project` it finds skills that fit this project's own stack (for example a Rust desktop UI, SwiftUI, Flutter, a game engine) and proposes them for this project only. Use when the user types /stack-scout or /devkit:stack-scout, when the session-start note says the weekly sweep is due, when the user asks whether the stack or its methods are still the best available, or when a project's stack is not covered by the skills already installed.
+argument-hint: [project]
 ---
 
 # Stack scout
@@ -8,6 +9,13 @@ description: Weekly research sweep of the engineering devkit. Checks for new fin
 The sweep answers one question: **knowing what is known this week, would we still set things up this way?** It covers methods as well as tools. A new finding about how agents should be organised matters more than a new repository.
 
 It proposes. It never installs, updates or edits the stack without the owner's approval.
+
+## Two scopes
+
+Argument: `$ARGUMENTS`.
+
+- **No argument: the weekly sweep.** It is about the devkit, the general method every project uses, and never about the project that happens to be open. Everything from "Read first" down to "After approval" describes it.
+- **`project`: skills for this project's stack.** The devkit's own skills are stack-neutral or web-leaning. A project built in something else needs skills of its own. Go to "Project scope" at the end of this file and follow only that section.
 
 ## Read first
 
@@ -80,3 +88,17 @@ The devkit is a plugin, so its files are replaced on every update. Changes are m
 - **Otherwise:** offer to open an issue on the devkit's repository (its address is in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) containing the approved proposals and their evidence, so the maintainer can apply them for everyone. Do not edit the installed copy.
 
 A change to a setting or an environment variable on this machine (for example switching a tool's analytics off) is applied here, after approval, and noted in the issue or the log.
+
+## Project scope
+
+For `/stack-scout project`. The question here is narrow: **what does this project's stack need that the installed skills do not cover?** Nothing found here changes the devkit.
+
+1. **Read the stack from the project**, not from memory: its manifests (`Cargo.toml`, `package.json`, `pyproject.toml`, `Package.swift`, `pubspec.yaml`, a game engine's project file), its `CLAUDE.md`, and `docs/ROADMAP.md`. Name the language, the UI toolkit if there is one, the platform (web, desktop, mobile, embedded, game), and the test and build tools.
+   - **If the project has not started** and no stack is chosen, do not pick one alone. Ask what it must run on and what the owner already knows, lay out two or three realistic stacks with the trade-offs, and let the owner choose. Then carry on.
+2. **List the gaps.** Compare that stack with the skills already installed. Typical gaps: the UI toolkit (the devkit's UI and motion skills are for the web), the platform's packaging and signing, the language's testing and profiling habits.
+3. **Search for skills that fill each gap**: the toolkit's own repository and documentation first (many now publish agent skills), then GitHub and the skill directories. For each candidate, open the repository and read its README, its skill files, and its open issues and pull requests.
+4. **Apply the same bar as the devkit**: it installs by a documented route, can be switched off, removes cleanly, does what it says, and brings no hooks or analytics the owner has not agreed to. Run the admission test in a throwaway setup, exactly as described above. A candidate that fails is not proposed. If nothing good exists for a gap, say so plainly; the toolkit's current documentation through `context7` is then the fallback.
+5. **Propose, one by one**: what it is, which gap it fills, the evidence, the risk, how to remove it. Install only what the owner approves, and only for this project: `--scope project` for a plugin, or the project's `.claude/skills/` for a plain skill folder. Never at user scope, and never into the devkit.
+6. **Record it in the project**: under "Decided" in `docs/ROADMAP.md`, one line per skill added or turned down, with the date and the reason.
+
+A mockup made with `/mockup` is still the right first step for a non-web project: it settles the layout, the design tokens and the motion in a form the owner can click through and comment on. The project's own toolkit then builds it.

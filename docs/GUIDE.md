@@ -201,6 +201,21 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 **Every week:** run `/stack-scout` when the reminder appears, and approve or decline each proposal.
 
+## Design first: the mockup
+
+Building a real screen and then finding the owner does not like it wastes a great deal of work. `/mockup` agrees the look first, in plain HTML, CSS and JavaScript with no framework and no build step.
+
+- **References.** Give links to sites whose look, layout or motion you want. With the Claude in Chrome extension connected, Claude opens each one in your browser and recreates it as a single local file, animations included, to use as the starting point for your own screens. Without the extension it works from screenshots.
+- **The mockup** lives in `docs/mockups/<name>/`: one HTML file per screen, real-looking content, working navigation, and the design tokens (colours, type, spacing, timings) at the top of the stylesheet.
+- **Reviewing.** Claude serves it on your own machine and gives you the address. Press **Comment**, click the exact thing you want changed, type what should change. Comments are saved to `comments.json` in the mockup's folder as you make them, so nothing is copied into the chat.
+- **Never covered.** The comment bar sits above anything the page opens, moves inside a modal dialog while one is open, and can be dragged by its grip. **Alt+C** starts a comment from the keyboard, which is how to comment on a menu or popover that closes when you click elsewhere.
+- **Answers.** Every comment is answered: done, done differently (with how and why), or not done (with why). The pins turn green, blue or red. Press **Start next round** and comment again.
+- **Approval.** When you say it is right, Claude writes `APPROVED.md` with the screens, tokens, components and motion. That is the specification for the real build, in whatever stack the project uses.
+
+## Skills for your own stack
+
+The devkit's UI and motion skills are for the web. A project built in something else, such as a Rust desktop toolkit, SwiftUI, Flutter or a game engine, needs skills of its own. `/stack-scout project` reads the project's stack, finds skills that fit it, puts each through the same test as everything in the devkit, and installs only what you approve, for that project alone. If no stack has been chosen yet, it lays out realistic options and lets you choose.
+
 ## The roadmap
 
 superpowers works one piece of work at a time. To keep the whole project in view, every project has one file, `docs/ROADMAP.md`: the goal, the milestones, the phases inside each, and the status of every phase, with links to that phase's spec and plan. It fits on one screen.

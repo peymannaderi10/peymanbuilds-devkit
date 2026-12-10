@@ -20,7 +20,7 @@ The owner has approved the goal. Work until it is done and verified, without ask
 
 **Finishing.** Do not run `finishing-a-development-branch`: it asks the owner to choose. Leave the work committed on its branch. If the handoff pre-approves it, push the branch and open a pull request. Never merge.
 
-**Also available, use when they fit:** `research`, `domain-modeling`, `codebase-design`, `prototype`, and `writing-for-agents` whenever you write or edit a skill, `CLAUDE.md` or `AGENTS.md`. UI work uses `impeccable`.
+**Also available, use when they fit:** `research`, `domain-modeling`, `codebase-design`, `prototype`, and `writing-for-agents` whenever you write or edit a skill, `CLAUDE.md` or `AGENTS.md`. UI work uses `impeccable`, and builds from the approved mockup in `docs/mockups/` when there is one (`APPROVED.md` is the specification for the look). If the handoff asks for a new screen and no mockup is approved, stop and say so: mockups are agreed with the owner, not alone. Motion: `transitions-dev`, `transitions-polish`, `vercel-react-view-transitions`, and the `gsap-*` skills where the design calls for GSAP; check GSAP ScrollTrigger and timeline details against GSAP's current documentation.
 
 **Stop and ask only for these**
 - Spending money beyond the approved budget.

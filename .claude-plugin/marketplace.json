@@ -70,6 +70,65 @@
         "sha": "6b31da1dc1b88259f599e00dd33099cf17b0dda2"
       },
       "homepage": "https://github.com/pbakaus/impeccable"
+    },
+    {
+      "name": "transitions-dev",
+      "description": "Ready-made CSS transitions: page slides, modals, dropdowns, toasts, tabs, number changes. Plain CSS, no framework. Pinned.",
+      "category": "design",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Jakubantalik/transitions.dev.git",
+        "path": "skills/transitions-dev",
+        "sha": "f76168ee34e4a12b9d88a099c22bfe15aec5c18c"
+      },
+      "homepage": "https://github.com/Jakubantalik/transitions.dev"
+    },
+    {
+      "name": "transitions-polish",
+      "description": "Tunes existing motion against one scale for duration, distance, easing and stagger. Pinned.",
+      "category": "design",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Jakubantalik/transitions.dev.git",
+        "path": "skills/transitions-polish",
+        "sha": "f76168ee34e4a12b9d88a099c22bfe15aec5c18c"
+      },
+      "homepage": "https://github.com/Jakubantalik/transitions.dev"
+    },
+    {
+      "name": "react-view-transitions",
+      "description": "React's View Transition API for moving between screens. React 19.3+ or the Next.js App Router. Pinned.",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/agent-skills.git",
+        "path": "skills/react-view-transitions",
+        "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+      },
+      "homepage": "https://github.com/vercel-labs/agent-skills"
+    },
+    {
+      "name": "gsap-skills",
+      "description": "GSAP animation: core, timelines, ScrollTrigger, plugins, SVG drawing, React and other frameworks. Pinned.",
+      "category": "design",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/greensock/gsap-skills.git",
+        "sha": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+      },
+      "homepage": "https://github.com/greensock/gsap-skills"
     }
   ]
 }

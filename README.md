@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.1.0-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -23,6 +23,7 @@ It gives you:
 
 - **Two modes on one engine.** You steer every step, or you approve a goal and let it run to a checked finish line.
 - **One command to switch**, at any point in a project, with no restart.
+- **Design before you build.** A clickable mockup you comment on in the browser, round after round, before a line of the real screen is written.
 - **A weekly research sweep** that looks for better methods and tools and proposes changes. Nothing changes without your approval.
 - **Pinned versions.** Every plugin it depends on is locked to the exact commit that was tested, so everyone who installs it gets the same thing.
 
@@ -58,6 +59,16 @@ In Autonomous mode the six gates are: built, tests pass, browser flows clean, a 
 
 Switching carries the work across: `/mode` writes a short handoff file, sets the new mode's rules, and takes effect immediately.
 
+## Design first: `/mockup`
+
+Building a real screen and then finding you do not like it wastes a lot of work. So the look is agreed first, in a mockup made of plain HTML, CSS and JavaScript.
+
+1. Type `/mockup` and say what to design. Give links to sites whose look or motion you want it to follow; with the Claude in Chrome extension connected, Claude captures them as the starting point.
+2. Claude builds a clickable mockup and gives you a local address.
+3. Press **Comment**, click the exact thing you want changed, and type what should change. Comments save as you go. The comment bar stays on top of anything the page opens, can be dragged out of the way, and **Alt+C** lets you comment on a menu or popover that closes when you click elsewhere.
+4. Tell Claude you are done. Every comment comes back answered: done (green), done differently (blue), or not done with the reason (red).
+5. Repeat until you approve. The mockup then becomes the specification for the real build, in whatever stack the project uses.
+
 ## Quick start
 
 **A new project**
@@ -92,14 +103,16 @@ The first time, `/mode` looks at what is already in the project (settings, hooks
 | `/mode hitl` | Human-in-the-Loop: you approve each plan and each diff |
 | `/mode auto` | Autonomous: works to a checked finish line |
 | `/mode status` | Shows the current mode and where the project stands on its roadmap |
+| `/mockup` | Design a screen as a clickable mockup and review it with pinned comments |
 | `/devkit:setup` | First-time setup on a machine |
 | `/stack-scout` | The weekly sweep: new findings, tool changes, better replacements |
+| `/stack-scout project` | Finds skills that fit this project's own stack, such as a Rust desktop UI or SwiftUI, and proposes them for this project only |
 
-The short names work on their own. The full forms are `/devkit:mode`, `/devkit:setup` and `/devkit:stack-scout`.
+The short names work on their own. The full forms are `/devkit:mode`, `/devkit:mockup`, `/devkit:setup` and `/devkit:stack-scout`.
 
 ## What is inside
 
-The devkit itself is small: three skills, two mode templates, a roadmap template, a process template, a set of design rules and one session-start hook. The heavy lifting is done by five plugins from other authors, installed automatically and pinned to tested versions.
+The devkit itself is small: four skills, a comment tool for mockups, two mode templates, a roadmap template, a process template, a set of design rules and one session-start hook. The heavy lifting is done by plugins from other authors, installed automatically and pinned to tested versions.
 
 | Job | Plugin | By |
 |---|---|---|
@@ -108,6 +121,9 @@ The devkit itself is small: three skills, two mode templates, a roadmap template
 | The finish-line gate for Autonomous mode | [planning-with-files](https://github.com/OthmanAdi/planning-with-files) | Ahmad Othman Ammar Adi |
 | Keeping code small | [ponytail](https://github.com/DietrichGebert/ponytail) | Dietrich Gebert |
 | UI quality checks | [impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus |
+| CSS transitions, and tuning motion | [transitions.dev](https://github.com/Jakubantalik/transitions.dev) | Jakub Antalik |
+| Screen-to-screen transitions in React | [react-view-transitions](https://github.com/vercel-labs/agent-skills) | Vercel |
+| Timelines, scroll effects and SVG drawing | [gsap-skills](https://github.com/greensock/gsap-skills) | GreenSock |
 
 Also used: [playwright-cli](https://github.com/microsoft/playwright-cli) for browser checks, and Claude Code's built-in `/security-review`. Optional exploit-proof security testing with [Strix](https://github.com/usestrix/strix) or [Shannon](https://github.com/KeygraphHQ/shannon).
 
@@ -142,12 +158,15 @@ Everything here was run for real on 9 December 2026, on Windows, not read from d
 | Switching mode inside one session | Took effect immediately, with no reload |
 | `/mode` on a project with planted conflicts | Found all four, explained each, changed none |
 | Browser check, security review, UI check | Each caught the problem planted for it |
+| The mockup comment tool, in a real browser | Pinned comments saved to disk; answers coloured the pins; stayed clickable above a maximum z-index panel, a modal dialog and a popover, with a comment saved from inside each |
 
 Known limits, stated plainly:
 
 - `/security-review` needs a git remote named `origin`. Without one, Claude reviews the diff by hand.
 - The browser tool opens pages from a local dev server; it blocks `file:` pages.
 - A blocked skill still appears in Claude's skill list. It cannot be used, but it is not hidden.
+- The GSAP skills have known errors in a few ScrollTrigger and timeline details, unfixed upstream. Claude is told to check those against GSAP's current documentation.
+- The web UI and motion skills are for web projects. For another stack, `/stack-scout project` looks for skills that fit it.
 - Tested on Windows. macOS and Linux should work the same way but have not been run.
 
 ## Updating

@@ -18,7 +18,8 @@ The owner steers. Nothing is built before the owner approves the plan, and nothi
 - Read `docs/HANDOFF.md` first if it exists.
 - A builder never reviews its own work.
 - Before changing a database schema, production config or anything shared: write the way back first, and test it.
-- UI work: use `impeccable`. Check the result in a real browser with `playwright-cli` before showing it to the owner: open the page from the local dev server (it blocks `file:` pages), take a screenshot, and confirm `console` shows no errors.
+- **A new screen or a redesign starts with `/mockup`:** a clickable mockup in plain HTML, CSS and JavaScript that the owner comments on in the browser, round after round, until they approve it. Do not plan or build the real screen before that approval.
+- UI work: use `impeccable`. Motion: `transitions-dev` and `transitions-polish` for CSS, `vercel-react-view-transitions` for screen changes in React, the `gsap-*` skills when the design calls for GSAP. Before relying on a GSAP ScrollTrigger or timeline detail from the skill, check it against GSAP's current documentation; the skill has known errors there. Check the result in a real browser with `playwright-cli` before showing it to the owner: open the page from the local dev server (it blocks `file:` pages), take a screenshot, and confirm `console` shows no errors.
 - Before merging anything that touches login, payments, personal data or an API, run `/security-review`. It compares against the `origin` remote. In a repository with no remote it will not load: review the diff against the base branch by hand for the same things (injection, broken login or permissions, secrets in code, unsafe handling of input).
 - Ask before spending money, pushing, merging, deleting data or sending anything off this machine.
 

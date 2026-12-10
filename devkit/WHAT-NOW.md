@@ -54,6 +54,13 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 3. If the project has no `CLAUDE.md`, type `/init` so Claude maps the code first.
 4. Say what you want to change. Claude reads the code, asks questions, then writes a plan for you to approve.
 
+**Designing a screen**
+1. `/mockup` and say what to design. Give links to any sites you want it to follow.
+2. Open the address Claude gives you, press **Comment**, click what you want changed, and type what should change.
+3. Tell Claude when you are done, and repeat until you approve.
+
+**A stack the devkit does not cover** (a desktop toolkit, a mobile framework, a game engine): `/stack-scout project` finds skills that fit it.
+
 **Letting it work on its own** (only when the goal is clear and can be tested)
 1. `/mode auto`
 2. `/mode hitl` when you want control back.
