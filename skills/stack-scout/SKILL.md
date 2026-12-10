@@ -57,7 +57,7 @@ Recommend a change only when one of these is true:
 
 **Every candidate passes the admission test before it is proposed.** This is the one place the sweep installs anything, and only in a throwaway setup that is deleted afterwards (a temporary config folder set through `CLAUDE_CONFIG_DIR`, and an empty project); never in the real one. The test does not apply to features built into Claude Code. In the throwaway setup, install it by its documented route, switch it on and off, check it does what it claims on a trivial task, then uninstall it and confirm nothing is left in settings or in `claude plugin list --json`. Also read its open issues and pull requests, and when a bug is reported in something the tool relies on (a checker, a guard, an installer), try to reproduce it. Report the result of each step. A candidate that fails any step is not proposed, however popular it is.
 
-Stars, trending position and popularity are not reasons. "Also good" is not a reason: a new tool has to replace something or fix something.
+Popularity is never a reason to add something nobody needs. But among candidates that do fill a real gap, **prefer the established one**: active maintainers who answer issues, a community that uses it, a track record. That usually shows as many more stars and contributors, and it means more eyes have been on it. A small or brand-new repository needs a strong reason, and you say what it is. "Also good" is not a reason: a new tool has to replace something or fix something.
 
 ## Check before reporting
 
@@ -91,14 +91,21 @@ A change to a setting or an environment variable on this machine (for example sw
 
 ## Project scope
 
-For `/stack-scout project`. The question here is narrow: **what does this project's stack need that the installed skills do not cover?** Nothing found here changes the devkit.
+For `/stack-scout project`. The question is narrow: **what does this project's stack need that the installed skills do not cover?** Nothing found here changes the devkit.
 
-1. **Read the stack from the project**, not from memory: its manifests (`Cargo.toml`, `package.json`, `pyproject.toml`, `Package.swift`, `pubspec.yaml`, a game engine's project file), its `CLAUDE.md`, and `docs/ROADMAP.md`. Name the language, the UI toolkit if there is one, the platform (web, desktop, mobile, embedded, game), and the test and build tools.
-   - **If the project has not started** and no stack is chosen, do not pick one alone. Ask what it must run on and what the owner already knows, lay out two or three realistic stacks with the trade-offs, and let the owner choose. Then carry on.
-2. **List the gaps.** Compare that stack with the skills already installed. Typical gaps: the UI toolkit (the devkit's UI and motion skills are for the web), the platform's packaging and signing, the language's testing and profiling habits.
-3. **Search for skills that fill each gap**: the toolkit's own repository and documentation first (many now publish agent skills), then GitHub and the skill directories. For each candidate, open the repository and read its README, its skill files, and its open issues and pull requests.
-4. **Apply the same bar as the devkit**: it installs by a documented route, can be switched off, removes cleanly, does what it says, and brings no hooks or analytics the owner has not agreed to. Run the admission test in a throwaway setup, exactly as described above. A candidate that fails is not proposed. If nothing good exists for a gap, say so plainly; the toolkit's current documentation through `context7` is then the fallback.
-5. **Propose, one by one**: what it is, which gap it fills, the evidence, the risk, how to remove it. Install only what the owner approves, and only for this project: `--scope project` for a plugin, or the project's `.claude/skills/` for a plain skill folder. Never at user scope, and never into the devkit.
-6. **Record it in the project**: under "Decided" in `docs/ROADMAP.md`, one line per skill added or turned down, with the date and the reason.
+Research costs the owner's usage. So this scope looks cheaply, asks, and researches only what the owner asks for.
+
+1. **Read the stack from the project, without searching the web**: its manifests (`Cargo.toml`, `package.json`, `pyproject.toml`, `Package.swift`, `pubspec.yaml`, a game engine's project file), its `CLAUDE.md`, and `docs/ROADMAP.md`. Name the language, the UI toolkit if there is one, the platform (web, desktop, mobile, embedded, game), and the test and build tools.
+   - **If the project has not started** and no stack is chosen, do not pick one alone. Ask what it must run on and what the owner already knows, lay out two or three realistic stacks with the trade-offs, and let the owner choose.
+2. **List the gaps in a few lines.** Compare the stack with the skills already installed. Typical gaps: the UI toolkit (the devkit's UI and motion skills are for the web), the platform's packaging and signing, the language's testing habits.
+3. **Ask before doing anything more.** For each gap, ask the owner:
+   - **Do you already have a library, kit or repository in mind?** If so, use that. Read it, check it against the bar in step 5, and skip the search.
+   - **Are your reference links enough?** For how a screen should look, they usually are. A style guide taken from the references, plus the approved mockup, covers colour, type, spacing, component shapes and motion. A stack-specific skill is for a different thing: building correctly in that toolkit. If the look is the only gap, no skill is needed.
+   - **Or shall I look for options?** Say roughly what it costs: a few minutes of research per gap.
+   If the owner wants nothing researched, stop here. The toolkit's current documentation through `context7` is the fallback, and it is often enough.
+4. **Research only the gaps the owner picked.** Start with the toolkit's own repository and documentation, then GitHub and the skill directories. Bring back at most three candidates per gap, the established ones first. If the owner gave reference links, prefer the candidate whose components and style sit closest to them, and say why.
+5. **Apply the same bar as the devkit** to whatever is chosen: it installs by a documented route, can be switched off, removes cleanly, does what it says, and brings no hooks or analytics the owner has not agreed to. Read its open issues and pull requests. Run the admission test in a throwaway setup, as described above. A candidate that fails is not proposed.
+6. **Propose, one by one**: what it is, which gap it fills, how established it is, the evidence, the risk, how to remove it. Install only what the owner approves, and only for this project: `--scope project` for a plugin, or the project's `.claude/skills/` for a plain skill folder. Never at user scope, and never into the devkit.
+7. **Record it in the project**: under "Decided" in `docs/ROADMAP.md`, one line per skill added or turned down, with the date and the reason.
 
 A mockup made with `/mockup` is still the right first step for a non-web project: it settles the layout, the design tokens and the motion in a form the owner can click through and comment on. The project's own toolkit then builds it.

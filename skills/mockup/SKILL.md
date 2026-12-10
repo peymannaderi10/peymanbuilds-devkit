@@ -29,7 +29,7 @@ For each link the owner gives:
 - **With the Claude in Chrome extension connected** (its tools are named `mcp__claude-in-chrome__*`): open the page in the owner's browser and recreate it as a single self-contained file of plain HTML, CSS and JavaScript: layout, spacing, type, colour, components, hover and focus states, and its animations and transitions. Save it as `references/<name>.html` in the mockup folder. Scroll and interact with the page before writing, so that states and motion that only appear on interaction are captured too.
 - **Without it:** say that connecting the extension gives a far more faithful capture, and offer to carry on from `playwright-cli` screenshots and the page's styles instead.
 
-Then write `references/NOTES.md`: for each reference, what the owner likes about it and what to carry over (layout, spacing rhythm, type scale, colour, component shapes, motion). The reference is the starting point for the owner's own screens, with their content and their product in it.
+Then write `references/STYLE.md`, the style guide taken from the references: the colours, the type scale, the spacing rhythm, the component shapes and their states, and the motion (what moves, how far, how long, which easing), each with the values measured from the reference. Add what the owner said they like about each one. This guide is what the mockup is built from, and it is usually all that is needed to get the look right: no component library or extra skill is required for that.
 
 ## 3. Build the mockup
 
@@ -39,7 +39,8 @@ Folder: `docs/mockups/<name>/`, one HTML file per screen, with shared `styles.cs
 - **Real-looking content.** Believable names, numbers and states, including the awkward ones: an empty list, a long name, an error, loading.
 - **Clickable.** Navigation between screens works, and so do the interactions the owner needs to judge: menus, tabs, dialogs, form states.
 - **Design tokens at the top of `styles.css`** as CSS custom properties: colours, type scale, spacing, radii, shadows, durations and easings. The real build takes these over, so name them plainly.
-- **Quality bar.** Use `impeccable` for the design and for a critique before the owner sees anything. Keyboard focus is visible, contrast passes, and it holds together at a phone width and a wide desktop.
+- **Quality bar.** Follow `impeccable`'s guidance while designing. Keyboard focus is visible, contrast passes, and it holds together at a phone width and a wide desktop.
+- **Do not spend the owner's usage on polish they have not seen.** No separate critique round and no review subagents before the first review: the owner's comments are the review. Run one `impeccable` critique just before asking for final approval.
 - **Motion.** Screen changes and state changes are part of what the owner is judging. Use the motion skills that are installed (see `${CLAUDE_PLUGIN_ROOT}/devkit/stack.json`) and keep to CSS unless the design needs more. Respect `prefers-reduced-motion`.
 
 Add the comment tool to every page, last thing before `</body>`:
@@ -91,7 +92,7 @@ When the owner approves (or `approve` is given):
 1. Stop the mockup server you started.
 2. Write `docs/mockups/<name>/APPROVED.md`: the date, the screens approved, the design tokens, the components that appear and their states, the motion (what moves, how long, which easing), and anything the owner said to leave for later.
 3. If the project has a `DESIGN.md`, update it from the approved tokens; if it has a roadmap, record the approval there.
-4. If the project's real stack is not the web (a desktop toolkit, a mobile framework, a game engine), run `/stack-scout project` first, so the build has skills that fit that stack.
+4. If the project's real stack is not the web (a desktop toolkit, a mobile framework, a game engine), mention `/stack-scout project`. It asks what the owner already has in mind before researching anything; the style guide and the approved mockup are often enough for the look.
 5. The mockup is now the specification for the look. Building it for real is ordinary work in the project's mode and stack: plan it, then build it, taking the tokens and the motion from the mockup and checking each finished screen against the mockup with `playwright-cli` screenshots at the same window size.
 
 Leave the comment tool's script out of anything that is not the mockup.

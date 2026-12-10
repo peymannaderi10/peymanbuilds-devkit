@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.0-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.1.1-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -106,7 +106,7 @@ The first time, `/mode` looks at what is already in the project (settings, hooks
 | `/mockup` | Design a screen as a clickable mockup and review it with pinned comments |
 | `/devkit:setup` | First-time setup on a machine |
 | `/stack-scout` | The weekly sweep: new findings, tool changes, better replacements |
-| `/stack-scout project` | Finds skills that fit this project's own stack, such as a Rust desktop UI or SwiftUI, and proposes them for this project only |
+| `/stack-scout project` | For a stack the devkit does not cover. Says what is missing, asks what you already have in mind, and researches options only if you ask |
 
 The short names work on their own. The full forms are `/devkit:mode`, `/devkit:mockup`, `/devkit:setup` and `/devkit:stack-scout`.
 
@@ -158,6 +158,7 @@ Everything here was run for real on 9 December 2026, on Windows, not read from d
 | Switching mode inside one session | Took effect immediately, with no reload |
 | `/mode` on a project with planted conflicts | Found all four, explained each, changed none |
 | Browser check, security review, UI check | Each caught the problem planted for it |
+| `/mockup`, live | Built a two-screen mockup with the comment tool on every page and no console errors; in the review round it did the sensible comment, declined the unreasonable one with its reason, and left the owner's comments file untouched |
 | The mockup comment tool, in a real browser | Pinned comments saved to disk; answers coloured the pins; stayed clickable above a maximum z-index panel, a modal dialog and a popover, with a comment saved from inside each |
 
 Known limits, stated plainly:
