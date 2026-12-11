@@ -39,6 +39,8 @@ Done when the owner has confirmed or corrected the summary. Their corrections ou
 
 Load the `grilling` skill (`mattpocock-skills:grilling`) and run it on one question: **what are we building, and what is the first thing to build?** Its rounds, its recommended answers and its end condition are the method; follow them exactly.
 
+A recommended answer that rests on an outside fact (a licence, a price, what a model or service can do) rests on the primary source: read the licence text, the pricing page, the official docs or the model card before you recommend, and cite it beside the recommendation. A blog or a comparison only points you to that page. If a fact cannot be confirmed in this round, ask the question without a recommendation and say what is unconfirmed.
+
 The design tree must settle at least these before it can be empty:
 
 - who it is for and what it does for them

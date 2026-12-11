@@ -32,7 +32,7 @@ This file and `stack.json` describe the general method of development on this ma
 
 7. **Prefer what Claude Code ships.** When the product gains a feature natively (memory, scheduling, worktrees, review), drop the plugin that did the same job.
 
-8. **Check commands at the source.** Install commands and flags come from the repository's own README or docs, never from a summary, a video or another model.
+8. **Facts come from the primary source.** A licence is read in the licence text, a price on the vendor's pricing page, a limit or a capability in the official docs, the model card or the code, an install command in the repository's own README. A blog, a comparison, a video or another model's summary is a lead for finding that source, and is never the evidence. When the primary source can be reached, it is read before the claim is made; "I would check this before committing" means the check was skipped. What could not be confirmed is marked unconfirmed, with what was tried.
 
 9. **No caveats.** A tool is in the stack only if all of these are true, checked by doing them, not by reading about them:
    - it installs by the route its own documentation gives, and that route works today
