@@ -1,0 +1,90 @@
+# The kickoff: a project's first use
+
+The owner has opened a project the devkit has not seen. The kickoff ends when the two of you share one written picture of what is being built and what comes first. The owner's first experience is being asked about their project; the housekeeping is silent.
+
+A first use is always Human-in-the-Loop. If the owner asked for `auto`, run the kickoff in `hitl`, and switch to `auto` at the end, once "done" is written down and can be checked.
+
+**What is already in the project stays as it is until the owner decides.** For anything that could get in the way, tell them what you found, what could go wrong if it stays, and what you would do; then do only what they choose.
+
+## 1. Look, quietly
+
+Read without asking anything: whether it is a git repository; the files and folders; `CLAUDE.md`, `AGENTS.md` and `.claude/rules/`; `.claude/settings.json` and `.claude/settings.local.json`; skills, agents, commands or hooks kept in the repository; `.mcp.json`; how tests are run; any `docs/ROADMAP.md`, `docs/LESSONS.md` or older plan. Use no agents yet; their model has not been chosen.
+
+Done when you can say whether the project is **new** (no source code yet) or **existing**, and can list everything from "What can get in the way" that is present.
+
+## 2. Switch the mode on
+
+Run `<switch script> hitl`. It writes the mode's rules into `CLAUDE.md` and blocks the duplicate skills. Say nothing about it yet.
+
+## 3. The opening round
+
+Your first message to the owner. Keep it to these, and wait for the answers:
+
+1. One or two lines on what you found: a new project or an existing one, and the mode is on.
+2. **Which model should agents run on?** Follow **agents** in the skill file you came from. Ask this before any agent is started, every time.
+3. If the folder is not a git repository: may you run `git init`? Without git there is no way back from a bad change.
+4. Each thing from "What can get in the way" that is present: keep, change or remove?
+
+Done when the agent model is recorded and every item has the owner's answer. For a new, empty project this round is usually only the model question; ask it together with the first grilling round in step 5, in one message.
+
+## 4. Existing project only: understand it before asking about it
+
+Read the project until you could explain it to a new team member: what it is for, how it is built, how it runs and how it is tested, what state it is in, and what is unclear or looks unfinished. Use agents on the chosen model for wide reading. If no `CLAUDE.md` describes the code, suggest the built-in `/init` to the owner.
+
+Then tell the owner what you understood, in fifteen lines or fewer, and ask them to correct it. Mark each thing you are unsure of as a question.
+
+Done when the owner has confirmed or corrected the summary. Their corrections outrank what the code seemed to say.
+
+## 5. Grill
+
+Load the `grilling` skill (`mattpocock-skills:grilling`) and run it on one question: **what are we building, and what is the first thing to build?** Its rounds, its recommended answers and its end condition are the method; follow them exactly.
+
+The design tree must settle at least these before it can be empty:
+
+- who it is for and what it does for them
+- what the first milestone is, and what the owner will see working when it is done
+- what is out of scope for now
+- the stack: language, framework, where it runs. Recommend one and say why; the owner decides. For an existing project: what stays and what may change
+- whether there is a user interface (if so, the first screen starts with `/mockup`)
+- the data it keeps, and the outside services it talks to
+- anything that breaks, costs money or is shared with other people or jobs: a GPU machine, a device, a production database, a paid API. Each with its limit
+- how it will be tested
+- limits the owner works within: a deadline, a budget, a host, rules they must follow
+- for an existing project: what the owner wants changed next, why, and what must not change
+
+Done when grilling's own end condition is met: every branch visited, nothing silently assumed, and the owner has confirmed the shared understanding.
+
+## 6. Write it down
+
+Load `writing-for-agents` first: these files are what the next session's Claude starts from.
+
+- `docs/ROADMAP.md`, from `<templates>/ROADMAP.md`: the goal, a first draft of the milestones and phases, and the **Now** line. If a roadmap or plan exists in another form, ask whether to adopt it as is or move it into this shape.
+- `docs/LESSONS.md`, from `<templates>/LESSONS.md` without its placeholder rows: the shared-resources table from the grilling, and anything the owner said had gone wrong before. For a resource that takes one job at a time, offer a lock (`/mode lock`). If the same knowledge sits in an older file or in Claude's memory for this project, ask whether to move it here.
+- `docs/HANDOFF.md`, at most 60 lines: the goal, what "done" means for the first milestone, the test command, the agent model, and each decision from the grilling in one line with its reason.
+
+Show the owner the roadmap. Done when they have approved it or corrected it.
+
+## 7. Hand over
+
+End with the next step, stated exactly:
+
+- The first phase is a screen: `/mockup`.
+- Otherwise: start `brainstorming` on the first phase, and give it what the grilling settled, so it asks only what is still open.
+- The chosen stack is one the installed skills do not cover (a desktop UI toolkit, a mobile framework, a game engine): say so in one line and mention `/stack-scout project`, which looks for skills for a stack that is already chosen.
+- There are no tests yet: say that Autonomous mode waits until there are.
+- A UI project with no `PRODUCT.md`: offer `/impeccable init`. A marketing or company website: mention `/mode ui`.
+
+## What can get in the way
+
+- **Existing Claude settings.** Read `.claude/settings.json` and `.claude/settings.local.json` if they exist. Report and ask about:
+   - *Hooks.* They run on every turn, without asking. A hook that formats, builds, tests or blocks writes can slow every step, fail the engine's own commits, or stop Autonomous mode half way.
+   - *Plugins switched on or off.* Another planning or workflow plugin left on means two sets of instructions at once. One of the devkit's own plugins switched off here (superpowers, mattpocock-skills, planning-with-files, ponytail, impeccable) means the mode will not work as described.
+   - *Permission rules.* A deny rule can block commands the engine needs (git, tests, the browser check). A very broad allow rule removes a safety check during unattended work.
+   - *Status line, environment variables, model pins.* They can hide ponytail's strip or force a different model than the user expects.
+   - *Whether `settings.local.json` is committed.* `/mode` writes each person's mode into it. If it is tracked by git, one person's mode switch changes everyone's. Offer to add it to `.gitignore`; do not add it unasked.
+
+- **Old instructions.** If `CLAUDE.md`, `AGENTS.md` or files under `.claude/rules/` describe another way of running work (their own orchestrator, phases, agents, hooks or planning files), quote the lines. What can go wrong: Claude gets two sets of rules and follows parts of each, or the old file claims priority and the mode is ignored. Ask which wins. Rules about the code itself (style, architecture, data handling) are not a conflict; leave them alone.
+
+- **Copies in the repository.** List any skills, agents, commands or hooks under `.claude/`, `.agents/` or similar. The `playwright-cli` skill does not count; the devkit's setup puts it there. What can go wrong: a local copy shadows the global one, so the project runs an old or different version, and a second planning or review skill competes with the engine. Ask whether to keep, or move them out of the repository.
+
+- **Connectors.** If `.mcp.json` or the project settings load MCP servers, list them. They are usually fine. Mention any that point at production data, because Autonomous mode works without asking.

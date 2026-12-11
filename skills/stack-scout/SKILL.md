@@ -27,6 +27,8 @@ Argument: `$ARGUMENTS`.
 
 ## Research
 
+**Before starting any agent, ask the owner which model the sweep's agents run on,** unless they have already said in this conversation. Give the choices `same` (the chat model: strongest, dearest), `opus`, `sonnet` and `haiku`, and recommend `sonnet`: these agents read and search, and you re-open every source yourself before it reaches a proposal. Pass the answer as `model` on every agent you start.
+
 Run the three sweeps as parallel subagents so the search results stay out of this conversation. Tell each one it is read-only: no installs, no edits. Each reports findings with links and dates. Re-open the source yourself for every claim that ends up in a proposal; a subagent's summary is a lead, not evidence. Look at the period since the last sweep; on a first run, the last 30 days.
 
 **A. Methods.** Has anything been published that changes how a coding agent should be set up?
@@ -99,7 +101,7 @@ For `/stack-scout project`. The question is narrow: **what does this project's s
 Research costs the owner's usage. So this scope looks cheaply, asks, and researches only what the owner asks for.
 
 1. **Read the stack from the project, without searching the web**: its manifests (`Cargo.toml`, `package.json`, `pyproject.toml`, `Package.swift`, `pubspec.yaml`, a game engine's project file), its `CLAUDE.md`, and `docs/ROADMAP.md`. Name the language, the UI toolkit if there is one, the platform (web, desktop, mobile, embedded, game), and the test and build tools.
-   - **If the project has not started** and no stack is chosen, do not pick one alone. Ask what it must run on and what the owner already knows, lay out two or three realistic stacks with the trade-offs, and let the owner choose.
+   - **If no stack is chosen yet,** stop here. Choosing the language and framework belongs to the project's kickoff, where the owner is asked what they are building (`/mode hitl`). Say so in one line. This scope starts once a stack exists.
 2. **List the gaps in a few lines.** Compare the stack with the skills already installed. Typical gaps: the UI toolkit (the devkit's UI and motion skills are for the web), the platform's packaging and signing, the language's testing habits.
 3. **Ask before doing anything more.** For each gap, ask the owner:
    - **Do you already have a library, kit or repository in mind?** If so, use that. Read it, check it against the bar in step 5, and skip the search.

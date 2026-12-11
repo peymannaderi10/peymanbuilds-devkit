@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.9-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.0-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -124,16 +124,16 @@ Find the line that matches where you are now, and follow that section.
    git init
    claude
    ```
-2. Type `/mode hitl`. It asks for the goal and whether the project uses anything shared or breakable, and creates `docs/ROADMAP.md` and `docs/LESSONS.md`.
-3. Say what you want to build. Claude asks questions first, writes a plan, and waits for your approval. If the first thing is a screen, type `/mockup`.
+2. Type `/mode hitl`. This is the kickoff. It asks which model its agents should run on, then questions you, round by round with a recommended answer for each, until what you are building is clear: who it is for, the first milestone, the stack, the data, anything shared or breakable, how it is tested. Then it writes `docs/ROADMAP.md`, `docs/LESSONS.md` and `docs/HANDOFF.md` from your answers and shows you the roadmap.
+3. Approve the roadmap. Claude then starts on the first phase: more questions on the detail, a plan, and a stop for your approval. If the first thing is a screen, it starts with `/mockup`.
 4. Add a git remote named `origin` when you have one; the built-in security review compares against it.
 
 ### D. An existing project
 
 1. In a terminal, `cd` into the project and run `claude`.
 2. If the project has no `CLAUDE.md` describing the code, type `/init` first.
-3. Type `/mode hitl`. The first time, it looks at what is already there (settings, hooks, older instructions, copied skills, connectors) and tells you about anything that could get in the way. It changes none of it without asking. It also drafts the roadmap from what is already built, for you to correct.
-4. Say what you want to change.
+3. Type `/mode hitl`. This is the kickoff. It asks which model its agents should run on and tells you about anything already in the project that could get in the way (settings, hooks, older instructions, copied skills, connectors); it changes none of it without asking. Then it reads the project and tells you what it understood, for you to correct.
+4. Answer its questions about what you want changed next and why. It keeps asking until that is clear, then writes the roadmap from what is built and what you said, and shows it to you.
 
 ### E. A project that already uses the devkit
 
@@ -173,6 +173,7 @@ The project needs a mode already, tests that run, no uncommitted changes, and a 
 | `/mode hitl` | Human-in-the-Loop: you approve each plan and each diff |
 | `/mode auto` | Autonomous: works to a checked finish line |
 | `/mode status` | Shows the current mode and where the project stands on its roadmap |
+| `/mode agents` | Shows or sets which model agents run on in a project, so they do not all run on the most expensive one |
 | `/mode ui` | Chooses the design skill for a project: impeccable, taste-skill, or both |
 | `/mode lock` | Puts a one-job-at-a-time lock on a shared resource, so a lesson is enforced and not only written down |
 | `/mockup` | Design a screen as a clickable mockup and review it with pinned comments |

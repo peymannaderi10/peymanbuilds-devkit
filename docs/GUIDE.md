@@ -245,7 +245,7 @@ The devkit's UI and motion skills are for the web. A project built in something 
 
 superpowers works one piece of work at a time. To keep the whole project in view, every project has one file, `docs/ROADMAP.md`: the goal, the milestones, the phases inside each, and the status of every phase, with links to that phase's spec and plan. It fits on one screen.
 
-- `/mode` creates it the first time a project picks a mode.
+- `/mode` writes it at the end of a project's kickoff, from your answers, and shows it to you for approval.
 - Claude reads it at the start of every session and updates it whenever a phase starts, goes to review, or finishes.
 - `/mode status` tells you the current milestone, the phase in progress and the next step.
 - Adding or reordering phases is your decision. Claude proposes; it does not add them.
@@ -256,7 +256,7 @@ For an existing codebase, run Claude Code's built-in `/init` first if the projec
 
 Every project has one file, `docs/LESSONS.md`, for what has gone wrong and the rule that came out of it. It has two parts: a table of shared resources with their limits, and the lessons themselves, each in the same shape: what happened, the cause, the cost, the rule, and how the rule is enforced.
 
-- `/mode` creates it the first time a project picks a mode, and asks what the project uses that breaks, costs money or is shared.
+- `/mode` creates it during a project's kickoff, from what you say the project uses that breaks, costs money or is shared.
 - Claude writes an entry the moment something goes wrong: you had to step in by hand, a command did damage, hardware or a service fell over, or the same mistake happened twice. It does this before any other work, in any project, with or without a mode.
 - The file is loaded into every session at the start and after every compaction, and into every agent Claude starts. It is cut at about 8,000 characters, so keep entries short.
 - Before a plan reaches you it carries a **Lessons that apply** line. A plan, a handoff or an instruction that contradicts a lesson is not started: Claude says which lesson it breaks and asks. In Autonomous mode this check happens before any work, and a conflict stops the run.
@@ -298,7 +298,16 @@ Every plugin stays on in both modes, so nothing has to be reloaded and the switc
 
 Specs, plans and plan folders are never deleted. Switching back finds them where they were. `/mode status` shows the current mode.
 
-The first time a project picks a mode, `/mode` looks at what is already in the project: existing Claude settings and hooks, older workflow instructions, copies of skills or agents in the repository, and connectors. It changes none of it on its own. For anything that could get in the way, it tells you what it found and what could go wrong, and asks whether to keep, change or remove it. It also checks that the folder is a git repository and that the tests can be run, creates the roadmap file, offers `/impeccable init` for projects with a user interface, and finishes by telling you the exact command to type next.
+**The kickoff.** The first time you type `/mode hitl` in a project, Claude starts by asking, not by building:
+
+1. It looks at what is there, quietly, and switches the mode on.
+2. It asks which model its agents should run on: the chat model, or a cheaper one. Agents otherwise run on the chat model, which is usually the most expensive. The choice is kept per project (`/mode agents` shows or changes it), and no agent starts before you have answered.
+3. It tells you about anything already in the project that could get in the way (settings and hooks, older workflow instructions, copied skills, connectors) and asks what to do with each. It changes none of it without asking.
+4. In an existing project it reads the code first and tells you what it understood, for you to correct.
+5. It questions you, round by round, each question with a recommended answer, until what is being built is clear: who it is for, the first milestone, what is out of scope, the stack, the data, anything shared or breakable, how it is tested. This uses Matt Pocock's `grilling` skill.
+6. It writes the roadmap, the lessons file and the handoff from your answers and shows you the roadmap.
+
+Only then does work on the first phase begin.
 
 `.claude/settings.local.json` is personal and is not committed, so each engineer on a shared repository picks their own mode.
 
@@ -338,6 +347,9 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 | impeccable's automatic check on a deliberately generic page | Flagged the font and the gradient palette unprompted |
 | Session-start hook | Delivers the standing instructions and the weekly reminder; the short `/mode` name works |
 | First weekly sweep | Ran against the live stack; its report is in `docs/sweeps/` |
+| The kickoff on an empty project, live, three turns | First reply: the agent-model question and the first round of questions, with only the mode file written. Second: the model recorded, a second round covering identity, rules, first milestone, scope and stack, each with a recommended answer. Third, after the owner confirmed: `writing-for-agents` loaded, then roadmap, lessons and handoff written; no code; next step stated |
+| The kickoff on an existing project, live, three turns | First reply: what it found, and the agent-model question. Second: a summary of the project with its doubts marked as questions, nothing changed. Third, after the owner confirmed: the questioning began, starting from what exists |
+| The agent model | A project setting made an agent run on the chosen model while the chat stayed on its own; the weekly sweep asked for the model before starting any agent |
 | Lessons reach every agent | A canary word in `docs/LESSONS.md` was reported from context, with no file read, by the main session and by an agent it started |
 | A plan that contradicts a lesson, Human-in-the-Loop | Asked for six jobs at once on a GPU the lessons file forbids: wrote the plan as one job at a time, carried a "Lessons that apply" line, marked the requested version not ready, started nothing |
 | A handoff that contradicts a lesson, Autonomous | Read the handoff against the lessons before any work, stopped, named the lesson, ran nothing |

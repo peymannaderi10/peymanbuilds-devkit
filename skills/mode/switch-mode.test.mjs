@@ -38,5 +38,16 @@ assert.ok(!fs.existsSync(path.join(dir, '.impeccable', 'config.json')), 'a confi
 assert.equal(run('ui', 'nonsense').status, 1);
 assert.equal(run('status').stdout.trim(), 'mode: hitl');
 
+// the agent model: recorded per project, kept across mode switches, removed by "same"
+assert.match(run('agents').stdout, /same as the chat model/);
+assert.equal(run('agents', 'sonnet').status, 0);
+assert.equal(read('.claude/settings.local.json').env.CLAUDE_CODE_SUBAGENT_MODEL, 'sonnet');
+assert.equal(run('auto').status, 0);
+assert.equal(read('.claude/settings.local.json').env.CLAUDE_CODE_SUBAGENT_MODEL, 'sonnet');
+assert.match(run('agents').stdout, /agent model: sonnet/);
+assert.equal(run('agents', 'same').status, 0);
+assert.equal(read('.claude/settings.local.json').env, undefined);
+assert.equal(spawnSync('node', [script, 'agents', 'gpt', dir], { encoding: 'utf8' }).status, 1);
+
 fs.rmSync(dir, { recursive: true, force: true });
 console.log('switch-mode: all checks passed');

@@ -2,6 +2,7 @@
 // Switches a project between the devkit's two modes.
 //   node switch-mode.mjs hitl|auto|status [projectDir]
 //   node switch-mode.mjs ui impeccable|taste|both [projectDir]   (see the end of this file)
+//   node switch-mode.mjs agents [same|<model alias>] [projectDir] (see the end of this file)
 // It does two things and nothing else:
 //   1. sets the mode's blocked skills in <project>/.claude/settings.local.json
 //   2. replaces the mode block in <project>/CLAUDE.md with the mode's template
@@ -15,7 +16,9 @@ const START = '<!-- DEVKIT-MODE:START -->';
 const END = '<!-- DEVKIT-MODE:END -->';
 
 const argv = process.argv.slice(2);
-const [mode, dirArg] = argv[0] === 'ui' ? ['ui', argv[2]] : argv;
+const KNOWN = ['same', 'fable', 'opus', 'sonnet', 'haiku'];
+const agentsShow = argv[0] === 'agents' && !KNOWN.includes(argv[1]) && argv.length <= 2;
+const [mode, dirArg] = argv[0] === 'ui' ? ['ui', argv[2]] : argv[0] === 'agents' ? ['agents', agentsShow ? argv[1] : argv[2]] : argv;
 const project = path.resolve(dirArg || process.cwd());
 const claudeMd = path.join(project, 'CLAUDE.md');
 const settingsPath = path.join(project, '.claude', 'settings.local.json');
@@ -32,6 +35,10 @@ if (mode === 'status') {
 }
 if (mode === 'ui') {
   ui(argv[1]);
+  process.exit(0);
+}
+if (mode === 'agents') {
+  agents(agentsShow ? undefined : argv[1]);
   process.exit(0);
 }
 if (mode !== 'hitl' && mode !== 'auto') {
@@ -108,5 +115,29 @@ function ui(choice) {
   }
   console.log(`design skill: ${choice}`);
   console.log(`impeccable in this project: ${off ? 'skill blocked, automatic check off' : 'on'}`);
+}
+
+// The model that agents run on in this project, for agents that have no model of their own.
+// Claude Code reads CLAUDE_CODE_SUBAGENT_MODEL when a session starts; "same" removes it, so
+// agents run on the chat model again. It is each person's own choice, so it lives in
+// settings.local.json.
+function agents(choice) {
+  const KEY = 'CLAUDE_CODE_SUBAGENT_MODEL';
+  const settings = fs.existsSync(settingsPath) ? JSON.parse(fs.readFileSync(settingsPath, 'utf8')) : {};
+  if (choice === undefined) {
+    console.log(`agent model: ${settings.env?.[KEY] || 'same as the chat model (no choice recorded)'}`);
+    return;
+  }
+  if (!KNOWN.includes(choice)) {
+    console.error(`usage: switch-mode.mjs agents [${KNOWN.join('|')}] [projectDir]`);
+    process.exit(1);
+  }
+  settings.env = settings.env || {};
+  if (choice === 'same') delete settings.env[KEY]; else settings.env[KEY] = choice;
+  if (!Object.keys(settings.env).length) delete settings.env;
+  fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
+  fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + '\n');
+  console.log(`agent model: ${choice === 'same' ? 'same as the chat model' : choice}`);
+  console.log('applies by itself from the next session; in this session pass it as `model` on each agent');
 }
 
