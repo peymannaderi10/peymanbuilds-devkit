@@ -43,24 +43,34 @@ Tell the person what the installed tools send, and let them decide:
 - **impeccable** sends anonymous records of which design directions were shown and picked, and checks for updates daily. Turning this off (`npx impeccable telemetry off`) also stops it fetching design directions for new designs.
 - **ponytail** keeps its numbers on this machine unless a webhook is configured. Installing it prints a note about four settings that are not set; the defaults are right.
 
-## 5. Report conflicts, do not fix them
+## 5. The status line: ask first
+
+The devkit can show the model, the git branch, how full the context is and the session's cost under the prompt, for example `Fable 5.2 | main | ctx 61% | $12.35`. The same reading makes the context guard exact; without it the guard estimates from the conversation file and assumes the smaller window, so it may refuse agents earlier than it needs to.
+
+Ask the person whether they want it. If yes:
+
+1. Copy `${CLAUDE_PLUGIN_ROOT}/devkit/statusline.mjs` to `~/.claude/devkit-statusline.mjs`. The copy is needed because the plugin's own folder changes name with every version.
+2. In `~/.claude/settings.json`, set `"statusLine": { "type": "command", "command": "node \"<the full path of that copy>\"" }`, using forward slashes. If a `statusLine` is already set, show both and ask which to keep; do not replace it unasked.
+3. Tell them it appears at the next session start, and that `/statusline` changes or removes it.
+
+## 6. Report conflicts, do not fix them
 
 Tell the person about any of these you find, and change nothing:
 
 - other large always-on plugin bundles that bring their own agents, hooks or planning commands; they overlap with the engine
 - several skills that would all answer the same kind of request
 
-## 6. Prove it works
+## 7. Prove it works
 
 1. In a new empty temporary folder, run `node "${CLAUDE_PLUGIN_ROOT}/skills/mode/switch-mode.mjs" hitl`, then `auto`, then `status`. Confirm `.claude/settings.local.json` in that folder lists the blocked skills and `CLAUDE.md` gets the mode section. Delete the folder.
 2. `playwright-cli --version`.
 
-## 7. Mark setup as done
+## 8. Mark setup as done
 
 Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/state.mjs" "${CLAUDE_PLUGIN_DATA}" setup-done`. The session-start note stops once that has run. Do not write into that folder with the file tools; Claude Code treats it as sensitive and will refuse.
 
-## 8. Final report
+## 9. Final report
 
-A short table: each item, and whether it was installed, already present, skipped (and why) or failed (with the error). Then anything from step 5.
+A short table: each item, and whether it was installed, already present, skipped (and why) or failed (with the error). Then anything from step 6.
 
 Then finish with the contents of `${CLAUDE_PLUGIN_ROOT}/devkit/WHAT-NOW.md`, word for word, leaving out the rows for tools the person declined. If PATH was not changed, say in the playwright-cli row that it will not work until npm's global folder is on PATH.

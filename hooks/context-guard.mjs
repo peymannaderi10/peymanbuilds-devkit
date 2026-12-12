@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+// The context guard. One script, three hook events:
+//   PreToolUse (Agent, Task, Workflow): past the limit, no new agents.
+//   UserPromptSubmit: past the tell mark, give Claude the level; past the limit, tell it to hand off.
+//   Stop: past the limit with no fresh handoff, send Claude back once to write it.
+import { readStdinJson, measure, projectDir, handoffFresh, describe, AGENT_PCT, TELL_PCT, HANDOFF_FILE } from './context.mjs';
+
+const HANDOFF = `Start no new agents. Let the agents already running report, then run /devkit:handoff: it brings the records up to date, ` +
+  `rewrites ${HANDOFF_FILE} and gives the owner the prompt to paste after /clear.`;
+
+async function main() {
+  const input = await readStdinJson();
+  if (!input) return;
+  const m = measure(input);
+  const event = input.hook_event_name;
+
+  if (event === 'PreToolUse') {
+    if (m.usedPct > AGENT_PCT) {
+      console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny',
+        permissionDecisionReason: `Devkit context guard: ${describe(m)}, past the ${AGENT_PCT}% limit for starting agents. ${HANDOFF}` } }));
+    }
+    return;
+  }
+
+  if (event === 'UserPromptSubmit') {
+    if (m.usedPct <= TELL_PCT) return;
+    const over = m.usedPct > AGENT_PCT;
+    console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: over
+      ? `Devkit context guard: ${describe(m)}, past the ${AGENT_PCT}% limit. Tell the owner the level in your reply. ${HANDOFF}`
+      : `Devkit context guard: ${describe(m)}. New agents are refused past ${AGENT_PCT}%. Mention the level to the owner when it passes a new ten (60, 70, 80), and keep agent reports short.` } }));
+    return;
+  }
+
+  if (event === 'Stop') {
+    if (m.usedPct <= AGENT_PCT) return;
+    const fresh = handoffFresh(projectDir(input), m.lastPromptAt);
+    if (!fresh && !input.stop_hook_active) { // once per stop, so a session that cannot write it is not held forever
+      console.log(JSON.stringify({ decision: 'block',
+        reason: `Devkit context guard: ${describe(m)}, past the ${AGENT_PCT}% limit, and ${HANDOFF_FILE} has not been rewritten since the owner's last message. ${HANDOFF} If agents are still running, say which and wait for them first.` }));
+    } else {
+      console.log(JSON.stringify({ systemMessage: `Devkit: ${describe(m)}. ${fresh ? 'The handoff is written: /clear, then paste the post-clear prompt.' : 'Ask for /devkit:handoff before going further.'}` }));
+    }
+  }
+}
+
+try { await main(); } catch { /* fail open: a broken guard must never stop work */ }
