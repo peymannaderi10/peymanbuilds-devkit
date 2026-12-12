@@ -1,5 +1,5 @@
 {
-  "description": "Loads the devkit's standing instructions, the weekly sweep reminder and the project's lessons file at session start, and gives the lessons to every agent Claude starts.",
+  "description": "Loads the devkit's standing instructions, the weekly sweep reminder and the project's lessons file at session start; gives the lessons to every agent Claude starts; and asks the owner before a design check is silenced.",
   "hooks": {
     "SessionStart": [
       {
@@ -17,6 +17,17 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/subagent-start.mjs\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-suppress.mjs\""
           }
         ]
       }

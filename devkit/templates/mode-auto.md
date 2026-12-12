@@ -31,6 +31,7 @@ The owner has approved the goal. Work until it is done and verified, without ask
 - Deleting data, or changing production or anything shared.
 - A secret or credential that is missing.
 - A conflict between the handoff and `docs/LESSONS.md`.
+- Wanting to silence a check: an ignore entry, a disabled rule, a skipped test. Fix the finding or leave it standing and list it in the handoff; do not suppress it.
 - Something shared or physical stops answering, or a command does damage. Stop every job of ours on it at once, do not retry, write the entry in `docs/LESSONS.md` (what happened, the cause, the cost, the rule, how it is enforced; say plainly when the cause was your own doing), and wait for the owner.
 - The goal turning out to be wrong or impossible as written.
 
