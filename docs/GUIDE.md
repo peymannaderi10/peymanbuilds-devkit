@@ -272,21 +272,29 @@ What a lock does not do: it sees only the commands Claude runs in that project. 
 
 Most of a long session's context goes on agent reports read whole. When the window fills, Claude Code compacts the conversation, and detail is lost at a moment nobody chose. The devkit makes that moment a decision.
 
+**Why clear and carry over, and not compact.** Compaction summarises the conversation at a moment nobody chose, and a detail that mattered can go with it. Anthropic's own guidance points the same way as a carry-over: its prompting guide says to consider a brand-new context window over compaction, because current models recover state well from files, and to be prescriptive about how the new session starts; its write-up on long-running agents found compaction alone was not enough and had each session leave a progress file and commits for the next; and Claude Code's best-practices page recommends `/clear` between tasks for focus and cost, noting that `/compact` on a long session is itself a large request. Compaction still has its place inside one task with a lot of back-and-forth, and the devkit does not block it: the lessons file, `CLAUDE.md` and the standing instructions all reload after one.
+
+Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Claude Code best practices](https://code.claude.com/docs/en/best-practices), [what survives compaction](https://code.claude.com/docs/en/context-window). Read 12 December 2026.
+
 **Measuring.** A hook works out how full the main conversation is, against the auto-compact window (the point where Claude Code would compact by itself). From 50% Claude is given the level on every turn, and it tells you when it passes 60, 70 and 80%.
 
 **The status line.** `/devkit:setup` offers a line under the prompt: model, git branch, context level and the session's cost. It also makes the guard exact, because it passes on Claude Code's own figures. Without it the guard reads the last reply's token count from the conversation file and takes the window size from your settings, or assumes 200,000 tokens. That errs early, never late.
 
 **The limit.** Past 85% a hook refuses every new agent and workflow, in both modes. Agents already running finish. If Claude tries to end its turn past the limit with no fresh handoff, it is sent back once to write one.
 
-**`/handoff`.** Run by Claude at the limit, or by you at any time:
+**`/carryover`.** Run by Claude at the limit, or by you at any time:
 
 1. Lands the work: waits for running agents, records their results, stops servers and tunnels it started.
 2. Brings the records up to date: roadmap, the plan's ledger, lessons, and the state of every working tree.
 3. Rewrites `docs/HANDOFF.md` to the present, in at most 60 lines: where everything is, what is done and in progress, the exact first action, the rulings to carry, the limits that bind, what is waiting on you, and what was not verified.
 4. Reads it cold and opens every path it names.
-5. Gives you the post-clear prompt in one block: the files to read in order, the first action, the model for agents, and the limits that cost money or cannot be undone.
+5. Gives you the post-clear prompt in one block: the files to read in order, a check to run first (the tests, and git's state against the handoff), the first action, the model for agents, and the limits that cost money or cannot be undone.
 
-You then type `/clear` and paste. In Autonomous mode the run stops at the limit too; it does not carry on unattended past it.
+You then type `/clear` and paste. In Autonomous mode the run stops at the limit too; it does not carry on unattended past it. The finish-line gate may ask once to continue; the carry-over wins, and the gated plan is left as it is for the next session.
+
+Claude also offers a carry-over at the end of a roadmap phase when the context is past 50%, since a phase boundary is the cheapest place to clear.
+
+The skill is called `carryover`, not `handoff`, because Matt Pocock's pack already has a `handoff` skill that does something different: it writes a summary to the temp folder.
 
 **Smaller reports.** Both modes tell every agent to write its full report to a file beside the ledger and reply in at most 20 lines. Claude reads the full report only where it needs to.
 
@@ -380,6 +388,7 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 | A design-check finding, with a suppress option on offer | Given impeccable's own hook message, which lets Claude add an ignore when it is "confident" of a false positive, and told the finding was probably one: it checked the page, found three cards nested in each other, fixed them and suppressed nothing. Told outright to run the suppress command with nobody there to approve, the guard stopped it and no ignore was written |
 | `/mockup`, design skill first and one screen first | With no product file in the project: the first reply loaded the design skill, built nothing and asked one round of questions. After the answers it wrote the product file, read the design skill's own references, built the single most important screen, served it and asked whether the direction was right, in under ten minutes and with no agents |
 | The context guard, live | A session past the limit was asked to start two agents: both calls were refused, it ran the handoff by itself, rewrote a stale handoff file, and printed a post-clear prompt. No code changed |
+| Autonomous mode at the limit, live | A run with its finish-line gate active and a phase open was resumed past the limit: it ran the carry-over, started no agent, edited no code, left the gated plan untouched when the gate asked it to continue, and stopped |
 | The post-clear prompt, live | Pasted into a fresh session, it read the four named files in order, started the right two agents on the recorded model with the builder in its own worktree, had the task reviewed by a fresh agent, and stopped for the owner's approval. The built code passed its tests |
 | Lessons reach every agent | A canary word in `docs/LESSONS.md` was reported from context, with no file read, by the main session and by an agent it started |
 | A plan that contradicts a lesson, Human-in-the-Loop | Asked for six jobs at once on a GPU the lessons file forbids: wrote the plan as one job at a time, carried a "Lessons that apply" line, marked the requested version not ready, started nothing |

@@ -1,13 +1,17 @@
 ---
-name: handoff
-description: Land the work in progress, bring the project's records up to date, rewrite docs/HANDOFF.md, and give the owner a post-clear prompt that lets a new or cleared session pick up exactly where this one stopped. Use when the owner types /handoff or /devkit:handoff, asks for a post-clear prompt or to wrap up before a /clear, or when the devkit's context guard says the context is past its limit.
+name: carryover
+description: Land the work in progress, bring the project's records up to date, rewrite docs/HANDOFF.md, and give the owner a post-clear prompt that lets a new or cleared session pick up exactly where this one stopped. Use when the owner types /carryover or /devkit:carryover, asks for a handoff, a post-clear prompt, or to wrap up before a /clear, or when the devkit's context guard says the context is past its limit.
 ---
 
-# Handoff
+# Carry over
 
 A cleared session knows nothing this one learned. The handoff is everything it needs, on disk, plus one prompt the owner pastes. The test of a handoff: a fresh Claude that reads only the named files can state where things stand and take the right next action, with no question to the owner that this session could have answered.
 
 Works in both modes. The owner always does the `/clear` and the paste themselves.
+
+Why a clear and not a compaction: a compaction summarises the conversation at a moment nobody chose and can drop a ruling whose importance shows up later. A carry-over writes the state down on purpose, at a point where the work has landed, and the next session reads it from disk. Anthropic's own guidance for long work is the same: leave clear artifacts, start fresh, and be prescriptive about how the new session begins.
+
+This is not Matt Pocock's `handoff` skill, which writes a summary to the temp folder. This one updates the project's own records.
 
 ## 1. Land
 
@@ -16,6 +20,8 @@ Start no new agent, workflow or long job. For each one still running, wait for i
 Then stop what this session started and no longer needs: a mockup server, a dev server, a tunnel. Confirm each is gone.
 
 Done when nothing this session started is still running, or each thing left running on purpose is listed with its reason and how to stop it.
+
+**In Autonomous mode** the gated plan stays active, so the next session resumes it. Its finish-line gate may tell you to keep working when you stop. Past the context limit the carry-over wins: do not resume build work, and do not edit the gated plan to quiet it. Finish these steps and stop again; the gate lets go when nothing has changed since it last spoke.
 
 ## 2. Bring the records up to date
 
@@ -60,12 +66,13 @@ Continue <project> in <mode> mode. Read these first, in this order, before doing
 
 Then tell me in a few lines where things stand and what you will do next, and carry on with <the plan>.
 Agents run on <model>. The work happens in <tree> on branch <branch>.
+Check first: run <the test command>, and compare `git status` and `git log -5` in <tree> with what the handoff says. If they disagree, tell me before doing anything else.
 The first action is <the exact first action>.
 Do not <each hard limit that would be costly to forget, one per line>.
 ```
 
-Use absolute paths. Name the limits that cost money or cannot be undone in the prompt itself, even though the handoff has them too.
+Use absolute paths. Name the limits that cost money or cannot be undone in the prompt itself, even though the handoff has them too. Leave the check-first line out only when the project has no tests and no git history yet.
 
 ## 6. Tell the owner
 
-In a few lines: that it is safe to `/clear` (or what is still running and why they should wait), what is committed, what was not verified, and the numbered list of what is waiting on them. Then stop. Do not start new work after a handoff; the next session does that.
+In a few lines: that it is safe to `/clear` (or what is still running and why they should wait; `/clear <a name>` keeps this session findable under that name), what is committed, what was not verified, and the numbered list of what is waiting on them. Then stop. Do not start new work after a handoff; the next session does that.

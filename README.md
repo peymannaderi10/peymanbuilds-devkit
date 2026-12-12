@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.3.0-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.1-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -90,9 +90,9 @@ A long session with many agents fills its context window, and a session that run
 
 - **It measures it.** From 50% full, Claude is told the level every turn and mentions it to you at 60, 70 and 80%. An optional status line under the prompt shows it all the time, for example `Fable 5.2 | main | ctx 61% | $12.35`.
 - **Past 85%, no new agent can start.** A hook refuses the call, in either mode. Agents already running finish and report.
-- **Then `/handoff`.** Claude lands the work, brings the roadmap, ledger and lessons up to date, rewrites `docs/HANDOFF.md`, and gives you a post-clear prompt: one block to paste into a cleared or new session, naming the files to read in order, the exact first action, and the limits that must not be forgotten.
+- **Then `/carryover`.** Claude lands the work, brings the roadmap, ledger and lessons up to date, rewrites `docs/HANDOFF.md`, and gives you a post-clear prompt: one block to paste into a cleared or new session, naming the files to read in order, the exact first action, and the limits that must not be forgotten.
 
-You can type `/handoff` at any time, not only at the limit.
+You can type `/carryover` at any time, not only at the limit.
 
 ## Quick start
 
@@ -183,7 +183,7 @@ The project needs a mode already, tests that run, no uncommitted changes, and a 
 | `/mode hitl` | Human-in-the-Loop: you approve each plan and each diff |
 | `/mode auto` | Autonomous: works to a checked finish line |
 | `/mode status` | Shows the current mode and where the project stands on its roadmap |
-| `/handoff` | Lands the work, updates the records, and gives you a post-clear prompt to continue in a fresh session |
+| `/carryover` | Lands the work, updates the records, and gives you a post-clear prompt to continue in a fresh session |
 | `/mode agents` | Shows or sets which model agents run on in a project, so they do not all run on the most expensive one |
 | `/mode ui` | Chooses the design skill for a project: impeccable, taste-skill, or both |
 | `/mode lock` | Puts a one-job-at-a-time lock on a shared resource, so a lesson is enforced and not only written down |
@@ -192,7 +192,7 @@ The project needs a mode already, tests that run, no uncommitted changes, and a 
 | `/stack-scout` | The weekly sweep: new findings, tool changes, better replacements |
 | `/stack-scout project` | For a stack the devkit does not cover. Says what is missing, asks what you already have in mind, and researches options only if you ask |
 
-The short names work on their own. The full forms are `/devkit:mode`, `/devkit:mockup`, `/devkit:handoff`, `/devkit:setup` and `/devkit:stack-scout`.
+The short names work on their own. The full forms are `/devkit:mode`, `/devkit:mockup`, `/devkit:carryover`, `/devkit:setup` and `/devkit:stack-scout`.
 
 ## What is inside
 

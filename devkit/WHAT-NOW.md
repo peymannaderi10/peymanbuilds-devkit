@@ -69,6 +69,6 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 **When something goes wrong:** Claude writes it into the project's `docs/LESSONS.md` (what happened, the cause, the cost, the rule) and checks every later plan against it. For something shared that must take one job at a time, such as a GPU machine or a test device, `/mode lock` turns the rule into a block.
 
-**Long sessions:** Claude tells you how full the context is from 60%. Past 85% it stops starting agents and runs `/handoff`, which gives you a prompt to paste after `/clear` so the next session carries on exactly where this one stopped. You can type `/handoff` yourself at any time.
+**Long sessions:** Claude tells you how full the context is from 60%. Past 85% it stops starting agents and runs `/carryover`, which gives you a prompt to paste after `/clear` so the next session carries on exactly where this one stopped. You can type `/carryover` yourself at any time.
 
 **Handy:** the commands can also be typed in full, as `/devkit:mode`, `/devkit:stack-scout` and `/devkit:setup`. `/mode status` shows the current mode and where the project stands on its roadmap (`docs/ROADMAP.md`).

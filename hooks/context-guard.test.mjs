@@ -50,7 +50,7 @@ test('agents are allowed at the limit and refused past it', () => {
   writeTranscript(dir, 8600);
   const out = run(dir, 'PreToolUse', { tool_name: 'Agent' });
   assert.ok(denied(out));
-  assert.match(out.hookSpecificOutput.permissionDecisionReason, /86% full.*\/devkit:handoff/s);
+  assert.match(out.hookSpecificOutput.permissionDecisionReason, /86% full.*\/devkit:carryover/s);
 });
 
 test('an agent\'s own turns do not count as the main conversation', () => {
@@ -67,7 +67,7 @@ test('the level is told from the tell mark, and the handoff is asked for past th
   writeTranscript(dir, 6200);
   assert.match(run(dir, 'UserPromptSubmit').hookSpecificOutput.additionalContext, /62% full.*refused past 85%/s);
   writeTranscript(dir, 9000);
-  assert.match(run(dir, 'UserPromptSubmit').hookSpecificOutput.additionalContext, /90% full.*Start no new agents.*\/devkit:handoff/s);
+  assert.match(run(dir, 'UserPromptSubmit').hookSpecificOutput.additionalContext, /90% full.*Start no new agents.*\/devkit:carryover/s);
 });
 
 test('stopping past the limit: sent back once for the handoff, released when it is fresh', () => {

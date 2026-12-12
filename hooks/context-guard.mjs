@@ -5,7 +5,7 @@
 //   Stop: past the limit with no fresh handoff, send Claude back once to write it.
 import { readStdinJson, measure, projectDir, handoffFresh, describe, AGENT_PCT, TELL_PCT, HANDOFF_FILE } from './context.mjs';
 
-const HANDOFF = `Start no new agents. Let the agents already running report, then run /devkit:handoff: it brings the records up to date, ` +
+const HANDOFF = `Start no new agents. Let the agents already running report, then run /devkit:carryover: it brings the records up to date, ` +
   `rewrites ${HANDOFF_FILE} and gives the owner the prompt to paste after /clear.`;
 
 async function main() {
@@ -38,7 +38,7 @@ async function main() {
       console.log(JSON.stringify({ decision: 'block',
         reason: `Devkit context guard: ${describe(m)}, past the ${AGENT_PCT}% limit, and ${HANDOFF_FILE} has not been rewritten since the owner's last message. ${HANDOFF} If agents are still running, say which and wait for them first.` }));
     } else {
-      console.log(JSON.stringify({ systemMessage: `Devkit: ${describe(m)}. ${fresh ? 'The handoff is written: /clear, then paste the post-clear prompt.' : 'Ask for /devkit:handoff before going further.'}` }));
+      console.log(JSON.stringify({ systemMessage: `Devkit: ${describe(m)}. ${fresh ? 'The handoff is written: /clear, then paste the post-clear prompt.' : 'Ask for /devkit:carryover before going further.'}` }));
     }
   }
 }
