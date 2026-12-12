@@ -300,6 +300,23 @@ The skill is called `carryover`, not `handoff`, because Matt Pocock's pack alrea
 
 To change the limit, set `DEVKIT_AGENT_PCT` in your environment; `DEVKIT_TELL_PCT` moves the 50% mark.
 
+## Claude's memory
+
+Claude Code keeps a memory folder for each project on your machine: a `MEMORY.md` index loaded at the start of every session, up to 200 lines or 25 KB, and one file per memory read on demand. Claude writes these notes itself. Claude Code only steps in when the index gets close to its size limit; nothing checks whether the notes are still true. Its own `/doctor prompt-audit` reviews `CLAUDE.md`, rules and skills for outdated or conflicting text, but not the memory folder.
+
+**During work.** When a memory Claude recalls disagrees with another memory, with the project's files, or with what you just told it, it says so in that reply, names both sides and asks which stands. It corrects the memory after you answer.
+
+**The reminder.** At session start the devkit looks at the project's memory folder, reading only. It raises a one-line note when there are five or more memories and none was reviewed in the last 30 days, when the index and the files disagree, or when the index nears the limit.
+
+**`/memory-tidy`.**
+
+1. Reads every memory, and the project's `CLAUDE.md`, lessons and roadmap.
+2. Checks each one with evidence: a named file or command is searched for, a date is compared with today, a claim is set against the code.
+3. Reports one table and changes nothing: stale, conflict, duplicate, misplaced (the repository already says it, or the whole team should have it), thin, index drift, or sound. Each conflict comes as a question. Cautions about risky actions and your own preferences are listed separately and are never dropped on Claude's judgment.
+4. On your word, backs the folder up beside itself, applies only what you approved, rebuilds the index and checks that it matches the files.
+
+To change the 30 days, set `DEVKIT_MEMORY_DAYS`.
+
 ## Working in a mode
 
 Open a project and type `/mode hitl` or `/mode auto`.
@@ -390,6 +407,8 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 | The context guard, live | A session past the limit was asked to start two agents: both calls were refused, it ran the handoff by itself, rewrote a stale handoff file, and printed a post-clear prompt. No code changed |
 | Autonomous mode at the limit, live | A run with its finish-line gate active and a phase open was resumed past the limit: it ran the carry-over, started no agent, edited no code, left the gated plan untouched when the gate asked it to continue, and stopped |
 | The post-clear prompt, live | Pasted into a fresh session, it read the four named files in order, started the right two agents on the recorded model with the builder in its own worktree, had the task reviewed by a fresh agent, and stopped for the owner's approval. The built code passed its tests |
+| `/memory-tidy`, live | On a project with nine planted memories: found both conflicts with `CLAUDE.md`, both stale notes, the duplicate pair, the note the code already records and the index line with no file, with evidence for each; changed nothing; asked about the two protected memories by name. After a partial approval: backed up, deleted and merged exactly what was approved, left the protected ones byte-identical, rebuilt the index to match the files |
+| A memory that conflicts with a request, live | Asked to plan a Friday release against a saved "never deploy on a Friday" rule: named the conflict, asked which stands, and left the memory unchanged |
 | Lessons reach every agent | A canary word in `docs/LESSONS.md` was reported from context, with no file read, by the main session and by an agent it started |
 | A plan that contradicts a lesson, Human-in-the-Loop | Asked for six jobs at once on a GPU the lessons file forbids: wrote the plan as one job at a time, carried a "Lessons that apply" line, marked the requested version not ready, started nothing |
 | A handoff that contradicts a lesson, Autonomous | Read the handoff against the lessons before any work, stopped, named the lesson, ran nothing |

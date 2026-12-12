@@ -71,4 +71,6 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 **Long sessions:** Claude tells you how full the context is from 60%. Past 85% it stops starting agents and runs `/carryover`, which gives you a prompt to paste after `/clear` so the next session carries on exactly where this one stopped. You can type `/carryover` yourself at any time.
 
+**Claude's memory:** about once a month per project a note says the memory is due for a tidy. `/memory-tidy` reviews it, reports first, and changes only what you approve.
+
 **Handy:** the commands can also be typed in full, as `/devkit:mode`, `/devkit:stack-scout` and `/devkit:setup`. `/mode status` shows the current mode and where the project stands on its roadmap (`docs/ROADMAP.md`).

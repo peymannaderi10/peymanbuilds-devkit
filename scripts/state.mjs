@@ -5,12 +5,13 @@
 //   node state.mjs <dataDir> setup-done            mark first-time setup as done
 //   node state.mjs <dataDir> save-sweep <file>     file a sweep report and date the sweep
 //   node state.mjs <dataDir> last-sweep            print the newest report's path, or "none"
+//   node state.mjs <dataDir> memory-tidied <dir>   date this project's memory tidy, so the reminder waits
 import fs from 'node:fs';
 import path from 'node:path';
 
 const [dataDir, cmd, arg] = process.argv.slice(2);
 if (!dataDir || !cmd) {
-  console.error('usage: state.mjs <dataDir> setup-done | save-sweep <file> | last-sweep');
+  console.error('usage: state.mjs <dataDir> setup-done | save-sweep <file> | last-sweep | memory-tidied <projectDir>');
   process.exit(1);
 }
 const today = new Date().toLocaleDateString('en-CA'); // local date, YYYY-MM-DD
@@ -30,6 +31,12 @@ if (cmd === 'setup-done') {
 } else if (cmd === 'last-sweep') {
   const files = fs.existsSync(sweeps) ? fs.readdirSync(sweeps).filter((f) => f.endsWith('.md')).sort() : [];
   console.log(files.length ? path.join(sweeps, files[files.length - 1]) : 'none');
+} else if (cmd === 'memory-tidied') {
+  if (!arg) { console.error('usage: state.mjs <dataDir> memory-tidied <projectDir>'); process.exit(1); }
+  const dir = path.join(dataDir, 'memory-tidy');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, path.resolve(arg).replace(/[^A-Za-z0-9]/g, '-')), today + '\n');
+  console.log('memory tidy recorded');
 } else {
   console.error(`unknown command: ${cmd}`);
   process.exit(1);

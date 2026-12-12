@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.3.1-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.4.0-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -93,6 +93,14 @@ A long session with many agents fills its context window, and a session that run
 - **Then `/carryover`.** Claude lands the work, brings the roadmap, ledger and lessons up to date, rewrites `docs/HANDOFF.md`, and gives you a post-clear prompt: one block to paste into a cleared or new session, naming the files to read in order, the exact first action, and the limits that must not be forgotten.
 
 You can type `/carryover` at any time, not only at the limit.
+
+## Memory that stays true
+
+Claude Code keeps notes for itself about each project, and nobody reviews them. Over time they contradict each other, describe things that no longer exist, and repeat what the repository already says.
+
+- **In every session:** when a memory disagrees with another memory, the project's files, or what you just said, Claude says so, names both sides, and asks which stands. It never follows one silently or deletes one on its own judgment.
+- **About once a month per project:** a reminder appears, and `/memory-tidy` reviews every memory with evidence: stale, conflicting, duplicate, misplaced, or sound. It reports first and changes nothing. You approve item by item; it backs the folder up, applies only what you approved, and rebuilds the index.
+- **Protected:** cautions about risky actions and your own stated preferences are never dropped without you saying so by name.
 
 ## Quick start
 
@@ -184,6 +192,7 @@ The project needs a mode already, tests that run, no uncommitted changes, and a 
 | `/mode auto` | Autonomous: works to a checked finish line |
 | `/mode status` | Shows the current mode and where the project stands on its roadmap |
 | `/carryover` | Lands the work, updates the records, and gives you a post-clear prompt to continue in a fresh session |
+| `/memory-tidy` | Reviews the project's Claude memory for conflicts, stale notes and duplicates, and cleans up what you approve |
 | `/mode agents` | Shows or sets which model agents run on in a project, so they do not all run on the most expensive one |
 | `/mode ui` | Chooses the design skill for a project: impeccable, taste-skill, or both |
 | `/mode lock` | Puts a one-job-at-a-time lock on a shared resource, so a lesson is enforced and not only written down |
@@ -192,7 +201,7 @@ The project needs a mode already, tests that run, no uncommitted changes, and a 
 | `/stack-scout` | The weekly sweep: new findings, tool changes, better replacements |
 | `/stack-scout project` | For a stack the devkit does not cover. Says what is missing, asks what you already have in mind, and researches options only if you ask |
 
-The short names work on their own. The full forms are `/devkit:mode`, `/devkit:mockup`, `/devkit:carryover`, `/devkit:setup` and `/devkit:stack-scout`.
+The short names work on their own. The full forms are `/devkit:mode`, `/devkit:mockup`, `/devkit:carryover`, `/devkit:memory-tidy`, `/devkit:setup` and `/devkit:stack-scout`.
 
 ## What is inside
 
