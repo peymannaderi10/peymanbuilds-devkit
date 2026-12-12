@@ -56,7 +56,16 @@ The design tree must settle at least these before it can be empty:
 
 Done when grilling's own end condition is met: every branch visited, nothing silently assumed, and the owner has confirmed the shared understanding.
 
-## 6. Write it down
+## 6. Offer a look for tools to build on
+
+Once the grilling has settled what is being built and on what stack, ask one question: "Before we plan: shall I look for established open-source tools for the main jobs here, so we do not write from scratch what already exists?" Name the two or three jobs you mean.
+
+- Yes: run the "Building blocks" part of `/devkit:stack-scout project` for those jobs, and bring the owner the choice.
+- No, or the project has no job big enough to be worth it: say so in one line and move on.
+
+Tools the owner already named during the grilling go into that comparison too. Done when the owner has answered, and each decision made is ready to be written down.
+
+## 7. Write it down
 
 Load `writing-for-agents` first: these files are what the next session's Claude starts from.
 
@@ -66,7 +75,7 @@ Load `writing-for-agents` first: these files are what the next session's Claude 
 
 Show the owner the roadmap. Done when they have approved it or corrected it.
 
-## 7. Hand over
+## 8. Hand over
 
 End with the next step, stated exactly:
 

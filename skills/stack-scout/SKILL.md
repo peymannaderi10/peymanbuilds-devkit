@@ -15,7 +15,7 @@ It proposes. It never installs, updates or edits the stack without the owner's a
 Argument: `$ARGUMENTS`.
 
 - **No argument: the weekly sweep.** It is about the devkit, the general method every project uses, and never about the project that happens to be open. Everything from "Read first" down to "After approval" describes it.
-- **`project`: skills for this project's stack.** The devkit's own skills are stack-neutral or web-leaning. A project built in something else needs skills of its own. Go to "Project scope" at the end of this file and follow only that section.
+- **`project`: what this project should build on.** Two things: established open-source tools that already do one of the project's main jobs, and skills for a stack the devkit's own skills do not cover. Go to "Project scope" at the end of this file and follow only that section.
 
 ## Read first
 
@@ -96,7 +96,7 @@ A change to a setting or an environment variable on this machine (for example sw
 
 ## Project scope
 
-For `/stack-scout project`. The question is narrow: **what does this project's stack need that the installed skills do not cover?** Nothing found here changes the devkit.
+For `/stack-scout project`. Two narrow questions, each answered only as far as the owner asks: **is there an established tool this project should build on instead of writing its own** ("Building blocks", below), and **what does this project's stack need that the installed skills do not cover** (steps 1 to 7). Nothing found here changes the devkit.
 
 Research costs the owner's usage. So this scope looks cheaply, asks, and researches only what the owner asks for.
 
@@ -131,5 +131,20 @@ Research costs the owner's usage. So this scope looks cheaply, asks, and researc
 
    If the candidate is a Claude Code plugin with its own marketplace, install it the plugin way instead, with `--scope project`.
 7. **Record it in the project**: under "Decided" in `docs/ROADMAP.md`, one line per skill added or turned down, with the date and the reason.
+
+### Building blocks: established tools to build on
+
+Writing from scratch what a well-kept open-source project already does costs the owner time and money, and they should not have to be the one who knows the tool exists. This looks once, at the point where it is cheapest to change course.
+
+1. **Name the jobs.** From `docs/ROADMAP.md` and the handoff, pick the two or three jobs that matter most to the next milestone and that are large enough to be worth not writing: for example training a model, tracking a face in a browser, sending files between two devices, taking payments. Add every tool that the owner or you have already named for a job: **a named tool is a candidate, not a decision**, and it is compared with the alternatives like any other.
+2. **Ask before researching,** unless the owner already said yes to this look: "Shall I look for established open-source tools for these jobs? It takes a few minutes of research each." They may strike jobs off, add one, or say no. No is a complete answer.
+3. **Research at the primary sources.** One agent, on the model the owner chose for agents, or do it yourself for a single job. For each job, up to three candidates, the established ones first. For each candidate, read at its own repository and documentation, as they stand today:
+   - what it does, and what part of the job it would save
+   - how established it is: who maintains it, the date of its latest release, its stars and contributors
+   - its licence, read in the licence file, and whether that fits how this project will be used and shipped
+   - what adopting it costs: size, what it needs to run, what it sends over the network, how hard it is to replace later
+   - open issues that matter: read the titles of its open issues and pull requests, and say what bears on this use
+4. **Put the choice to the owner.** One table per job: the candidates, and always a row for **writing it ourselves**, with what each saves and costs. Recommend one and say why. A candidate you would drop stays in the table with the reason.
+5. **The owner decides.** Record each decision under "Decided" in `docs/ROADMAP.md`, with the date and the reason, including what was turned down. Nothing is installed here: an approved tool enters the project through the plan for the phase that uses it.
 
 A mockup made with `/mockup` is still the right first step for a non-web project: it settles the layout, the design tokens and the motion in a form the owner can click through and comment on. The project's own toolkit then builds it.

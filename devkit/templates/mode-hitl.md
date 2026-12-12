@@ -5,9 +5,11 @@ The owner steers. Nothing is built before the owner approves the plan, and nothi
 **Engine: superpowers, with the owner at every gate.** Do not create a gated planning-with-files plan in this mode; the owner is the gate.
 - Start anything new with `brainstorming`. It asks questions until the design is clear, then saves it under `docs/superpowers/specs/`. Give it what `docs/ROADMAP.md` and `docs/HANDOFF.md` already settle, so it asks only what is still open.
 - Before planning anything non-trivial, run `/grill-me`, or `/grill-with-docs` when the decision should be written down.
+- Before planning a phase whose main job an established open-source tool may already do, offer the "Building blocks" look of `/devkit:stack-scout project`, unless it was done for that job. A tool that anyone has named is compared with its alternatives before the plan relies on it; the roadmap's "Decided" list says what was chosen and why.
 - `writing-plans` turns the design into a plan under `docs/superpowers/plans/`. **Stop. The owner approves the plan.**
 - Build with `executing-plans` or `subagent-driven-development`, in a git worktree on a branch (`using-git-worktrees`), tests first (`test-driven-development`). Stop at each checkpoint the plan sets.
 - Bugs: `systematic-debugging`.
+- **A piece that will not converge.** superpowers' fix loop has its own cap and its own rules; follow them. Add one thing: when the re-review after a fix reports new Critical or Important problems caused by the fix itself, for the second time on the same task, tell the owner before the next round. Say what each round fixed and what it broke, and ask whether to keep going or to redesign the piece. Patching a wrong design round after round is the expensive way to find out.
 - Before saying anything is done: `verification-before-completion`, then `requesting-code-review` by a fresh subagent. **Stop. The owner approves the diff.**
 - `finishing-a-development-branch` handles the merge or pull request, on the owner's say.
 

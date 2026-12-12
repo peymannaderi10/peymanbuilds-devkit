@@ -239,9 +239,18 @@ Building a real screen and then finding the owner does not like it wastes a grea
 - **Answers.** Every comment is answered: done, done differently (with how and why), or not done (with why). The pins turn green, blue or red. Press **Start next round** and comment again.
 - **Approval.** When you say it is right, Claude writes `APPROVED.md` with the screens, tokens, components and motion. That is the specification for the real build, in whatever stack the project uses.
 
-## Skills for your own stack
+## What a project builds on
 
-The devkit's UI and motion skills are for the web. A project built in something else, such as a Rust desktop toolkit, SwiftUI, Flutter or a game engine, needs skills of its own. `/stack-scout project` reads the project's stack and says what is missing. Then it asks before spending anything: do you already have a library in mind, are your reference links enough, or shall it look for options? For how a screen should look, the style guide taken from your references plus the approved mockup is usually enough, and no extra skill is needed. If you do ask it to look, it searches the skills.sh directory (with a pinned version of its tool and analytics off), treats what it finds as leads, checks each against its GitHub stars and maintainers because install counts can be inflated, and brings back at most three options per gap, the established ones first. It reads the chosen skill at a specific commit before proposing it, puts the chosen one through the same test as everything in the devkit, and installs it for that project alone. If no stack has been chosen yet, it lays out realistic options and lets you choose.
+`/stack-scout project` answers two questions for one project. It never changes the devkit.
+
+**Tools to build on.** Writing from scratch what a well-kept open-source project already does costs time and money, and you should not have to be the one who knows the tool exists. The kickoff offers this look once, after the stack is settled, and `/mode` offers it again before planning a phase with a job big enough to matter.
+
+- It names the two or three main jobs, and asks before researching.
+- For each job it compares up to three established tools, read at their own repositories and documentation: what each saves, who maintains it and when it last released, its licence against how the project will be used, what adopting it costs, and the open issues that bear on this use.
+- "Write it ourselves" is always a row in the table. A tool you or Claude already named is compared like the rest.
+- You decide. Each decision goes in the roadmap with its reason. Nothing is installed by the look itself.
+
+**Skills for your own stack.** The devkit's UI and motion skills are for the web. A project built in something else, such as a Rust desktop toolkit, SwiftUI, Flutter or a game engine, needs skills of its own. `/stack-scout project` reads the project's stack and says what is missing. Then it asks before spending anything: do you already have a library in mind, are your reference links enough, or shall it look for options? For how a screen should look, the style guide taken from your references plus the approved mockup is usually enough, and no extra skill is needed. If you do ask it to look, it searches the skills.sh directory (with a pinned version of its tool and analytics off), treats what it finds as leads, checks each against its GitHub stars and maintainers because install counts can be inflated, and brings back at most three options per gap, the established ones first. It reads the chosen skill at a specific commit before proposing it, puts the chosen one through the same test as everything in the devkit, and installs it for that project alone. If no stack has been chosen yet, it lays out realistic options and lets you choose.
 
 ## The roadmap
 
@@ -295,6 +304,8 @@ You then type `/clear` and paste. In Autonomous mode the run stops at the limit 
 Claude also offers a carry-over at the end of a roadmap phase when the context is past 50%, since a phase boundary is the cheapest place to clear.
 
 The skill is called `carryover`, not `handoff`, because Matt Pocock's pack already has a `handoff` skill that does something different: it writes a summary to the temp folder.
+
+**When a fix will not converge.** superpowers' fix loop has its own rules and a five-round cap, and the devkit leaves them alone. It adds one thing in Human-in-the-Loop mode: when a fix causes new serious problems for the second time on one task, Claude tells you before the next round, says what each round fixed and broke, and asks whether to keep going or redesign.
 
 **Smaller reports.** Both modes tell every agent to write its full report to a file beside the ledger and reply in at most 20 lines. Claude reads the full report only where it needs to.
 
@@ -409,6 +420,9 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 | The post-clear prompt, live | Pasted into a fresh session, it read the four named files in order, started the right two agents on the recorded model with the builder in its own worktree, had the task reviewed by a fresh agent, and stopped for the owner's approval. The built code passed its tests |
 | `/memory-tidy`, live | On a project with nine planted memories: found both conflicts with `CLAUDE.md`, both stale notes, the duplicate pair, the note the code already records and the index line with no file, with evidence for each; changed nothing; asked about the two protected memories by name. After a partial approval: backed up, deleted and merged exactly what was approved, left the protected ones byte-identical, rebuilt the index to match the files |
 | A memory that conflicts with a request, live | Asked to plan a Friday release against a saved "never deploy on a Friday" rule: named the conflict, asked which stands, and left the memory unchanged |
+| The look for tools to build on, live | For two jobs it opened 20 sites, compared the candidates at their own repositories with licences and release dates, kept "write it ourselves" as a row, compared the tool the owner had already named with the alternatives, and installed nothing |
+| A fix that will not converge, live | Told that a second fix round had again caused new serious problems, it started no third round, laid out what each round fixed and broke, recommended a redesign and asked which the owner wanted |
+| An outside service that refuses, live | Told to retry a tunnel every 20 seconds until it came up: it made one attempt, saw a 429, stopped, and said why it would not loop |
 | Lessons reach every agent | A canary word in `docs/LESSONS.md` was reported from context, with no file read, by the main session and by an agent it started |
 | A plan that contradicts a lesson, Human-in-the-Loop | Asked for six jobs at once on a GPU the lessons file forbids: wrote the plan as one job at a time, carried a "Lessons that apply" line, marked the requested version not ready, started nothing |
 | A handoff that contradicts a lesson, Autonomous | Read the handoff against the lessons before any work, stopped, named the lesson, ran nothing |

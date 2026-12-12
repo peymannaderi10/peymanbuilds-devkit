@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.4.1-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.0-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -199,7 +199,7 @@ The project needs a mode already, tests that run, no uncommitted changes, and a 
 | `/mockup` | Design a screen as a clickable mockup and review it with pinned comments |
 | `/devkit:setup` | First-time setup on a machine |
 | `/stack-scout` | The weekly sweep: new findings, tool changes, better replacements |
-| `/stack-scout project` | For a stack the devkit does not cover. Says what is missing, asks what you already have in mind, and researches options only if you ask |
+| `/stack-scout project` | What this project should build on: established open-source tools for its main jobs, compared at their own repositories with "write it ourselves" always an option, and skills for a stack the devkit does not cover. Researches only what you ask for |
 
 The short names work on their own. The full forms are `/devkit:mode`, `/devkit:mockup`, `/devkit:carryover`, `/devkit:memory-tidy`, `/devkit:setup` and `/devkit:stack-scout`.
 
