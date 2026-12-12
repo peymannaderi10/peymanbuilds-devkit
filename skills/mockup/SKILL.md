@@ -12,7 +12,16 @@ Argument: `$ARGUMENTS`. With a description, start a new mockup. `review` picks u
 
 This is owner-in-the-loop work. In Autonomous mode, build a mockup only if the handoff asks for one, and stop when it is ready for review.
 
-## 1. Understand what is wanted
+## 1. Load the design skill, and know who the product is for
+
+The mockup is designed with the project's design skill, from the first decision. Without it the result comes out generic, however good the reference.
+
+1. Load the design skill now, with the Skill tool: `impeccable:impeccable`, unless the owner switched the project's design skill with `/mode ui` (then `design-taste-frontend`, alone or beside it). Follow its own setup steps, including the reference it tells you to read immediately before editing any UI.
+2. If the project has no `PRODUCT.md`, write it before designing anything: run the design skill's `init`, which asks the owner who the product is for and what it must feel like. Put its questions in the same round as the questions in step 2 below, so the owner answers once.
+
+Done when the design skill is loaded in this session and `PRODUCT.md` exists and names who the product is for. If you hand any part of the build to an agent, its brief names the design skill to load and gives it `PRODUCT.md` and the style guide; an agent that builds UI without them builds the generic version.
+
+## 2. Understand what is wanted
 
 Ask until these are clear, a few questions at a time:
 
@@ -22,16 +31,22 @@ Ask until these are clear, a few questions at a time:
 
 If `PRODUCT.md` or `DESIGN.md` exist, read them first and do not ask what they already answer.
 
-## 2. Capture the references, if there are any
+## 3. Capture the references, if there are any
 
 For each link the owner gives:
 
 - **With the Claude in Chrome extension connected** (its tools are named `mcp__claude-in-chrome__*`): open the page in the owner's browser and recreate it as a single self-contained file of plain HTML, CSS and JavaScript: layout, spacing, type, colour, components, hover and focus states, and its animations and transitions. Save it as `references/<name>.html` in the mockup folder. Scroll and interact with the page before writing, so that states and motion that only appear on interaction are captured too.
 - **Without it:** say that connecting the extension gives a far more faithful capture, and offer to carry on from `playwright-cli` screenshots and the page's styles instead.
 
-Then write `references/STYLE.md`, the style guide taken from the references: the colours, the type scale, the spacing rhythm, the component shapes and their states, and the motion (what moves, how far, how long, which easing), each with the values measured from the reference. Add what the owner said they like about each one. This guide is what the mockup is built from, and it is usually all that is needed to get the look right: no component library or extra skill is required for that.
+Then write `references/STYLE.md`, the style guide taken from the references: the colours, the type scale, the spacing rhythm, the component shapes and their states, and the motion (what moves, how far, how long, which easing), each with the values measured from the reference. Add what the owner said they like about each one. A reference gives the direction; the design skill supplies the craft. Following a reference's colours and shapes without the design skill reproduces the look many other products already share. This guide is what the mockup is built from, and it is usually all that is needed to get the look right: no component library or extra skill is required for that.
 
-## 3. Build the mockup
+## 4. Build one screen and show it
+
+Build the single most important screen first, the one the owner will judge the whole look by, and nothing else. Do it yourself in this session. Serve it (step 6) and show the owner within this first build step, with one question: is this the right direction?
+
+A wrong direction costs one screen to throw away, not thirteen. Done when the owner has seen that screen and said to continue or said what to change. Their answer goes into the style guide.
+
+## 5. Build the rest
 
 Folder: `docs/mockups/<name>/`, one HTML file per screen, with shared `styles.css` and `app.js`.
 
@@ -39,8 +54,9 @@ Folder: `docs/mockups/<name>/`, one HTML file per screen, with shared `styles.cs
 - **Real-looking content.** Believable names, numbers and states, including the awkward ones: an empty list, a long name, an error, loading.
 - **Clickable.** Navigation between screens works, and so do the interactions the owner needs to judge: menus, tabs, dialogs, form states.
 - **Design tokens at the top of `styles.css`** as CSS custom properties: colours, type scale, spacing, radii, shadows, durations and easings. The real build takes these over, so name them plainly.
-- **Quality bar.** Follow `impeccable`'s guidance while designing. Keyboard focus is visible, contrast passes, and it holds together at a phone width and a wide desktop.
-- **Do not spend the owner's usage on polish they have not seen.** No separate critique round and no review subagents before the first review: the owner's comments are the review. Run one `impeccable` critique just before asking for final approval.
+- **Quality bar.** The design skill loaded in step 1 sets it. Keyboard focus is visible, contrast passes, and it holds together at a phone width and a wide desktop.
+- **Design-check findings.** When the design hook reports a finding on a mockup page, fix it before the owner sees that page, or tell the owner what it is and why it is still there. Look at the rendered page before deciding a finding is wrong; a review frame or a fixture is a reason to tell the owner, and the ignore is theirs to approve.
+- **Spend the owner's usage on what they will see.** The owner's comments are the review: their first look comes before any separate critique round or review agent. Run one critique with the design skill just before asking for final approval.
 - **Motion.** Screen changes and state changes are part of what the owner is judging. Use the motion skills that are installed (see `${CLAUDE_PLUGIN_ROOT}/devkit/stack.json`) and keep to CSS unless the design needs more. Respect `prefers-reduced-motion`.
 
 Add the comment tool to every page, last thing before `</body>`:
@@ -49,7 +65,7 @@ Add the comment tool to every page, last thing before `</body>`:
 <script src="/__devkit/comments.js" data-mockup="<name>"></script>
 ```
 
-## 4. Put it in front of the owner
+## 6. Put it in front of the owner
 
 Start the mockup server in the background and give the owner the address it prints:
 
@@ -63,7 +79,7 @@ Then tell the owner how to review, in these words or close to them:
 
 > Open the address. Press **Comment** (bottom right), then click the exact thing you want changed and type what should change. Do that for everything you notice, on every screen. To comment on a menu, dropdown or popover that closes when you click elsewhere, open it and press **Alt+C** instead of the button. The comment bar stays on top of anything the page opens, and you can drag it by its grip if it is in the way. Your comments save as you go. Tell me when you are done.
 
-## 5. Answer a round of comments
+## 7. Answer a round of comments
 
 When the owner says they are done (or `review` is given), read `docs/mockups/<name>/comments.json`. Each comment has the page, a path to the thing they clicked (`el`), a description of it (`thing`), where in it they clicked, the window size, light or dark, and their words. If the server was not used, the owner pastes the comments instead; treat that text the same way.
 
@@ -85,7 +101,7 @@ Check the changed screens again with `playwright-cli`, then tell the owner, in a
 
 Repeat until the owner says it is right. Do not suggest moving on to the build while comments are open.
 
-## 6. Approval and the real build
+## 8. Approval and the real build
 
 When the owner approves (or `approve` is given):
 
