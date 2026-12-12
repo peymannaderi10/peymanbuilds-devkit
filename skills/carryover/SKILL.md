@@ -11,6 +11,8 @@ Works in both modes. The owner always does the `/clear` and the paste themselves
 
 Why a clear and not a compaction: a compaction summarises the conversation at a moment nobody chose and can drop a ruling whose importance shows up later. A carry-over writes the state down on purpose, at a point where the work has landed, and the next session reads it from disk. Anthropic's own guidance for long work is the same: leave clear artifacts, start fresh, and be prescriptive about how the new session begins.
 
+The devkit refuses automatic compaction for the same reason; this skill is the only way long work moves to a new session.
+
 This is not Matt Pocock's `handoff` skill, which writes a summary to the temp folder. This one updates the project's own records.
 
 ## 1. Land

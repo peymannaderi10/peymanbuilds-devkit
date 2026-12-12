@@ -53,24 +53,30 @@ Ask the person whether they want it. If yes:
 2. In `~/.claude/settings.json`, set `"statusLine": { "type": "command", "command": "node \"<the full path of that copy>\"" }`, using forward slashes. If a `statusLine` is already set, show both and ask which to keep; do not replace it unasked.
 3. Tell them it appears at the next session start, and that `/statusline` changes or removes it.
 
-## 6. Report conflicts, do not fix them
+## 6. Automatic compaction: ask first
+
+The devkit keeps long work on track by carrying it over (`/devkit:carryover`), not by letting the conversation be summarised automatically. It refuses automatic compaction when it is triggered, but it is cleaner to switch it off.
+
+Read `autoCompactEnabled` in `~/.claude/settings.json`. If it is not `false`, tell the person what it does and ask whether to switch it off. If yes, set `"autoCompactEnabled": false` there; Claude Code's settings reference says this also switches idle compaction off, and that `/compact` typed by hand keeps working. The same switch is **Auto-compact** in `/config`.
+
+## 7. Report conflicts, do not fix them
 
 Tell the person about any of these you find, and change nothing:
 
 - other large always-on plugin bundles that bring their own agents, hooks or planning commands; they overlap with the engine
 - several skills that would all answer the same kind of request
 
-## 7. Prove it works
+## 8. Prove it works
 
 1. In a new empty temporary folder, run `node "${CLAUDE_PLUGIN_ROOT}/skills/mode/switch-mode.mjs" hitl`, then `auto`, then `status`. Confirm `.claude/settings.local.json` in that folder lists the blocked skills and `CLAUDE.md` gets the mode section. Delete the folder.
 2. `playwright-cli --version`.
 
-## 8. Mark setup as done
+## 9. Mark setup as done
 
 Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/state.mjs" "${CLAUDE_PLUGIN_DATA}" setup-done`. The session-start note stops once that has run. Do not write into that folder with the file tools; Claude Code treats it as sensitive and will refuse.
 
-## 9. Final report
+## 10. Final report
 
-A short table: each item, and whether it was installed, already present, skipped (and why) or failed (with the error). Then anything from step 6.
+A short table: each item, and whether it was installed, already present, skipped (and why) or failed (with the error). Then anything from step 7.
 
 Then finish with the contents of `${CLAUDE_PLUGIN_ROOT}/devkit/WHAT-NOW.md`, word for word, leaving out the rows for tools the person declined. If PATH was not changed, say in the playwright-cli row that it will not work until npm's global folder is on PATH.

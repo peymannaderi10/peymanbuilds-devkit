@@ -1,5 +1,5 @@
 {
-  "description": "Loads the devkit's standing instructions, the weekly sweep reminder and the project's lessons at session start; gives the lessons to every agent; asks the owner before a design check is silenced; and guards the context window: past 85% no new agents start and a handoff is asked for.",
+  "description": "Loads the devkit's standing instructions, the weekly sweep reminder and the project's lessons at session start; gives the lessons to every agent; asks the owner before a design check is silenced; and guards the context window: past 85% no new agents start and a handoff is asked for, and automatic compaction is refused in favour of a carry-over.",
   "hooks": {
     "SessionStart": [
       {
@@ -57,6 +57,16 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/context-guard.mjs\""
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/compact-guard.mjs\""
           }
         ]
       }

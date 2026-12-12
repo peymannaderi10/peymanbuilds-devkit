@@ -31,6 +31,15 @@ try {
   if (due) out.push(`Devkit: this project's Claude memory is due for a tidy: ${due}. Tell the user once, in one line, and offer /devkit:memory-tidy. Do not run it unasked.`);
 } catch { /* a memory check must never break session start */ }
 
+// The devkit hands work over; it does not rely on compaction. Say so once while the setting is still on.
+try {
+  const cfg = process.env.CLAUDE_CONFIG_DIR || path.join(process.env.USERPROFILE || process.env.HOME || '', '.claude');
+  const s = JSON.parse(fs.readFileSync(path.join(cfg, 'settings.json'), 'utf8'));
+  if (s.autoCompactEnabled !== false) {
+    out.push('Devkit: automatic compaction is switched on in this user\'s Claude Code settings. Tell the user once, in one line: the devkit carries long work over with /devkit:carryover and refuses automatic compaction, so it is cleaner to switch Auto-compact off in /config, which also switches idle compaction off. Do not change the setting yourself.');
+  }
+} catch { /* unreadable settings: say nothing */ }
+
 const learned = lessons();
 if (learned) out.push(learned);
 console.log(out.join('\n\n'));
