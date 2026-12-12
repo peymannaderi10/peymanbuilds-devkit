@@ -1,6 +1,6 @@
 {
   "name": "devkit",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Two tested ways of working with Claude Code (Human-in-the-Loop and Autonomous), /mode to switch, a mockup-first design loop with pinned comments, a roadmap convention, and a weekly sweep that proposes improvements for your approval.",
   "author": {
     "name": "peymanbuilds",
