@@ -278,7 +278,7 @@ Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-wi
 
 **Measuring.** A hook works out how full the main conversation is, against the auto-compact window (the point where Claude Code would compact by itself). From 50% Claude is given the level on every turn, and it tells you when it passes 60, 70 and 80%.
 
-**The status line.** `/devkit:setup` offers a line under the prompt: model, git branch, context level and the session's cost. It also makes the guard exact, because it passes on Claude Code's own figures. Without it the guard reads the last reply's token count from the conversation file and takes the window size from your settings, or assumes 200,000 tokens. That errs early, never late.
+**The status line.** `/devkit:setup` offers a line under the prompt, styled after ponytail's band: a coloured gauge of the context level, the session's cost and agent time, the model and the git branch. It also makes the guard exact, because it passes on Claude Code's own figures. Without it the guard reads the last reply's token count from the conversation file and takes the window size from your settings, or assumes 200,000 tokens. That errs early, never late.
 
 **The limit.** Past 85% a hook refuses every new agent and workflow, in both modes. Agents already running finish. If Claude tries to end its turn past the limit with no fresh handoff, it is sent back once to write one.
 

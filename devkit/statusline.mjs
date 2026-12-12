@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Status line for Claude Code: model, git branch, and how full the context is.
+// Status line for Claude Code: how full the context is, the session's cost and agent time, the model and the branch.
 // /devkit:setup copies this file to ~/.claude/devkit-statusline.mjs when the owner asks for it,
 // because the plugin's own folder changes name with every version. It stands alone: no imports from the devkit.
 // It also leaves the exact reading where the devkit's context guard looks for it. The percentage is Claude Code's
@@ -36,10 +36,20 @@ async function main() {
   } catch { /* not a git repository */ }
 
   const pct = used != null ? Math.floor(used) : size ? Math.floor((total * 100) / size) : null;
-  const ctx = pct == null ? 'ctx ?' : `ctx ${pct}%${pct > AGENT_PCT ? ' · hand off' : ''}`;
+
+  // One line in the manner of ponytail's band: a dot, the figures, then where you are.
+  const colour = pct == null ? '' : pct > AGENT_PCT ? '\x1b[31m' : pct >= 60 ? '\x1b[33m' : '\x1b[32m';
+  const dim = '\x1b[2m', off = '\x1b[0m';
+  const filled = pct == null ? 0 : Math.max(0, Math.min(10, Math.round(pct / 10)));
+  const ctx = pct == null ? 'ctx ?'
+    : `${colour}\u25cf ctx ${pct}% ${'\u25b0'.repeat(filled)}${dim}${'\u25b1'.repeat(10 - filled)}${off}${pct > AGENT_PCT ? `${colour} hand off${off}` : ''}`;
   const cost = Number(input.cost?.total_cost_usd);
-  console.log([input.model?.display_name || '?', branch, ctx, Number.isFinite(cost) && cost > 0 ? `$${cost.toFixed(2)}` : '']
-    .filter(Boolean).join(' | '));
+  const ms = Number(input.cost?.total_api_duration_ms);
+  const mins = Number.isFinite(ms) && ms > 0 ? Math.round(ms / 60000) : 0;
+  const time = mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : mins > 0 ? `${mins}m` : '';
+  console.log([ctx, Number.isFinite(cost) && cost > 0 ? `$${cost.toFixed(2)}` : '', time,
+    `${dim}${input.model?.display_name || '?'}${off}`, branch ? `${dim}${branch}${off}` : '']
+    .filter(Boolean).join('  '));
 }
 
 try { await main(); } catch { console.log('ctx ?'); }

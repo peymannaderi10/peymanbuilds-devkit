@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.4.0-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.4.1-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -88,7 +88,7 @@ The lock sees only the commands Claude runs in that project. It does not stop an
 
 A long session with many agents fills its context window, and a session that runs out mid-task loses its place. The devkit treats context as a budget:
 
-- **It measures it.** From 50% full, Claude is told the level every turn and mentions it to you at 60, 70 and 80%. An optional status line under the prompt shows it all the time, for example `Fable 5.2 | main | ctx 61% | $12.35`.
+- **It measures it.** From 50% full, Claude is told the level every turn and mentions it to you at 60, 70 and 80%. An optional status line under the prompt shows it all the time, for example `● ctx 61% ▰▰▰▰▰▰▱▱▱▱  $12.35  19m  Fable 5.2  main`, green, amber past 60% and red past 85%.
 - **Past 85%, no new agent can start.** A hook refuses the call, in either mode. Agents already running finish and report.
 - **Then `/carryover`.** Claude lands the work, brings the roadmap, ledger and lessons up to date, rewrites `docs/HANDOFF.md`, and gives you a post-clear prompt: one block to paste into a cleared or new session, naming the files to read in order, the exact first action, and the limits that must not be forgotten.
 

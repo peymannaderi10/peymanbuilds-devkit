@@ -45,7 +45,7 @@ Tell the person what the installed tools send, and let them decide:
 
 ## 5. The status line: ask first
 
-The devkit can show the model, the git branch, how full the context is and the session's cost under the prompt, for example `Fable 5.2 | main | ctx 61% | $12.35`. The same reading makes the context guard exact; without it the guard estimates from the conversation file and assumes the smaller window, so it may refuse agents earlier than it needs to.
+The devkit can show how full the context is, the session's cost and agent time, the model and the git branch under the prompt, for example `● ctx 61% ▰▰▰▰▰▰▱▱▱▱  $12.35  19m  Fable 5.2  main`. The gauge is green, amber past 60% and red past 85%. The same reading makes the context guard exact; without it the guard estimates from the conversation file and assumes the smaller window, so it may refuse agents earlier than it needs to.
 
 Ask the person whether they want it. If yes:
 
