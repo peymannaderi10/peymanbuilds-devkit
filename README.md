@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.9.0-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.10.0-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -24,7 +24,7 @@ It gives you:
 - **Two modes on one engine.** You steer every step, or you approve a goal and let it run to a checked finish line.
 - **One command to switch**, at any point in a project, with no restart.
 - **Show first.** Before work that rests on something only you can judge by looking at it, Claude puts it in front of you to correct, in any kind of project.
-- **Work goes on while you are away.** At a gate that waits on you, Claude first clears what does not need you, with several agents at once where the pieces are independent, inside a limit you set. Each agent has a reach it may not leave.
+- **Work goes on while you are away.** At a gate that waits on you, Claude first clears what does not need you, with as many agents at once as the pieces allow and the machine keeps up with. The devkit learns that number from the machine; you set nothing. Each agent has a reach it may not leave.
 - **Design before you build.** A clickable mockup you comment on in the browser, round after round, before a line of the real screen is written.
 - **Skills that fit the project, found per project.** The devkit brings the method and names no skill. It reads what each project is, finds the skills that fit it, and installs them for that project alone.
 - **A weekly research sweep** that looks for better methods and tools, and for better replacements for the skills your projects use, and proposes changes. Nothing changes without your approval.
@@ -208,7 +208,7 @@ The project needs a mode already, tests that run, no uncommitted changes, and a 
 | `/mode status` | Shows the current mode and where the project stands on its roadmap |
 | `/carryover` | Lands the work, updates the records, and gives you a post-clear prompt to continue in a fresh session |
 | `/memory-tidy` | Reviews the project's Claude memory for conflicts, stale notes and duplicates, and cleans up what you approve |
-| `/mode agents` | Shows or sets which model agents run on in a project, and how many may run at once |
+| `/mode agents` | Shows or sets which model agents run on in a project, so they do not all run on the most expensive one |
 | `/mode lock` | Puts a one-job-at-a-time lock on a shared resource, so a lesson is enforced and not only written down |
 | `/show-first` | Puts something in front of you to inspect and correct before work is built on it, and takes your corrections in as the input to that work |
 | `/mockup` | Design a screen as a clickable mockup and review it with pinned comments |
@@ -302,7 +302,7 @@ Known limits, stated plainly:
 - Finding a skill costs a search the first time. After that the scout reuses what your other projects already have, from a record kept on your machine.
 - A resource lock sees only the commands Claude runs in that project. It does not stop another person, a job started outside Claude, or a guarded command hidden inside a script. A job turned away by the lock retries until its turn comes; it is not queued.
 - The context guard is exact when the devkit's status line is on. Without it, it estimates from Claude Code's conversation file, whose format is not a documented interface, and assumes the smaller window unless your settings name one; it then refuses agents earlier than it needs to, never later.
-- The limit on agents at once is a rule Claude follows; the devkit does not count running agents. What it enforces is a floor on free memory (2 GB unless you change it), under which no new agent starts.
+- How many agents run at once is learned, not set. The devkit refuses a new agent while memory or the processor is short (under 2 GB free, or over 90% busy, unless you change those), notes how many were running, and after two such moments tells each session the number the machine keeps up with. Until then there is no number. It cannot tell a light agent from a heavy one, and it does not see load from programs outside Claude Code as anything but pressure.
 - Skills, hooks and settings installed for a project act by folder. A build worktree is kept inside the project folder, at `.worktrees/`, so they reach it; one placed beside the project is out of their reach.
 - Tested on Windows. macOS and Linux should work the same way but have not been run.
 

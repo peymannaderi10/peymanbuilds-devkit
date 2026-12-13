@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lessons } from './lessons.mjs';
 import { memoryDue } from './memory.mjs';
+import { learned } from './agent-load.mjs';
 
 const root = process.env.CLAUDE_PLUGIN_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = process.env.CLAUDE_PLUGIN_DATA || '';
@@ -52,6 +53,12 @@ try {
   }
 } catch { /* no CLAUDE.md, no mode block or an unknown mode: say nothing */ }
 
-const learned = lessons();
-if (learned) out.push(learned);
+// How many agents this machine keeps up with, learned from the times it ran short.
+try {
+  const n = learned();
+  if (n) out.push(`Devkit: this machine has run short of memory or processor with more than ${n} agent${n === 1 ? '' : 's'} running at once. Keep to ${n} at a time for agents that build, run tests or open a browser; agents that only read and search may go over it.`);
+} catch { /* no figure yet */ }
+
+const lessonsText = lessons();
+if (lessonsText) out.push(lessonsText);
 console.log(out.join('\n\n'));
