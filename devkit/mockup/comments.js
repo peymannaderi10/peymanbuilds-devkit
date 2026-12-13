@@ -102,6 +102,8 @@
     '.dkc-btn[aria-pressed="true"]{background:#f4f5f7;color:#14161a;border-color:#f4f5f7}',
     '.dkc-saved{padding:0 6px;color:#aab1bb;font-size:12px}',
     '.dkc-pointing,.dkc-pointing *{cursor:crosshair!important}',
+    // On a narrow window the bar would lie over the bottom of the page, where a phone screen keeps its main button.
+    '@media (max-width:600px){.dkc-bar{top:8px;bottom:auto;right:8px}}',
     '.dkc-hover{position:absolute;z-index:2147482000;pointer-events:none;border:2px solid #2f6bff;border-radius:4px;background:rgba(47,107,255,.08)}',
     '.dkc-pin{position:absolute;z-index:2147482500;width:24px;height:24px;margin:-24px 0 0 0;border-radius:50% 50% 50% 2px;background:#ff7a1a;color:#fff;border:2px solid #fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}',
     '.dkc-pin[data-state="done"]{background:#1f9d55}.dkc-pin[data-state="changed"]{background:#2f6bff}.dkc-pin[data-state="not done"]{background:#d93025}',
@@ -228,9 +230,15 @@
     var ok = el('button', 'dkc-btn dkc-primary', 'Save'); ok.type = 'button';
     row.appendChild(del); row.appendChild(ok); box.appendChild(row);
     root.appendChild(box);
+    // Keep the whole box, Save button included, inside the window whatever the page's layout is:
+    // beside the pin where it fits, above the pin near the bottom edge, and scrolling inside itself
+    // on a window shorter than the box.
+    box.style.maxWidth = (innerWidth - 40) + 'px'; box.style.maxHeight = (innerHeight - 40) + 'px'; box.style.overflowY = 'auto';
+    var w = box.offsetWidth, h = box.offsetHeight;
     var x = parseFloat(anchor.style.left) + 16, y = parseFloat(anchor.style.top) + 16;
-    box.style.left = Math.max(8, Math.min(x, scrollX + innerWidth - 316)) + 'px';
-    box.style.top = Math.max(8, y) + 'px';
+    if (y + h > scrollY + innerHeight - 8) y = parseFloat(anchor.style.top) - 40 - h;
+    box.style.left = Math.max(scrollX + 8, Math.min(x, scrollX + innerWidth - w - 8)) + 'px';
+    box.style.top = Math.max(scrollY + 8, Math.min(y, scrollY + innerHeight - h - 8)) + 'px';
     ta.focus();
     function save() {
       var words = ta.value.trim();

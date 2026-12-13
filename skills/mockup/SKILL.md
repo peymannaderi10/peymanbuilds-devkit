@@ -78,7 +78,7 @@ Start the mockup server in the background and give the owner the address it prin
 node "${CLAUDE_PLUGIN_ROOT}/devkit/mockup/serve.mjs" docs/mockups/<name>
 ```
 
-Check it yourself first with `playwright-cli`: every screen loads, `console` shows no errors, and a screenshot of each screen looks right.
+Check it yourself first with `playwright-cli`: every screen loads, `console` shows no errors, and a screenshot of each screen looks right. Check that the page leaves the comment tool usable too: on each screen, at the window size the owner will use, start a comment on something at the bottom edge and confirm its Save button is inside the window and can be clicked. A screen that fills the window and does not scroll is where this goes wrong.
 
 Then tell the owner how to review, in these words or close to them:
 
