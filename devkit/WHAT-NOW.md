@@ -74,4 +74,6 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 **Claude's memory:** about once a month per project a note says the memory is due for a tidy. `/memory-tidy` reviews it, reports first, and changes only what you approve.
 
+**While you are away:** at a gate that waits on you, Claude first does what does not need you, with several agents at once where the pieces are independent. `/mode agents` sets the model they run on and how many may run at once.
+
 **Handy:** the commands can also be typed in full, as `/devkit:mode`, `/devkit:stack-scout` and `/devkit:setup`. `/mode status` shows the current mode and where the project stands on its roadmap (`docs/ROADMAP.md`).

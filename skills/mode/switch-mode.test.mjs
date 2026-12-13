@@ -33,5 +33,13 @@ assert.equal(run('agents', 'same').status, 0);
 assert.equal(read('.claude/settings.local.json').env, undefined);
 assert.equal(spawnSync('node', [script, 'agents', 'gpt', dir], { encoding: 'utf8' }).status, 1);
 
+// the soft limit on agents at once: shown, set, kept beside other settings, refused out of range
+assert.match(run('agents', 'limit').stdout, /agent limit: 3 \(no choice recorded\)/);
+assert.equal(spawnSync('node', [script, 'agents', 'limit', '5', dir], { encoding: 'utf8' }).status, 0);
+assert.equal(read('.claude/settings.local.json').env.DEVKIT_AGENT_LIMIT, '5');
+assert.match(run('agents', 'limit').stdout, /agent limit: 5/);
+assert.ok(read('.claude/settings.local.json').permissions.deny.length > 0, 'other settings kept');
+assert.equal(spawnSync('node', [script, 'agents', 'limit', '0', dir], { encoding: 'utf8' }).status, 1);
+
 fs.rmSync(dir, { recursive: true, force: true });
 console.log('switch-mode: all checks passed');

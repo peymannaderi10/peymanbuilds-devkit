@@ -45,10 +45,11 @@ Run the three sweeps as parallel subagents so the search results stay out of thi
 - signs it is abandoned: no commits or releases for about 60 days, maintainers gone quiet
 - whether the commands in `${CLAUDE_PLUGIN_ROOT}/devkit/templates/` still exist
 
-**C. Challengers.** For each role (HITL engine, autonomous engine, plan state, restraint, UI quality, browser checks, security testing):
+**C. Challengers.** For each role the method has (the engine in each mode, plan state and the finish-line gate, restraint, the context budget and carry-over, memory upkeep, lessons and locks, browser checks, security testing):
 - look at GitHub trending and topics, Hacker News, and r/ClaudeCode for candidates
 - search the skills directory, once per role, with the version pinned as `skills_cli` in `stack.json`: `DISABLE_TELEMETRY=1 npx -y skills@<version> find "<the role, in two or three words>"`. It prints up to 25 results with install counts and changes nothing on disk. Every result is a lead: the directory does not vet what it lists and install counts can be inflated, so open the repository and note its stars, its maintainers and when it last changed. A high install count beside a handful of stars is a warning. Never run its `add` command in a sweep, and never install its `find-skills` skill
 - social media is a lead, never evidence
+- then one look that is not tied to a role: what has become widely used among coding-agent tools since the last sweep that does a job the method has no role for? Name the job, and say whether the method should have that role. A new kind of tool is found this way, not by chance
 
 **D. What the projects on this machine use.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/state.mjs" "${CLAUDE_PLUGIN_DATA}" project-skills`. It lists every skill and plugin that `/stack-scout project` installed, with its project, its source and the date. If it prints `none`, skip this part. For each distinct one:
 - open its repository: a newer release, open security problems, signs it is abandoned

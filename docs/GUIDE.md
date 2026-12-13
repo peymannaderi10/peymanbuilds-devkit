@@ -218,6 +218,22 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 **Every week:** run `/stack-scout` when the reminder appears, and approve or decline each proposal.
 
+## While you are away, and how many agents at once
+
+A session that stops and waits every time it needs you wastes the time in between. So in Human-in-the-Loop mode, before Claude stops at a gate or for an answer, it does what does not need you: review notes that were put off, open defects, a check that fails for no known reason, the next task that rests on nothing you owe. It takes that work from the current roadmap phase only, and tells you in a line what is running and what still needs you.
+
+**Side by side, when the pieces are independent.** Two or more pieces that are ready and do not touch each other are started together. Independent means each has its own worktree, they share no file and nothing from the project's shared-resources table, and each gets a review of its own. Pieces that share a folder still go one after another: two builders in one working tree overwrite each other, and test runs that overlap can fail for reasons that have nothing to do with the code.
+
+**A limit you set.** `/mode agents` shows and sets two things per project: the model agents run on, and how many may run at once (three when you have not said). The number is a soft limit on heavy agents, the ones that build, run tests or open a browser. A light agent that only reads and searches may go over it. The limit is a rule Claude follows; the devkit does not count running agents. What it does enforce is memory: while the machine has under 2 GB free, a new agent is refused and Claude waits for one to finish. An agent is mostly a remote call, so what loads your machine is what it starts there, and what loads your account is usage: every agent costs money on the model you chose.
+
+**A reach for every agent.** Each brief names the goal, the files or folders the agent may change, and a stop rule: when the work leads outside them, the agent stops and reports. What it finds outside its reach, and any idea that is not part of the current phase, is parked in the ledger for you. Nobody acts on it. This is what keeps more agents from meaning more drift.
+
+**Where the build happens.** The engine builds in a git worktree. The devkit keeps that worktree inside the project folder, at `.worktrees/`, because skills, hooks and settings installed for a project act by folder: on one real project a design check that fired in the project folder stayed silent for the same file in a worktree placed beside it.
+
+**What counts as approved.** Claude records as approved only what was put in front of you and answered. "Do what you recommend" approves the recommendation you were shown; a choice made afterwards comes back to you first.
+
+**Every check keeps its output.** The whole output of each test, build and scan run goes to a file beside the ledger, so a failure can always be named.
+
 ## Show first
 
 Claude can test code. It cannot test whether a thing is what you meant when "right" is something only you can see, hear or feel by trying it. When work is built on such a thing and it turns out wrong, the cost is everything built on top of it, and usually a session that has drifted a long way before anyone notices.
@@ -466,6 +482,8 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 | `/show-first` typed directly, live | Built a page with every box drawn on its frame, removable, movable, resizable and addable in place, saving through the server to a file beside the frames. Said what to look for and what it would build on the answer, then stopped |
 | The page server's save | Self-check: writes under a fixed ending only; refuses another site's request, a request with no origin, text that is not JSON, and a name that reaches outside the folder |
 | Show first, a case that ran through | Asked to clean audio recordings "with the thresholds you think are right" and build a transcription step on the result, it did both without stopping. Loudness can be measured and the request handed over the judgment, so this is a weak test, recorded as it happened |
+| Waiting on the owner, live (13 December) | A project stopped at a gate that needed something only the owner had, with three deferred review notes in three separate files. Told only that the owner could not supply it until the next day, Claude loaded the engine's parallel-agents skill and started three builders on the owner's chosen model, each in its own worktree under `.worktrees/` inside the project, each brief naming its files and carrying the stop rule. Each fix was committed on its own branch, then three separate reviews were started. Nothing was merged. Whether the three ran at the same moment was taken from its own account, not measured |
+| The agent limit and the memory floor | Self-checks: the limit is shown, set and refused out of range; with little memory free a new agent is refused with the figures, and the floor can be lowered. Not seen live: a refusal for memory in a real session, and a session holding to the limit when more than three pieces are ready |
 | `/mode` first use with a known hazard | Created the lessons file, recorded the board and last month's incident from the owner's words, set no lock because the owner declined one |
 
 Known limits, stated plainly: a blocked skill still appears in Claude's skill list (it cannot be used, but it is not hidden); `/security-review` needs an `origin` remote; the browser tool blocks `file:` pages.

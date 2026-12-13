@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.8.1-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.9.0-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -24,6 +24,7 @@ It gives you:
 - **Two modes on one engine.** You steer every step, or you approve a goal and let it run to a checked finish line.
 - **One command to switch**, at any point in a project, with no restart.
 - **Show first.** Before work that rests on something only you can judge by looking at it, Claude puts it in front of you to correct, in any kind of project.
+- **Work goes on while you are away.** At a gate that waits on you, Claude first clears what does not need you, with several agents at once where the pieces are independent, inside a limit you set. Each agent has a reach it may not leave.
 - **Design before you build.** A clickable mockup you comment on in the browser, round after round, before a line of the real screen is written.
 - **Skills that fit the project, found per project.** The devkit brings the method and names no skill. It reads what each project is, finds the skills that fit it, and installs them for that project alone.
 - **A weekly research sweep** that looks for better methods and tools, and for better replacements for the skills your projects use, and proposes changes. Nothing changes without your approval.
@@ -207,7 +208,7 @@ The project needs a mode already, tests that run, no uncommitted changes, and a 
 | `/mode status` | Shows the current mode and where the project stands on its roadmap |
 | `/carryover` | Lands the work, updates the records, and gives you a post-clear prompt to continue in a fresh session |
 | `/memory-tidy` | Reviews the project's Claude memory for conflicts, stale notes and duplicates, and cleans up what you approve |
-| `/mode agents` | Shows or sets which model agents run on in a project, so they do not all run on the most expensive one |
+| `/mode agents` | Shows or sets which model agents run on in a project, and how many may run at once |
 | `/mode lock` | Puts a one-job-at-a-time lock on a shared resource, so a lesson is enforced and not only written down |
 | `/show-first` | Puts something in front of you to inspect and correct before work is built on it, and takes your corrections in as the input to that work |
 | `/mockup` | Design a screen as a clickable mockup and review it with pinned comments |
@@ -288,6 +289,7 @@ Everything here was run for real on 9 December 2026, on Windows, not read from d
 | The mockup comment tool, in a real browser | Pinned comments saved to disk; answers coloured the pins; stayed clickable above a maximum z-index panel, a modal dialog and a popover, with a comment saved from inside each |
 | Skills found per project (12 December) | With no skill named anywhere in the devkit, `/stack-scout project` read three projects and worked out what each needs: design and motion for a plain web page, the same plus its framework for a Next.js project, and modelling and pipeline practice for a Python data job, with no design need at all. It proposed only what fitted from what the machine already had, and installed and searched nothing before being asked. The kickoff ran the same look once the stack was settled, and `/mockup` offered it where a project had no design skill. The guide lists each run and what has not been seen live |
 | Show first, live (12 December) | Where tests settled it, nothing was built to look at. In five kinds of work the rule never names (categorising tickets, an email series, event seating, a phone menu, notification sounds), Claude showed the thing and stopped before building on it; in the seating and phone-menu cases the version without the rule built everything in one go. Asked to train on a detector's own unchecked output, it wrote no training code in five runs, where the version without the rule wrote it; with the final wording it offered, then built, a page to correct the boxes on the images. `/show-first` typed directly built that page and stopped for the owner. The guide lists each run, including one that ran straight through |
+| Waiting on the owner, live (13 December) | Told only that the owner could not supply what a gate needed until the next day, Claude started three builders at once on three deferred notes, each in its own worktree inside the project with a brief naming its files and a stop rule, then a separate review of each. Nothing was merged |
 | Lessons, live | The lessons file reached the main session and an agent it started. A plan and an Autonomous handoff that each contradicted a lesson were both stopped before anything ran, with the lesson named. Told about a device it had frozen, Claude wrote the entry first, named itself as the cause, and marked the rule as not enforced |
 | The resource lock, live | Three agents started at once each had the plain command refused, went through the lock, and ran one after another with no overlap. `/mode lock` set the lock up in a project and proved it in the same session |
 
@@ -300,6 +302,8 @@ Known limits, stated plainly:
 - Finding a skill costs a search the first time. After that the scout reuses what your other projects already have, from a record kept on your machine.
 - A resource lock sees only the commands Claude runs in that project. It does not stop another person, a job started outside Claude, or a guarded command hidden inside a script. A job turned away by the lock retries until its turn comes; it is not queued.
 - The context guard is exact when the devkit's status line is on. Without it, it estimates from Claude Code's conversation file, whose format is not a documented interface, and assumes the smaller window unless your settings name one; it then refuses agents earlier than it needs to, never later.
+- The limit on agents at once is a rule Claude follows; the devkit does not count running agents. What it enforces is a floor on free memory (2 GB unless you change it), under which no new agent starts.
+- Skills, hooks and settings installed for a project act by folder. A build worktree is kept inside the project folder, at `.worktrees/`, so they reach it; one placed beside the project is out of their reach.
 - Tested on Windows. macOS and Linux should work the same way but have not been run.
 
 ## Updating

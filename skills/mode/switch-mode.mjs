@@ -15,6 +15,26 @@ const START = '<!-- DEVKIT-MODE:START -->';
 const END = '<!-- DEVKIT-MODE:END -->';
 
 const argv = process.argv.slice(2);
+
+// The soft limit on agents running at once. Each person's own choice, so it lives in
+// settings.local.json beside the agent model; the mode's rules tell Claude to read it here.
+//   node switch-mode.mjs agents limit [n] [projectDir]
+if (argv[0] === 'agents' && argv[1] === 'limit') {
+  const given = /^\d+$/.test(argv[2] || '');
+  const file = path.join(path.resolve((given ? argv[3] : argv[2]) || process.cwd()), '.claude', 'settings.local.json');
+  const s = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  if (!given) {
+    console.log(`agent limit: ${s.env?.DEVKIT_AGENT_LIMIT || '3 (no choice recorded)'}`);
+    process.exit(0);
+  }
+  const n = Number(argv[2]);
+  if (n < 1 || n > 16) { console.error('usage: switch-mode.mjs agents limit [1-16] [projectDir]'); process.exit(1); }
+  s.env = { ...(s.env || {}), DEVKIT_AGENT_LIMIT: String(n) };
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(s, null, 2) + '\n');
+  console.log(`agent limit: ${n}`);
+  process.exit(0);
+}
 const KNOWN = ['same', 'fable', 'opus', 'sonnet', 'haiku'];
 const agentsShow = argv[0] === 'agents' && !KNOWN.includes(argv[1]) && argv.length <= 2;
 const [mode, dirArg] = argv[0] === 'agents' ? ['agents', agentsShow ? argv[1] : argv[2]] : argv;

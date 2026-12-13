@@ -25,7 +25,8 @@
   },
   "watch": [
     "Shannon (KeygraphHQ/shannon)",
-    "shadcn skill (shadcn-ui/ui): runs an unpinned package at load"
+    "shadcn skill (shadcn-ui/ui): runs an unpinned package at load",
+    "context-mode (mksglu/context-mode): keeps tool output out of the context. Not added on 2026-12-13: needs Node 24.15+, denies WebFetch and whole-file reads, keeps its own state for use after compaction, upgrades itself; see SCOUT-LOG"
   ],
   "skills_cli": "1.10.1"
 }

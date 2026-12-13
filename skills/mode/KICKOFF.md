@@ -21,7 +21,7 @@ Run `<switch script> hitl`. It writes the mode's rules into `CLAUDE.md` and bloc
 Your first message to the owner. Keep it to these, and wait for the answers:
 
 1. One or two lines on what you found: a new project or an existing one, and the mode is on.
-2. **Which model should agents run on?** Follow **agents** in the skill file you came from. Ask this before any agent is started, every time.
+2. **Which model should agents run on, and how many at once?** Follow **agents** in the skill file you came from. Ask this before any agent is started, every time.
 3. If the folder is not a git repository: may you run `git init`? Without git there is no way back from a bad change.
 4. Each thing from "What can get in the way" that is present: keep, change or remove?
 

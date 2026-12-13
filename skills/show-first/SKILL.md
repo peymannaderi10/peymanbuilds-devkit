@@ -64,7 +64,7 @@ Check it yourself with `playwright-cli` before the owner sees it: the page loads
 
 ## 4. Put it in front of the owner, and stop
 
-Tell the owner four things: what they are looking at, what to look for, how to say it is right or change what is not, and what you will build on it once they answer.
+Tell the owner four things: what they are looking at, what to look for, how to say it is right or change what is not, and what you will build on it once they answer. When it could be mistaken for the finished thing (a plain test page, a sample, a stand-in), say first what it is not.
 
 Then stop. The work that rests on it starts after their answer. In Autonomous mode the mode's own rule applies: leave it ready, say so in the handoff, and stop.
 
@@ -72,7 +72,7 @@ Then stop. The work that rests on it starts after their answer. In Autonomous mo
 
 1. Read what they saved and what they said. Turn it into the form the next step reads, and keep what you showed beside it, so the difference between the two stays on record.
 2. **Look at the corrections as a whole before using them.** Many corrections of one kind mean the step that produced the thing is wrong. Say so, and fix that step, before the owner corrects the rest by hand.
-3. Record it under "Decided" in `docs/ROADMAP.md`, or in `docs/HANDOFF.md` where there is no roadmap: what was shown, the date, what the owner changed, and what their yes covers.
+3. Record it under "Decided" in `docs/ROADMAP.md`, or in `docs/HANDOFF.md` where there is no roadmap: what was shown, the date, what the owner changed, and what their yes covers. Record only what they saw and answered; a choice you made afterwards goes back to them first.
 4. Their yes covers the thing as shown. When it is made again or grows, the new part is unseen: say so, and show the difference, not the whole again.
 
 Done when the next step reads the owner's version, and the record says what they confirmed.

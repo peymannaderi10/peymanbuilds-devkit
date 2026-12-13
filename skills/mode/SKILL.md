@@ -57,6 +57,7 @@ Which model the agents you start run on. Without a choice they run on the chat m
 - To set it, ask the owner, giving the four choices and what each costs them: `same` (the chat model: strongest, dearest), `opus`, `sonnet` (a good default for reading, searching and routine building), `haiku` (cheapest; fine for lookups). Recommend one for this project's work and say why. Then run `node "${CLAUDE_SKILL_DIR}/switch-mode.mjs" agents <choice>`.
 - The script writes `CLAUDE_CODE_SUBAGENT_MODEL` into this project's `.claude/settings.local.json`. Claude Code reads it when a session starts, so **for the rest of this session pass the chosen model as `model` on every agent you start.** From the next session it applies by itself to every agent that has no model of its own.
 - The owner can name a different model for one task at any time; pass that as `model` for that agent.
+- **How many at once.** `node "${CLAUDE_SKILL_DIR}/switch-mode.mjs" agents limit` shows the soft limit on agents running at the same time, and `agents limit <n>` sets it; 3 applies when none is set. Ask for it together with the model. It limits heavy agents (ones that build, run tests or open a browser); light ones that only read and search may go over it. Separately, the devkit refuses a new agent while the machine has under 2 GB of memory free (`DEVKIT_MIN_FREE_MB` changes that floor).
 
 ## Do not
 
