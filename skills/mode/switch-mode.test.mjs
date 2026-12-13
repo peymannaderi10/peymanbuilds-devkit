@@ -35,6 +35,14 @@ fs.rmSync(path.join(dir, '.impeccable'), { recursive: true });
 assert.equal(run('ui', 'taste').status, 0);
 assert.equal(run('ui', 'impeccable').status, 0);
 assert.ok(!fs.existsSync(path.join(dir, '.impeccable', 'config.json')), 'a config we created is removed again');
+// the set's own choices: only "taste" blocks impeccable; "web" and "off" clear the block
+assert.equal(run('ui', 'taste').status, 0);
+assert.match(run('ui', 'web').stdout, /web interface set: on\ndesign skill: impeccable\n/);
+assert.ok(!(read('.claude/settings.local.json').permissions?.deny || []).includes(RULE));
+assert.equal(run('ui', 'taste').status, 0);
+assert.match(run('ui', 'off').stdout, /web interface set: off\ndesign skill: none\n/);
+assert.ok(!(read('.claude/settings.local.json').permissions?.deny || []).includes(RULE));
+assert.ok(!fs.existsSync(path.join(dir, '.impeccable', 'config.json')));
 assert.equal(run('ui', 'nonsense').status, 1);
 assert.equal(run('status').stdout.trim(), 'mode: hitl');
 

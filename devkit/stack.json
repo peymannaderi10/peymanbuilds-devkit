@@ -6,7 +6,9 @@
     "superpowers",
     "mattpocock-skills",
     "planning-with-files",
-    "ponytail",
+    "ponytail"
+  ],
+  "web_ui": [
     "impeccable",
     "transitions-dev",
     "transitions-polish",
@@ -34,7 +36,7 @@
     "shadcn skill (shadcn-ui/ui): runs an unpinned package at load"
   ],
   "motion": {
-    "plain CSS, any project and every mockup": [
+    "plain CSS, any web project and its mockups": [
       "transitions-dev",
       "transitions-polish"
     ],

@@ -1,6 +1,6 @@
 ---
 name: mockup
-description: Design a user interface as a clickable mockup in plain HTML, CSS and JavaScript, let the owner pin comments on it in the browser, fix what they ask, and repeat until they approve, before any of it is built in the project's real stack. Use when the user types /mockup, asks for a mockup, prototype or design to review, starts UI work on a new screen or a redesign, or gives a reference site to base a design on.
+description: Design anything a person will look at or use (a web page, an app or desktop screen, a dashboard, a report) as a clickable mockup in plain HTML, CSS and JavaScript, let the owner pin comments on it in the browser, fix what they ask, and repeat until they approve, before any of it is built in the project's real stack. Use when the user types /mockup, asks for a mockup, prototype or design to review, starts UI work on a new screen or a redesign, or gives a reference site to base a design on.
 argument-hint: <what to design> | review | approve
 ---
 
@@ -14,12 +14,15 @@ This is owner-in-the-loop work. In Autonomous mode, build a mockup only if the h
 
 ## 1. Load the design skill, and know who the product is for
 
-The mockup is designed with the project's design skill, from the first decision. Without it the result comes out generic, however good the reference.
+The mockup is designed with the project's design skill, from the first decision. Without one the result comes out generic, however good the reference.
 
-1. Load the design skill now, with the Skill tool: `impeccable:impeccable`, unless the owner switched the project's design skill with `/mode ui` (then `design-taste-frontend`, alone or beside it). Follow its own setup steps, including the reference it tells you to read immediately before editing any UI.
-2. If the project has no `PRODUCT.md`, write it before designing anything: run the design skill's `init`, which asks the owner who the product is for and what it must feel like. Put its questions in the same round as the questions in step 2 below, so the owner answers once.
+1. Find the design skill in this session's skill list: `impeccable:impeccable`, or `design-taste-frontend` where the owner chose taste-skill with `/mode ui` (alone or beside it). Load it now with the Skill tool, and follow its own setup steps, including the reference it tells you to read immediately before editing any UI.
+2. Neither is in the list: the web interface set is off in this project. What you do depends on what the real build is.
+   - **The product's own web interface** (pages its users will open in a browser): offer the set before designing anything. `/devkit:mode ui web` turns it on for this project only: a design skill and motion skills, pinned. On a yes, follow `/devkit:mode ui web`, then load the design skill. On a no, go on without one.
+   - **Anything else** (a desktop or mobile toolkit, a game engine, a terminal, an internal tool or review page): go on without a design skill. The style guide from the references and the owner's rounds of comments set the bar, and the set stays off.
+3. If the project has no `PRODUCT.md`, ask the owner before designing anything: who the product is for and what it must feel like. With a design skill loaded, its `init` asks; without one, ask yourself, and write the file from the answers. A README says what the product is; only the owner says how it must feel. Put these questions in the same round as the questions in step 2 below, so the owner answers once.
 
-Done when the design skill is loaded in this session and `PRODUCT.md` exists and names who the product is for. If you hand any part of the build to an agent, its brief names the design skill to load and gives it `PRODUCT.md` and the style guide; an agent that builds UI without them builds the generic version.
+Done when `PRODUCT.md` exists, written from the owner's answers, and one of these holds: the design skill is loaded, the owner has declined the set, or the build is not the product's web interface. Nothing is designed before that. If you hand any part of the build to an agent, its brief names the design skill to load, when there is one, and gives it `PRODUCT.md` and the style guide; an agent that builds UI without them builds the generic version.
 
 ## 2. Understand what is wanted
 
@@ -54,10 +57,10 @@ Folder: `docs/mockups/<name>/`, one HTML file per screen, with shared `styles.cs
 - **Real-looking content.** Believable names, numbers and states, including the awkward ones: an empty list, a long name, an error, loading.
 - **Clickable.** Navigation between screens works, and so do the interactions the owner needs to judge: menus, tabs, dialogs, form states.
 - **Design tokens at the top of `styles.css`** as CSS custom properties: colours, type scale, spacing, radii, shadows, durations and easings. The real build takes these over, so name them plainly.
-- **Quality bar.** The design skill loaded in step 1 sets it. Keyboard focus is visible, contrast passes, and it holds together at a phone width and a wide desktop.
+- **Quality bar.** The design skill loaded in step 1 sets it; without one, the style guide does. Keyboard focus is visible, contrast passes, and it holds together at a phone width and a wide desktop.
 - **Design-check findings.** When the design hook reports a finding on a mockup page, fix it before the owner sees that page, or tell the owner what it is and why it is still there. Look at the rendered page before deciding a finding is wrong; a review frame or a fixture is a reason to tell the owner, and the ignore is theirs to approve.
-- **Spend the owner's usage on what they will see.** The owner's comments are the review: their first look comes before any separate critique round or review agent. Run one critique with the design skill just before asking for final approval.
-- **Motion.** Screen changes and state changes are part of what the owner is judging. Use the motion skills that are installed (see `${CLAUDE_PLUGIN_ROOT}/devkit/stack.json`) and keep to CSS unless the design needs more. Respect `prefers-reduced-motion`.
+- **Spend the owner's usage on what they will see.** The owner's comments are the review: their first look comes before any separate critique round or review agent. With a design skill loaded, run one critique with it just before asking for final approval.
+- **Motion.** Screen changes and state changes are part of what the owner is judging. With the web interface set on, use its motion skills (`motion` in `${CLAUDE_PLUGIN_ROOT}/devkit/stack.json` says which fits what). Keep to CSS unless the design needs more. Respect `prefers-reduced-motion`.
 
 Add the comment tool to every page, last thing before `</body>`:
 

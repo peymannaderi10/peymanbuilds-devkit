@@ -17,7 +17,7 @@ The plugin and the plugins it depends on are already installed; that happened wh
 ## 1. Look at what is there
 
 - `node --version`, `git --version`, `claude --version`. Node and git are required; stop if either is missing.
-- `claude plugin list --json`. Confirm `devkit`, `superpowers`, `mattpocock-skills`, `planning-with-files`, `ponytail` and `impeccable` are installed from the `peymanbuilds` marketplace and enabled.
+- `claude plugin list --json`. Confirm `devkit`, `superpowers`, `mattpocock-skills`, `planning-with-files` and `ponytail` are installed from the `peymanbuilds` marketplace and enabled.
 - **Duplicates.** If any of those five is also installed from another marketplace (for example `superpowers@claude-plugins-official`), tell the person: two copies of the same plugin means every skill and hook twice. Ask whether to uninstall the other copy. Do it only on a yes.
 - **An older, file-based install of this devkit.** If `~/.claude/devkit/`, `~/.claude/skills/mode/` or `~/.claude/skills/stack-scout/` exist, or `~/.claude/CLAUDE.md` has a `DEVKIT:START` block, or `~/.claude/settings.json` has a `sweep-due.mjs` hook, tell the person these are the old version and would run alongside the plugin. Ask whether to remove them. Back up `settings.json` and `CLAUDE.md` before editing either.
 
@@ -40,7 +40,6 @@ Offer one of these, not both, and only if the person wants exploit-proof scans:
 
 Tell the person what the installed tools send, and let them decide:
 
-- **impeccable** sends anonymous records of which design directions were shown and picked, and checks for updates daily. Turning this off (`npx impeccable telemetry off`) also stops it fetching design directions for new designs.
 - **ponytail** keeps its numbers on this machine unless a webhook is configured. Installing it prints a note about four settings that are not set; the defaults are right.
 
 ## 5. The status line: ask first

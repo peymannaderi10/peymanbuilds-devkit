@@ -47,7 +47,7 @@ The design tree must settle at least these before it can be empty:
 - what the first milestone is, and what the owner will see working when it is done
 - what is out of scope for now
 - the stack: language, framework, where it runs. Recommend one and say why; the owner decides. For an existing project: what stays and what may change
-- whether there is a user interface (if so, the first screen starts with `/mockup`)
+- whether there is a user interface, and whether it is built for the web (with any interface, the first screen starts with `/mockup`)
 - the data it keeps, and the outside services it talks to
 - anything that breaks, costs money or is shared with other people or jobs: a GPU machine, a device, a production database, a paid API. Each with its limit
 - how it will be tested
@@ -83,13 +83,13 @@ End with the next step, stated exactly:
 - Otherwise: start `brainstorming` on the first phase, and give it what the grilling settled, so it asks only what is still open.
 - The chosen stack is one the installed skills do not cover (a desktop UI toolkit, a mobile framework, a game engine): say so in one line and mention `/stack-scout project`, which looks for skills for a stack that is already chosen.
 - There are no tests yet: say that Autonomous mode waits until there are.
-- A UI project with no `PRODUCT.md`: offer `/impeccable init`. A marketing or company website: mention `/mode ui`.
+- The product has a web interface of its own (pages its users will open in a browser), and this session's skill list has no design skill (`impeccable:impeccable` or `design-taste-frontend`): offer the web interface set, in one question. It is a design skill and motion skills, pinned, installed for this project only: `/mode ui web`, or `/mode ui taste` or `both` for a marketing or company website. On a yes, follow **ui** in the skill file you came from, before the first mockup. An interface in another toolkit, or no interface: the set stays off, and you say nothing about it.
 
 ## What can get in the way
 
 - **Existing Claude settings.** Read `.claude/settings.json` and `.claude/settings.local.json` if they exist. Report and ask about:
    - *Hooks.* They run on every turn, without asking. A hook that formats, builds, tests or blocks writes can slow every step, fail the engine's own commits, or stop Autonomous mode half way.
-   - *Plugins switched on or off.* Another planning or workflow plugin left on means two sets of instructions at once. One of the devkit's own plugins switched off here (superpowers, mattpocock-skills, planning-with-files, ponytail, impeccable) means the mode will not work as described.
+   - *Plugins switched on or off.* Another planning or workflow plugin left on means two sets of instructions at once. One of the devkit's own plugins switched off here (superpowers, mattpocock-skills, planning-with-files, ponytail) means the mode will not work as described.
    - *Permission rules.* A deny rule can block commands the engine needs (git, tests, the browser check). A very broad allow rule removes a safety check during unattended work.
    - *Status line, environment variables, model pins.* They can hide ponytail's strip or force a different model than the user expects.
    - *Whether `settings.local.json` is committed.* `/mode` writes each person's mode into it. If it is tracked by git, one person's mode switch changes everyone's. Offer to add it to `.gitignore`; do not add it unasked.

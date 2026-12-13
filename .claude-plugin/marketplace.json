@@ -61,7 +61,7 @@
     },
     {
       "name": "impeccable",
-      "description": "UI quality checks. Pinned.",
+      "description": "UI quality checks. Pinned. Part of the optional web interface set, turned on per project with /mode ui.",
       "category": "design",
       "source": {
         "source": "git-subdir",
@@ -73,7 +73,7 @@
     },
     {
       "name": "transitions-dev",
-      "description": "Ready-made CSS transitions: page slides, modals, dropdowns, toasts, tabs, number changes. Plain CSS, no framework. Pinned.",
+      "description": "Ready-made CSS transitions: page slides, modals, dropdowns, toasts, tabs, number changes. Plain CSS, no framework. Pinned. Part of the optional web interface set, turned on per project with /mode ui.",
       "category": "design",
       "strict": false,
       "skills": [
@@ -89,7 +89,7 @@
     },
     {
       "name": "transitions-polish",
-      "description": "Tunes existing motion against one scale for duration, distance, easing and stagger. Pinned.",
+      "description": "Tunes existing motion against one scale for duration, distance, easing and stagger. Pinned. Part of the optional web interface set, turned on per project with /mode ui.",
       "category": "design",
       "strict": false,
       "skills": [
@@ -105,7 +105,7 @@
     },
     {
       "name": "react-view-transitions",
-      "description": "React's View Transition API for moving between screens. React 19.3+ or the Next.js App Router. Pinned.",
+      "description": "React's View Transition API for moving between screens. React 19.3+ or the Next.js App Router. Pinned. Part of the optional web interface set, turned on per project with /mode ui.",
       "category": "development",
       "strict": false,
       "skills": [
@@ -121,7 +121,7 @@
     },
     {
       "name": "gsap-skills",
-      "description": "GSAP animation: core, timelines, ScrollTrigger, plugins, SVG drawing, React and other frameworks. Pinned.",
+      "description": "GSAP animation: core, timelines, ScrollTrigger, plugins, SVG drawing, React and other frameworks. Pinned. Part of the optional web interface set, turned on per project with /mode ui.",
       "category": "design",
       "source": {
         "source": "url",

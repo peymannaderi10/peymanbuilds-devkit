@@ -35,7 +35,7 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 | Tool | One-time step | When |
 |---|---|---|
-| impeccable | `/impeccable init` | Once in any project with a user interface. It learns who the product is for |
+| impeccable | `/impeccable init` | Once in a project where the web interface set is on (`/mode ui web`). It learns who the product is for |
 | Matt Pocock's skills | none. **Do not run `/setup-matt-pocock-skills`** | That command sets up his own spec, ticket and build workflow, which does the same job as the engine. Running both gives a project two planning systems. This devkit uses only `/grill-me` and `/grill-with-docs` from his pack, and they need no setup. Run his setup only if you have decided to use his workflow instead of this one in that project |
 | `/security-review` | none | Built in. Run it before merging; it checks your changes for vulnerabilities. It needs an `origin` remote; in a repository without one, Claude reviews the diff by hand instead |
 | Strix | set `STRIX_LLM` and `LLM_API_KEY`, and have Docker running | Only if you want exploit-proof scans paid by API key |
@@ -58,6 +58,8 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 1. `/mockup` and say what to design. Give links to any sites you want it to follow.
 2. Open the address Claude gives you, press **Comment**, click what you want changed, and type what should change.
 3. Tell Claude when you are done, and repeat until you approve.
+
+**A web interface:** `/mode ui web` turns on the design and motion skills for that project only. The kickoff and `/mockup` offer it when the project has a web interface; a project without one leaves it off.
 
 **A stack the devkit does not cover** (a desktop toolkit, a mobile framework, a game engine): `/stack-scout project` finds skills that fit it.
 

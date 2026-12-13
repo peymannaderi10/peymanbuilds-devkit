@@ -15,7 +15,7 @@ Argument: `$ARGUMENTS`. With no argument, show the status and ask which mode.
 | `status` | **status**, below |
 | `agents` | **agents**, below |
 | `lock` | Read `${CLAUDE_SKILL_DIR}/LOCK.md` and follow it |
-| `ui` | Read `${CLAUDE_SKILL_DIR}/UI.md` and follow it |
+| `ui` | The web interface set (design and motion skills), on or off for this project. Read `${CLAUDE_SKILL_DIR}/UI.md` and follow it |
 
 The files this skill points to use three short names. They are filled in here:
 
@@ -23,7 +23,7 @@ The files this skill points to use three short names. They are filled in here:
 - `<templates>` is `${CLAUDE_PLUGIN_ROOT}/devkit/templates`
 - `<lock script>` is `${CLAUDE_PLUGIN_ROOT}/devkit/lessons/resource-lock.mjs`
 
-Both modes run on the same plugins. What changes is the rules in the project's `CLAUDE.md`, and who is at the gates: the owner in Human-in-the-Loop; in Autonomous, a gated planning-with-files plan that sends Claude back to work if it tries to end the session with a gate open. A few skills are blocked: ones that duplicate the engine, and in Autonomous the one that would stop to interview the owner. The script switches them. Your job is the part a script cannot do: carrying the work across.
+Both modes run on the same plugins; the web interface set is the one part a project turns on for itself. What changes is the rules in the project's `CLAUDE.md`, and who is at the gates: the owner in Human-in-the-Loop; in Autonomous, a gated planning-with-files plan that sends Claude back to work if it tries to end the session with a gate open. A few skills are blocked: ones that duplicate the engine, and in Autonomous the one that would stop to interview the owner. The script switches them. Your job is the part a script cannot do: carrying the work across.
 
 ## status
 

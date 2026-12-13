@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Switches a project between the devkit's two modes.
 //   node switch-mode.mjs hitl|auto|status [projectDir]
-//   node switch-mode.mjs ui impeccable|taste|both [projectDir]   (see the end of this file)
+//   node switch-mode.mjs ui web|taste|both|off [projectDir]      (see the end of this file)
 //   node switch-mode.mjs agents [same|<model alias>] [projectDir] (see the end of this file)
 // It does two things and nothing else:
 //   1. sets the mode's blocked skills in <project>/.claude/settings.local.json
@@ -42,7 +42,7 @@ if (mode === 'agents') {
   process.exit(0);
 }
 if (mode !== 'hitl' && mode !== 'auto') {
-  console.error('usage: switch-mode.mjs hitl|auto|status [projectDir]  |  switch-mode.mjs ui impeccable|taste|both [projectDir]');
+  console.error('usage: switch-mode.mjs hitl|auto|status [projectDir]  |  switch-mode.mjs ui web|taste|both|off [projectDir]');
   process.exit(1);
 }
 
@@ -78,17 +78,19 @@ fs.writeFileSync(claudeMd, md);
 console.log(`mode: ${mode}`);
 console.log(`blocked skills: ${want.length}`);
 
-// The design skill for this project. impeccable is part of the core and stays installed, so
-// "taste" does not uninstall it: it blocks impeccable's skill here and turns its automatic
-// check off through impeccable's own per-project switch. Installing or removing taste-skill
-// itself is a `claude plugin` command, run by /mode.
+// The web interface set for this project. Installing and removing its plugins is a
+// `claude plugin` command, run by /mode ui. This only handles impeccable where a machine has
+// it at user scope (devkit versions before 1.6.0 installed it there): "taste" blocks its
+// skill here and turns its automatic check off through impeccable's own per-project switch;
+// every other choice clears that block. "impeccable" is the earlier name for "web".
 function ui(choice) {
-  if (!['impeccable', 'taste', 'both'].includes(choice)) {
-    console.error('usage: switch-mode.mjs ui impeccable|taste|both [projectDir]');
+  if (!['web', 'impeccable', 'taste', 'both', 'off'].includes(choice)) {
+    console.error('usage: switch-mode.mjs ui web|taste|both|off [projectDir]');
     process.exit(1);
   }
   const RULE = 'Skill(impeccable:impeccable)';
   const off = choice === 'taste';
+  const skill = { web: 'impeccable', impeccable: 'impeccable', taste: 'taste-skill', both: 'taste-skill for marketing pages, impeccable for the rest', off: 'none' }[choice];
 
   const settings = fs.existsSync(settingsPath) ? JSON.parse(fs.readFileSync(settingsPath, 'utf8')) : {};
   settings.permissions = settings.permissions || {};
@@ -113,8 +115,9 @@ function ui(choice) {
   } else if (fs.existsSync(cfgPath)) {
     fs.rmSync(cfgPath);
   }
-  console.log(`design skill: ${choice}`);
-  console.log(`impeccable in this project: ${off ? 'skill blocked, automatic check off' : 'on'}`);
+  console.log(`web interface set: ${choice === 'off' ? 'off' : 'on'}`);
+  console.log(`design skill: ${skill}`);
+  console.log(`impeccable's block in this project: ${off ? 'set (skill blocked, automatic check off)' : 'not set'}`);
 }
 
 // The model that agents run on in this project, for agents that have no model of their own.

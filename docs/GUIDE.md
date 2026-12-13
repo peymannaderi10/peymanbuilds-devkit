@@ -40,7 +40,6 @@ These decided what is in the stack. The full list, with sources, is in [`devkit/
 | Job | Tool | Why |
 |---|---|---|
 | Keep code small | [ponytail](https://github.com/DietrichGebert/ponytail) | Stops over-engineering. `/ponytail-review` checks a diff for it. |
-| UI quality | [impeccable](https://github.com/pbakaus/impeccable) | Catches generic-looking UI as files are edited. `/impeccable critique`, `polish`, `audit`. |
 | Browser checks | [playwright-cli](https://github.com/microsoft/playwright-cli) | Drives a real browser from the shell: opens pages from your local dev server, clicks through flows, reads console errors and failed requests, takes screenshots. Uses far less context than a browser MCP server. |
 
 ### The engine, in both modes
@@ -106,11 +105,28 @@ Everything above is on by default. Everything here is off until you turn it on.
 
 | What | Turn it on | Turn it off | Worth it when |
 |---|---|---|---|
-| [taste-skill](https://github.com/Leonxlnx/taste-skill) | In the project: `/mode ui taste` or `/mode ui both`, then `/reload-plugins` | `/mode ui impeccable`, then `/reload-plugins` | the project is a marketing or company website |
+| The web interface set | In the project: `/mode ui web`, then `/reload-plugins` | `/mode ui off`, then `/reload-plugins` | the project has an interface built with HTML and CSS |
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) | In the project: `/mode ui taste` or `/mode ui both`, then `/reload-plugins` | `/mode ui web`, then `/reload-plugins` | the project is a marketing or company website |
 | A resource lock | In the project: `/mode lock` | Remove the resource from `.claude/resource-locks.json`; remove the hook from `.claude/settings.json` when the list is empty | the project uses something shared or breakable that must take one job at a time |
 | Skills for your own stack | In the project: `/stack-scout project` | `npx skills remove <skill> -a claude-code` in the project | the project is built in something the devkit's skills do not cover |
 | [Strix](https://github.com/usestrix/strix) | `/devkit:setup` offers it. It needs Docker running, and the `STRIX_LLM` and `LLM_API_KEY` variables set | Delete `~/.strix` and the Strix skill folders under `~/.claude/skills` | you want a flaw proved by exploit and pay for AI through an API key |
 | [Shannon](https://github.com/KeygraphHQ/shannon) | Follow its README. On Windows it runs only under WSL2 | Follow its README | you want the same on a Claude subscription and have the source code |
+
+**The web interface set.** The devkit's core is the same for every kind of project: an AI pipeline, a command-line tool and a web application all get the engine, the lessons, the roadmap and the carry-over. The design and motion skills are different: they only help a project whose interface is built with HTML and CSS. So they are a set that a project turns on, and a project without a web interface never loads them.
+
+| In the set | Job |
+|---|---|
+| [impeccable](https://github.com/pbakaus/impeccable) | The design skill. Catches generic-looking UI as files are edited. `/impeccable critique`, `polish`, `audit` |
+| [transitions.dev](https://github.com/Jakubantalik/transitions.dev) (two plugins) | Ready-made CSS transitions, and tuning existing motion against one scale |
+| [react-view-transitions](https://github.com/vercel-labs/agent-skills) | Screen-to-screen transitions in React 19.3+ or the Next.js App Router |
+| [gsap-skills](https://github.com/greensock/gsap-skills) | Timelines, scroll effects and SVG drawing. It has known errors in a few ScrollTrigger and timeline details, so Claude is told to check those against GSAP's current documentation |
+
+`/mode ui web` installs them for the one project, pinned, after telling you what each brings and waiting for your yes. The kickoff offers the set when its questions show a web interface, and `/mockup` offers it when it finds no design skill. `/mode ui off` takes them out again. An interface built in another toolkit uses `/stack-scout project` instead.
+
+If you installed a devkit version before 1.6.0, these five plugins are on your machine at user scope and load in every project. Updating the devkit leaves them there and they keep working. Two ways to bring such a machine in line, both your call:
+
+- `claude plugin prune --dry-run` lists them, and `claude plugin prune` removes them from the machine. After that, `/mode ui web` turns the set on in each project that has a web interface.
+- Or keep them, and let `/mode ui off` switch them off in the projects that have no web interface. It does that for the one project and leaves the install alone.
 
 **impeccable or taste-skill?** They overlap on "make this page look good", and differ in ways that matter:
 
@@ -120,7 +136,7 @@ Everything above is on by default. Everything here is off until you turn it on.
 | Works by | Critique, audit and polish commands, plus a check that flags generic-looking UI as files are edited | Building the page from its own kit of layouts, photographs, effects and motion, one section per screen |
 | Checks | A design review you can ask for at any time | Its own browser checks at four screen widths, and a finish gate that holds the session until they pass |
 | Weight | Light | About 40 MB; needs Node 22 or newer and Chrome, Edge or Chromium |
-| On | Everywhere, by default | Only in a project where you choose it |
+| On | In a project where you choose `/mode ui web` or `both` | In a project where you choose `/mode ui taste` or `both` |
 
 Use impeccable alone for an application. Use taste-skill, alone or with impeccable, for a marketing or company site. With both on, taste-skill builds the marketing pages and impeccable reviews them and handles the app screens; they are never both the builder of one page.
 
@@ -150,7 +166,7 @@ claude plugin marketplace add peymannaderi10/peymanbuilds-devkit
 claude plugin install devkit@peymanbuilds
 ```
 
-That installs the devkit and the five plugins it depends on, each pinned to the exact version that was tested. Add `--scope project` to both commands to install for one project only; teammates who clone the repository are then offered the same plugins.
+That installs the devkit and the four plugins it depends on (superpowers, Matt Pocock's skills, planning-with-files and ponytail), each pinned to the exact version that was tested. Add `--scope project` to both commands to install for one project only; teammates who clone the repository are then offered the same plugins.
 
 Then start Claude Code and type `/devkit:setup`. It installs the browser tool, checks for duplicate or conflicting installs, offers the optional security tools, and finishes by telling you exactly what to type next. It shows what it will do and waits for your yes before changing anything.
 
@@ -195,7 +211,7 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 | Tool | One-time step | When |
 |---|---|---|
-| impeccable | `/impeccable init` | Once in any project with a user interface. It learns who the product is for |
+| impeccable | `/impeccable init` | Once in a project where the web interface set is on (`/mode ui web`). It learns who the product is for |
 | Matt Pocock's skills | none. **Do not run `/setup-matt-pocock-skills`** | That command sets up his own spec, ticket and build workflow, which does the same job as the engine. Running both gives a project two planning systems. This devkit uses only `/grill-me` and `/grill-with-docs` from his pack, and they need no setup. Run his setup only if you have decided to use his workflow instead of this one in that project |
 | `/security-review` | none | Built in. Run it before merging; it checks your changes for vulnerabilities |
 | Strix | set `STRIX_LLM` and `LLM_API_KEY`, and have Docker running | Only if you want exploit-proof scans paid by API key |
@@ -228,9 +244,9 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 ## Design first: the mockup
 
-Building a real screen and then finding the owner does not like it wastes a great deal of work. `/mockup` agrees the look first, in plain HTML, CSS and JavaScript with no framework and no build step.
+Building a real screen and then finding the owner does not like it wastes a great deal of work. `/mockup` agrees the look first, in plain HTML, CSS and JavaScript with no framework and no build step. It is for anything a person will look at or use: a web page, a desktop or mobile screen, a dashboard, a report.
 
-- **The design skill comes first.** Before anything is drawn, Claude loads the project's design skill and makes sure `PRODUCT.md` says who the product is for, asking you if it does not. A mockup built without that comes out generic, however good the reference.
+- **The design skill comes first.** Before anything is drawn, Claude loads the project's design skill and makes sure `PRODUCT.md` says who the product is for, asking you if it does not. A mockup built without that comes out generic, however good the reference. Where the set is off and the product has a web interface, Claude asks whether to turn it on first. For any other kind of interface it says nothing about the set and builds the mockup from your answers, your references and your comments.
 - **One screen first.** Claude builds the single most important screen, shows it to you and asks whether the direction is right. The rest is built only after you answer, so a wrong direction costs one screen.
 - **References.** Give links to sites whose look, layout or motion you want. With the Claude in Chrome extension connected, Claude opens each one in your browser and recreates it as a single local file, animations included, to use as the starting point for your own screens. Without the extension it works from screenshots.
 - **The mockup** lives in `docs/mockups/<name>/`: one HTML file per screen, real-looking content, working navigation, and the design tokens (colours, type, spacing, timings) at the top of the stylesheet.
@@ -250,7 +266,7 @@ Building a real screen and then finding the owner does not like it wastes a grea
 - "Write it ourselves" is always a row in the table. A tool you or Claude already named is compared like the rest.
 - You decide. Each decision goes in the roadmap with its reason. Nothing is installed by the look itself.
 
-**Skills for your own stack.** The devkit's UI and motion skills are for the web. A project built in something else, such as a Rust desktop toolkit, SwiftUI, Flutter or a game engine, needs skills of its own. `/stack-scout project` reads the project's stack and says what is missing. Then it asks before spending anything: do you already have a library in mind, are your reference links enough, or shall it look for options? For how a screen should look, the style guide taken from your references plus the approved mockup is usually enough, and no extra skill is needed. If you do ask it to look, it searches the skills.sh directory (with a pinned version of its tool and analytics off), treats what it finds as leads, checks each against its GitHub stars and maintainers because install counts can be inflated, and brings back at most three options per gap, the established ones first. It reads the chosen skill at a specific commit before proposing it, puts the chosen one through the same test as everything in the devkit, and installs it for that project alone. If no stack has been chosen yet, it lays out realistic options and lets you choose.
+**Skills for your own stack.** The devkit's web interface set is for the web. A project built in something else, such as a Rust desktop toolkit, SwiftUI, Flutter or a game engine, needs skills of its own. `/stack-scout project` reads the project's stack and says what is missing. Then it asks before spending anything: do you already have a library in mind, are your reference links enough, or shall it look for options? For how a screen should look, the style guide taken from your references plus the approved mockup is usually enough, and no extra skill is needed. If you do ask it to look, it searches the skills.sh directory (with a pinned version of its tool and analytics off), treats what it finds as leads, checks each against its GitHub stars and maintainers because install counts can be inflated, and brings back at most three options per gap, the established ones first. It reads the chosen skill at a specific commit before proposing it, puts the chosen one through the same test as everything in the devkit, and installs it for that project alone. If no stack has been chosen yet, it lays out realistic options and lets you choose.
 
 ## The roadmap
 
@@ -395,7 +411,7 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 
 | What | Result |
 |---|---|
-| The two-command install, in a throwaway setup | One command added the marketplace; one installed the devkit and all five pinned plugins at the tested versions. Uninstall left nothing behind |
+| The two-command install, in a throwaway setup | One command added the marketplace; one installed the devkit and the pinned plugins it depends on at the tested versions (five then; four since version 1.6.0, run again on 12 December from a local copy). Uninstall left nothing behind |
 | `/devkit:setup`, live | Checked versions, duplicates and conflicts, confirmed the browser tool, ran the mode switch test, changed nothing it was not asked to |
 | Switching mode inside one session | A skill that loaded before `/mode auto` was blocked straight after it, with no reload |
 | Human-in-the-Loop, live | Asked for a change: it questioned and proposed a design, wrote no code. After approval: wrote the spec and plan, updated the roadmap, stopped for plan approval |
@@ -429,6 +445,11 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 | An incident reported by the owner | Wrote the entry before the requested change: what happened, itself as the cause, the cost, the rule, "not enforced: a rule only"; added the device to the shared-resources table and offered a lock |
 | The resource lock with three agents at once | Each agent's plain command was refused by the hook; each went through the lock; the three jobs ran one after another with no overlap. One agent was turned away five times before its turn |
 | `/mode lock`, live | Added the script, the list and the hook, proved a plain command refused from Bash and PowerShell and a second job refused while the first held the lock, and updated the lesson's "Enforced by" line |
+| The web interface set, install and removal, in a throwaway setup (12 December) | A fresh install brought the devkit and four plugins, with no design or motion plugin. The five installed at local scope in one project and loaded there; a second project listed them as off. A second project could install one for itself and remove it without touching the first. Uninstalling the five left the plugin registry with the core only |
+| Upgrading a setup from 1.5.1, in a throwaway setup | The five stayed installed at user scope and enabled. `claude plugin prune --dry-run` listed exactly those five and `claude plugin prune` removed them. Switching one off for a single project, which was refused while the devkit required it, now works |
+| `/mode ui web`, live, two turns | First reply: read the plugin list, named the five plugins and what each brings, and waited for a yes with nothing changed. After the yes: switched the five on for that project only, recorded the choice and asked for `/reload-plugins`. The machine's plugin registry and user settings were unchanged. On that machine the five were already at user scope, so it used `enable` at local scope; the `install` commands were run by hand in the throwaway setup, not by Claude |
+| The kickoff on a new web project, set off, live | Wrote the roadmap, lessons and handoff, then ended by offering the web interface set before the first mockup |
+| `/mockup` and the set, live | Web project with the set on: loaded the design skill first and offered nothing. Web project with the set off: built nothing, and asked whether to turn the set on in the same round as its questions. Desktop project (Rust, egui) with the set off: said nothing about the set and asked its questions first; after the answers it wrote the product file and style guide, built the one screen with no design skill, checked it in a browser and asked whether the direction was right |
 | `/mode` first use with a known hazard | Created the lessons file, recorded the board and last month's incident from the owner's words, set no lock because the owner declined one |
 
 Known limits, stated plainly: a blocked skill still appears in Claude's skill list (it cannot be used, but it is not hidden); `/security-review` needs an `origin` remote; the browser tool blocks `file:` pages.
@@ -440,7 +461,7 @@ claude plugin uninstall devkit@peymanbuilds
 claude plugin marketplace remove peymanbuilds
 ```
 
-Uninstalling the devkit leaves the five plugins it brought in. `claude plugin prune` removes them if nothing else needs them.
+Uninstalling the devkit leaves the four plugins it brought in. `claude plugin prune` removes them if nothing else needs them. The web interface set is removed per project, with `/mode ui off`.
 
 In each project that picked a mode, remove the block between `DEVKIT-MODE:START` and `DEVKIT-MODE:END` from its `CLAUDE.md`, and the `Skill(...)` deny rules from `.claude/settings.local.json`.
 
