@@ -16,13 +16,15 @@ This is owner-in-the-loop work. In Autonomous mode, build a mockup only if the h
 
 The mockup is designed with the project's design skill, from the first decision. Without one the result comes out generic, however good the reference.
 
-1. Find the design skill in this session's skill list: `impeccable:impeccable`, or `design-taste-frontend` where the owner chose taste-skill with `/mode ui` (alone or beside it). Load it now with the Skill tool, and follow its own setup steps, including the reference it tells you to read immediately before editing any UI.
-2. Neither is in the list: the web interface set is off in this project. What you do depends on what the real build is.
-   - **The product's own web interface** (pages its users will open in a browser): offer the set before designing anything. `/devkit:mode ui web` turns it on for this project only: a design skill and motion skills, pinned. On a yes, follow `/devkit:mode ui web`, then load the design skill. On a no, go on without one.
-   - **Anything else** (a desktop or mobile toolkit, a game engine, a terminal, an internal tool or review page): go on without a design skill. The style guide from the references and the owner's rounds of comments set the bar, and the set stays off.
-3. If the project has no `PRODUCT.md`, ask the owner before designing anything: who the product is for and what it must feel like. With a design skill loaded, its `init` asks; without one, ask yourself, and write the file from the answers. A README says what the product is; only the owner says how it must feel. Put these questions in the same round as the questions in step 2 below, so the owner answers once.
+1. Find this project's design skill: the one `/devkit:stack-scout project` installed for it. "Decided" in `docs/ROADMAP.md` names it, with what it is for here and what to watch; where there is no roadmap, look for a design skill in this session's skill list. Load it now with the Skill tool, and follow its own setup steps, including any reference it tells you to read before editing an interface. Where the project has two, the roadmap line says which one builds what.
+2. The project has none. What you do depends on what the mockup is of.
+   - **The product's own interface,** whatever it will be built with: offer the look before designing anything. `/devkit:stack-scout project` reads the project, proposes the design and motion skills that fit it, and installs what the owner picks, for this project only. On a yes, run it, then load the design skill it installed. On a no, or when nothing fits, go on without one.
+   - **An internal tool or a review page:** go on without a design skill. It is built plainly.
 
-Done when `PRODUCT.md` exists, written from the owner's answers, and one of these holds: the design skill is loaded, the owner has declined the set, or the build is not the product's web interface. Nothing is designed before that. If you hand any part of the build to an agent, its brief names the design skill to load, when there is one, and gives it `PRODUCT.md` and the style guide; an agent that builds UI without them builds the generic version.
+   Without a design skill, the style guide from the references and the owner's rounds of comments set the bar.
+3. If the project has no `PRODUCT.md`, ask the owner before designing anything: who the product is for and what it must feel like. Where the design skill has a set-up step of its own that asks these, run it; otherwise ask yourself, and write the file from the answers. A README says what the product is; only the owner says how it must feel. Put these questions in the same round as the questions in step 2 below, so the owner answers once.
+
+Done when `PRODUCT.md` exists, written from the owner's answers, and one of these holds: the design skill is loaded, the owner has declined the look or nothing fitted, or the mockup is of an internal tool. Nothing is designed before that. If you hand any part of the build to an agent, its brief names the design skill to load, when there is one, and gives it `PRODUCT.md` and the style guide; an agent that builds UI without them builds the generic version.
 
 ## 2. Understand what is wanted
 
@@ -60,7 +62,7 @@ Folder: `docs/mockups/<name>/`, one HTML file per screen, with shared `styles.cs
 - **Quality bar.** The design skill loaded in step 1 sets it; without one, the style guide does. Keyboard focus is visible, contrast passes, and it holds together at a phone width and a wide desktop.
 - **Design-check findings.** When the design hook reports a finding on a mockup page, fix it before the owner sees that page, or tell the owner what it is and why it is still there. Look at the rendered page before deciding a finding is wrong; a review frame or a fixture is a reason to tell the owner, and the ignore is theirs to approve.
 - **Spend the owner's usage on what they will see.** The owner's comments are the review: their first look comes before any separate critique round or review agent. With a design skill loaded, run one critique with it just before asking for final approval.
-- **Motion.** Screen changes and state changes are part of what the owner is judging. With the web interface set on, use its motion skills (`motion` in `${CLAUDE_PLUGIN_ROOT}/devkit/stack.json` says which fits what). Keep to CSS unless the design needs more. Respect `prefers-reduced-motion`.
+- **Motion.** Screen changes and state changes are part of what the owner is judging. Where the project has motion skills (the roadmap's "Decided" list names them), use them. Keep to CSS unless the design needs more. Respect `prefers-reduced-motion`.
 
 Add the comment tool to every page, last thing before `</body>`:
 

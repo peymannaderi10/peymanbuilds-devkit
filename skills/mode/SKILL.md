@@ -1,7 +1,7 @@
 ---
 name: mode
 description: Start a project with the devkit, switch it between Human-in-the-Loop and Autonomous modes, or show where it stands. Use when the user types /mode, wants to start building in a project that has no mode yet, or asks to switch to autonomous, hands-off, human-in-the-loop or interactive working.
-argument-hint: hitl | auto | status | agents | lock | ui
+argument-hint: hitl | auto | status | agents | lock
 ---
 
 # /mode
@@ -15,7 +15,7 @@ Argument: `$ARGUMENTS`. With no argument, show the status and ask which mode.
 | `status` | **status**, below |
 | `agents` | **agents**, below |
 | `lock` | Read `${CLAUDE_SKILL_DIR}/LOCK.md` and follow it |
-| `ui` | The web interface set (design and motion skills), on or off for this project. Read `${CLAUDE_SKILL_DIR}/UI.md` and follow it |
+| `ui` | This command is gone. A project's design, motion and other skills are found and installed by `/devkit:stack-scout project`; run that |
 
 The files this skill points to use three short names. They are filled in here:
 
@@ -23,7 +23,7 @@ The files this skill points to use three short names. They are filled in here:
 - `<templates>` is `${CLAUDE_PLUGIN_ROOT}/devkit/templates`
 - `<lock script>` is `${CLAUDE_PLUGIN_ROOT}/devkit/lessons/resource-lock.mjs`
 
-Both modes run on the same plugins; the web interface set is the one part a project turns on for itself. What changes is the rules in the project's `CLAUDE.md`, and who is at the gates: the owner in Human-in-the-Loop; in Autonomous, a gated planning-with-files plan that sends Claude back to work if it tries to end the session with a gate open. A few skills are blocked: ones that duplicate the engine, and in Autonomous the one that would stop to interview the owner. The script switches them. Your job is the part a script cannot do: carrying the work across.
+Both modes run on the same plugins. Skills for a project's own work are not part of a mode: `/devkit:stack-scout project` finds and installs those per project. What changes is the rules in the project's `CLAUDE.md`, and who is at the gates: the owner in Human-in-the-Loop; in Autonomous, a gated planning-with-files plan that sends Claude back to work if it tries to end the session with a gate open. A few skills are blocked: ones that duplicate the engine, and in Autonomous the one that would stop to interview the owner. The script switches them. Your job is the part a script cannot do: carrying the work across.
 
 ## status
 

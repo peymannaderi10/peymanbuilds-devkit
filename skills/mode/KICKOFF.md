@@ -57,20 +57,24 @@ The design tree must settle at least these before it can be empty:
 
 Done when grilling's own end condition is met: every branch visited, nothing silently assumed, and the owner has confirmed the shared understanding.
 
-## 6. Offer a look for tools to build on
+## 6. What the project builds on: skills, then tools
 
-Once the grilling has settled what is being built and on what stack, ask one question: "Before we plan: shall I look for established open-source tools for the main jobs here, so we do not write from scratch what already exists?" Name the two or three jobs you mean.
+The devkit brings the method and no skills for any one kind of project. Once the grilling has settled what is being built and on what stack, find out what this project needs, in one message to the owner with two parts.
+
+**Skills.** Do steps 1 and 2 of the "Project scope" in `/devkit:stack-scout project` now; they read the project and what the owner's other projects already use, and cost no search. Tell the owner which kinds of skill this project's work would use, what is already covered, and ask, for each need, the questions in that skill's step 3. Then follow its steps 4 to 7 for what they choose. A project with no stack yet skips this; a project that needs none is told so in one line.
+
+**Tools.** Ask: "Shall I also look for established open-source tools for the main jobs here, so we do not write from scratch what already exists?" Name the two or three jobs you mean.
 
 - Yes: run the "Building blocks" part of `/devkit:stack-scout project` for those jobs, and bring the owner the choice.
 - No, or the project has no job big enough to be worth it: say so in one line and move on.
 
-Tools the owner already named during the grilling go into that comparison too. Done when the owner has answered, and each decision made is ready to be written down.
+Tools the owner already named during the grilling go into that comparison too. Done when the owner has answered both parts, and each decision made is ready to be written down.
 
 ## 7. Write it down
 
 Load `writing-for-agents` first: these files are what the next session's Claude starts from.
 
-- `docs/ROADMAP.md`, from `<templates>/ROADMAP.md`: the goal, a first draft of the milestones and phases, and the **Now** line. If a roadmap or plan exists in another form, ask whether to adopt it as is or move it into this shape.
+- `docs/ROADMAP.md`, from `<templates>/ROADMAP.md`: the goal, a first draft of the milestones and phases, the **Now** line, and under "Decided" each skill installed in step 6 with what it is for here. If a roadmap or plan exists in another form, ask whether to adopt it as is or move it into this shape.
 - `docs/LESSONS.md`, from `<templates>/LESSONS.md` without its placeholder rows: the shared-resources table from the grilling, and anything the owner said had gone wrong before. For a resource that takes one job at a time, offer a lock (`/mode lock`). If the same knowledge sits in an older file or in Claude's memory for this project, ask whether to move it here.
 - `docs/HANDOFF.md`, at most 60 lines: the goal, what "done" means for the first milestone, the test command, the agent model, and each decision from the grilling in one line with its reason.
 
@@ -82,9 +86,8 @@ End with the next step, stated exactly:
 
 - The first phase is a screen: `/mockup`.
 - Otherwise: start `brainstorming` on the first phase, and give it what the grilling settled, so it asks only what is still open.
-- The chosen stack is one the installed skills do not cover (a desktop UI toolkit, a mobile framework, a game engine): say so in one line and mention `/stack-scout project`, which looks for skills for a stack that is already chosen.
+- A gap from step 6 that the owner chose not to fill yet: name it in one line, with `/stack-scout project` as the way to fill it later.
 - There are no tests yet: say that Autonomous mode waits until there are.
-- The product has a web interface of its own (pages its users will open in a browser), and this session's skill list has no design skill (`impeccable:impeccable` or `design-taste-frontend`): offer the web interface set, in one question. It is a design skill and motion skills, pinned, installed for this project only: `/mode ui web`, or `/mode ui taste` or `both` for a marketing or company website. On a yes, follow **ui** in the skill file you came from, before the first mockup. An interface in another toolkit, or no interface: the set stays off, and you say nothing about it.
 
 ## What can get in the way
 

@@ -8,13 +8,6 @@
     "planning-with-files",
     "ponytail"
   ],
-  "web_ui": [
-    "impeccable",
-    "transitions-dev",
-    "transitions-polish",
-    "react-view-transitions",
-    "gsap-skills"
-  ],
   "blocked_skills": {
     "always": [
       "mattpocock-skills:tdd",
@@ -32,27 +25,7 @@
   },
   "watch": [
     "Shannon (KeygraphHQ/shannon)",
-    "taste-skill",
     "shadcn skill (shadcn-ui/ui): runs an unpinned package at load"
   ],
-  "motion": {
-    "plain CSS, any web project and its mockups": [
-      "transitions-dev",
-      "transitions-polish"
-    ],
-    "React 19.3+ or Next.js App Router, real build only": [
-      "vercel-react-view-transitions"
-    ],
-    "when the design calls for GSAP (timelines, scroll, SVG drawing, three.js)": [
-      "gsap-core",
-      "gsap-timeline",
-      "gsap-scrolltrigger",
-      "gsap-plugins",
-      "gsap-utils",
-      "gsap-performance",
-      "gsap-react",
-      "gsap-frameworks"
-    ]
-  },
   "skills_cli": "1.10.1"
 }

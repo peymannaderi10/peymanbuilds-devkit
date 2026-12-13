@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Switches a project between the devkit's two modes.
 //   node switch-mode.mjs hitl|auto|status [projectDir]
-//   node switch-mode.mjs ui web|taste|both|off [projectDir]      (see the end of this file)
 //   node switch-mode.mjs agents [same|<model alias>] [projectDir] (see the end of this file)
 // It does two things and nothing else:
 //   1. sets the mode's blocked skills in <project>/.claude/settings.local.json
@@ -18,7 +17,7 @@ const END = '<!-- DEVKIT-MODE:END -->';
 const argv = process.argv.slice(2);
 const KNOWN = ['same', 'fable', 'opus', 'sonnet', 'haiku'];
 const agentsShow = argv[0] === 'agents' && !KNOWN.includes(argv[1]) && argv.length <= 2;
-const [mode, dirArg] = argv[0] === 'ui' ? ['ui', argv[2]] : argv[0] === 'agents' ? ['agents', agentsShow ? argv[1] : argv[2]] : argv;
+const [mode, dirArg] = argv[0] === 'agents' ? ['agents', agentsShow ? argv[1] : argv[2]] : argv;
 const project = path.resolve(dirArg || process.cwd());
 const claudeMd = path.join(project, 'CLAUDE.md');
 const settingsPath = path.join(project, '.claude', 'settings.local.json');
@@ -33,16 +32,12 @@ if (mode === 'status') {
   console.log(`mode: ${currentMode() || 'none (this project has not picked a mode)'}`);
   process.exit(0);
 }
-if (mode === 'ui') {
-  ui(argv[1]);
-  process.exit(0);
-}
 if (mode === 'agents') {
   agents(agentsShow ? undefined : argv[1]);
   process.exit(0);
 }
 if (mode !== 'hitl' && mode !== 'auto') {
-  console.error('usage: switch-mode.mjs hitl|auto|status [projectDir]  |  switch-mode.mjs ui web|taste|both|off [projectDir]');
+  console.error('usage: switch-mode.mjs hitl|auto|status [projectDir]  |  switch-mode.mjs agents [same|<model alias>] [projectDir]');
   process.exit(1);
 }
 
@@ -77,48 +72,6 @@ fs.writeFileSync(claudeMd, md);
 
 console.log(`mode: ${mode}`);
 console.log(`blocked skills: ${want.length}`);
-
-// The web interface set for this project. Installing and removing its plugins is a
-// `claude plugin` command, run by /mode ui. This only handles impeccable where a machine has
-// it at user scope (devkit versions before 1.6.0 installed it there): "taste" blocks its
-// skill here and turns its automatic check off through impeccable's own per-project switch;
-// every other choice clears that block. "impeccable" is the earlier name for "web".
-function ui(choice) {
-  if (!['web', 'impeccable', 'taste', 'both', 'off'].includes(choice)) {
-    console.error('usage: switch-mode.mjs ui web|taste|both|off [projectDir]');
-    process.exit(1);
-  }
-  const RULE = 'Skill(impeccable:impeccable)';
-  const off = choice === 'taste';
-  const skill = { web: 'impeccable', impeccable: 'impeccable', taste: 'taste-skill', both: 'taste-skill for marketing pages, impeccable for the rest', off: 'none' }[choice];
-
-  const settings = fs.existsSync(settingsPath) ? JSON.parse(fs.readFileSync(settingsPath, 'utf8')) : {};
-  settings.permissions = settings.permissions || {};
-  const deny = (settings.permissions.deny || []).filter((r) => r !== RULE);
-  if (off) deny.push(RULE);
-  if (deny.length) settings.permissions.deny = deny; else delete settings.permissions.deny;
-  if (!Object.keys(settings.permissions).length) delete settings.permissions;
-  fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
-  fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + '\n');
-
-  const cfgPath = path.join(project, '.impeccable', 'config.json');
-  const cfg = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, 'utf8')) : {};
-  if (off) {
-    cfg.hook = { ...(cfg.hook || {}), enabled: false };
-  } else if (cfg.hook && cfg.hook.enabled === false) {
-    delete cfg.hook.enabled; // back to impeccable's default, which is on
-    if (!Object.keys(cfg.hook).length) delete cfg.hook;
-  }
-  if (Object.keys(cfg).length) {
-    fs.mkdirSync(path.dirname(cfgPath), { recursive: true });
-    fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n');
-  } else if (fs.existsSync(cfgPath)) {
-    fs.rmSync(cfgPath);
-  }
-  console.log(`web interface set: ${choice === 'off' ? 'off' : 'on'}`);
-  console.log(`design skill: ${skill}`);
-  console.log(`impeccable's block in this project: ${off ? 'set (skill blocked, automatic check off)' : 'not set'}`);
-}
 
 // The model that agents run on in this project, for agents that have no model of their own.
 // Claude Code reads CLAUDE_CODE_SUBAGENT_MODEL when a session starts; "same" removes it, so

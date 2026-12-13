@@ -1,6 +1,6 @@
 ---
 name: stack-scout
-description: Research sweep for the engineering devkit. With no argument it is the weekly sweep of the devkit itself: new findings on how to set up coding agents, changes to the tools in the stack, and better replacements. With the argument `project` it finds skills that fit this project's own stack (for example a Rust desktop UI, SwiftUI, Flutter, a game engine) and proposes them for this project only. Use when the user types /stack-scout or /devkit:stack-scout, when the session-start note says the weekly sweep is due, when the user asks whether the stack or its methods are still the best available, or when a project's stack is not covered by the skills already installed.
+description: Research sweep for the engineering devkit. With no argument it is the weekly sweep of the devkit itself: new findings on how to set up coding agents, changes to the tools in the stack, and better replacements. With the argument `project` it finds the skills and tools that fit this project's own stack and work, by reading the project and searching for what fits it, and installs them for this project only. Use when the user types /stack-scout or /devkit:stack-scout, when the session-start note says the weekly sweep is due, when the user asks whether the stack or its methods are still the best available, or when work in a project needs a kind of skill (design, motion, a framework, a toolkit, a domain) that the session does not have.
 argument-hint: [project]
 ---
 
@@ -15,7 +15,7 @@ It proposes. It never installs, updates or edits the stack without the owner's a
 Argument: `$ARGUMENTS`.
 
 - **No argument: the weekly sweep.** It is about the devkit, the general method every project uses, and never about the project that happens to be open. Everything from "Read first" down to "After approval" describes it.
-- **`project`: what this project should build on.** Two things: established open-source tools that already do one of the project's main jobs, and skills for a stack the devkit's own skills do not cover. Go to "Project scope" at the end of this file and follow only that section.
+- **`project`: what this project should build on.** Two things: the skills that fit this project's stack and work, and established open-source tools that already do one of its main jobs. The devkit ships the method and no skills for any one kind of project, so this is how every project gets its own. Go to "Project scope" at the end of this file and follow only that section.
 
 ## Read first
 
@@ -39,7 +39,7 @@ Run the three sweeps as parallel subagents so the search results stay out of thi
 - Compare each finding with `PRINCIPLES.md`. Does it support a principle, contradict one, or add one? The principle "skills, not specialised agents" came from exactly this kind of finding.
 - Check whether Claude Code now ships something a plugin in the stack provides.
 
-**B. The current stack.** The skills directory's command-line tool is pinned too, as `skills_cli` in `stack.json`; check its releases and propose a newer number when there is a reason. Each third-party plugin is pinned to one commit in `marketplace.json`, so nothing updates by itself: a newer upstream version is something to evaluate and propose, never something that has already arrived. Start by recording what is installed: run `claude plugin list --json` and each command-line tool's `--version` (call a tool by its full path if it is not on PATH). Then, for every plugin under `plugins` and `web_ui` (the web interface set, installed per project) and every tool under `cli` in `stack.json`, check the points below. For the optional plugins pinned in `marketplace.json` but listed under neither (for example taste-skill), and for the tools under `watch`, check only for security problems, signs of abandonment, and whether a release fixes a problem the decision log is waiting on.
+**B. The current stack.** The skills directory's command-line tool is pinned too, as `skills_cli` in `stack.json`; check its releases and propose a newer number when there is a reason. Each third-party plugin is pinned to one commit in `marketplace.json`, so nothing updates by itself: a newer upstream version is something to evaluate and propose, never something that has already arrived. Start by recording what is installed: run `claude plugin list --json` and each command-line tool's `--version` (call a tool by its full path if it is not on PATH). Then, for every plugin under `plugins` and every tool under `cli` in `stack.json`, check the points below. For the tools under `watch`, check only for security problems, signs of abandonment, and whether a release fixes a problem the decision log is waiting on.
 - releases and changelog since the last sweep: renamed commands, breaking changes, new hooks, new telemetry
 - open security problems
 - signs it is abandoned: no commits or releases for about 60 days, maintainers gone quiet
@@ -49,6 +49,13 @@ Run the three sweeps as parallel subagents so the search results stay out of thi
 - look at GitHub trending and topics, Hacker News, and r/ClaudeCode for candidates
 - search the skills directory, once per role, with the version pinned as `skills_cli` in `stack.json`: `DISABLE_TELEMETRY=1 npx -y skills@<version> find "<the role, in two or three words>"`. It prints up to 25 results with install counts and changes nothing on disk. Every result is a lead: the directory does not vet what it lists and install counts can be inflated, so open the repository and note its stars, its maintainers and when it last changed. A high install count beside a handful of stars is a warning. Never run its `add` command in a sweep, and never install its `find-skills` skill
 - social media is a lead, never evidence
+
+**D. What the projects on this machine use.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/state.mjs" "${CLAUDE_PLUGIN_DATA}" project-skills`. It lists every skill and plugin that `/stack-scout project` installed, with its project, its source and the date. If it prints `none`, skip this part. For each distinct one:
+- open its repository: a newer release, open security problems, signs it is abandoned
+- search once for the job it does, the same way as in C, and say whether something better established has appeared since it was installed
+- report Keep, Update or Replace, with the projects it is installed in
+
+A replacement is proposed here and applied in the project, by running `/devkit:stack-scout project` there; the sweep changes no project. The devkit's repository keeps no list of such skills: what one person's projects use is that person's record, on their machine.
 
 ## The bar for a change
 
@@ -96,14 +103,18 @@ A change to a setting or an environment variable on this machine (for example sw
 
 ## Project scope
 
-For `/stack-scout project`. Two narrow questions, each answered only as far as the owner asks: **is there an established tool this project should build on instead of writing its own** ("Building blocks", below), and **what does this project's stack need that the installed skills do not cover** (steps 1 to 7). Nothing found here changes the devkit.
+For `/stack-scout project`. Two questions, each answered only as far as the owner asks: **which skills fit this project's stack and work** (steps 1 to 7), and **is there an established tool this project should build on instead of writing its own** ("Building blocks", below). Nothing found here changes the devkit.
 
-Research costs the owner's usage. So this scope looks cheaply, asks, and researches only what the owner asks for.
+The devkit names no skill for any kind of work, in this file or anywhere else in its repository. What fits is found from the project: its language, its framework, its kind of interface, the work it does. Steps 1 and 2 cost no search, so they are always done; research costs the owner's usage, so it happens only on their say.
 
 1. **Read the stack from the project, without searching the web**: its manifests (`Cargo.toml`, `package.json`, `pyproject.toml`, `Package.swift`, `pubspec.yaml`, a game engine's project file), its `CLAUDE.md`, and `docs/ROADMAP.md`. Name the language, the UI toolkit if there is one, the platform (web, desktop, mobile, embedded, game), and the test and build tools.
    - **If no stack is chosen yet,** stop here. Choosing the language and framework belongs to the project's kickoff, where the owner is asked what they are building (`/mode hitl`). Say so in one line. This scope starts once a stack exists.
-2. **List the gaps in a few lines.** Compare the stack with the skills already installed. Typical gaps: the UI toolkit (the devkit's web interface set, `/devkit:mode ui`, covers the web only), the platform's packaging and signing, the language's testing habits.
-3. **Ask before doing anything more.** For each gap, ask the owner:
+2. **Say what this project needs, in a few lines.**
+   - **Needs.** From what step 1 found, name the kinds of skill this project's work would use: for its interface (design, motion), its framework or toolkit, its platform's packaging and signing, its language's testing habits, its domain. Name only what the project shows: a project with no interface has no design need.
+   - **Already here.** Read `claude plugin list --json` and the project's `.claude/skills/`. What the project already has covers that need. A plugin listed at user scope loads in every project: say so, since `claude plugin prune` or `claude plugin disable <name>@<marketplace> --scope local` is the owner's call.
+   - **Already on this machine.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/state.mjs" "${CLAUDE_PLUGIN_DATA}" project-skills`. It lists what the owner's other projects use, each with its source. One that does a job this project needs is the first thing to propose: the owner has read and approved it before.
+3. **Ask before doing anything more.** For each need, ask the owner:
+   - **Shall I use the one your other project already has?** Only where step 2 found one. Name it, the project that uses it, and why it fits here.
    - **Do you already have a library, kit or repository in mind?** If so, use that. Read it, check it against the bar in step 5, and skip the search.
    - **Are your reference links enough?** For how a screen should look, they usually are. A style guide taken from the references, plus the approved mockup, covers colour, type, spacing, component shapes and motion. A stack-specific skill is for a different thing: building correctly in that toolkit. If the look is the only gap, no skill is needed.
    - **Or shall I look for options?** Say roughly what it costs: a few minutes of research per gap.
@@ -120,7 +131,7 @@ Research costs the owner's usage. So this scope looks cheaply, asks, and researc
    - Open the repository. Note its GitHub stars, who maintains it, and when it last changed. A high install count beside a handful of stars is a warning, not a credential.
    - Bring back at most three candidates per gap, the established ones first: real maintainers, a community, a track record. If the owner gave reference links, prefer the candidate whose components and style sit closest to them, and say why.
    - Do **not** install the directory's own `find-skills` skill. It installs globally with prompts skipped, which this devkit does not allow.
-5. **Read before proposing.** For the candidate the owner leans towards, pick a specific commit (the full 40-character id of the current one) and read that version's `SKILL.md` and every script it ships. List the skills in the repository without installing anything: `npx -y skills@<version> add "<owner/repo>#<commit>" --list`. Check the same things the devkit checks: does what it says, no hooks, no analytics the owner has not agreed to, no download-and-run at load time, and read its open issues. A candidate that fails is not proposed.
+5. **Read before proposing.** Everything a search found goes through this step. One taken from the machine's record at the commit recorded there has been through it already. For the candidate the owner leans towards, pick a specific commit (the full 40-character id of the current one) and read that version's `SKILL.md` and every script it ships. List the skills in the repository without installing anything: `npx -y skills@<version> add "<owner/repo>#<commit>" --list`. Check the same things the devkit checks: does what it says, no hooks, no analytics the owner has not agreed to, no download-and-run at load time, and read its open issues. A candidate that fails is not proposed.
 6. **Propose, then install only on a yes.** Say what it is, which gap it fills, how established it is, the evidence, the risk, and how to remove it. The install command skips its own confirmation when an agent runs it, so **the owner's yes in chat is the only confirmation there is. Do not run it before that.** Then install for this project only, pinned to the commit you read, as real files:
 
    ```
@@ -129,8 +140,14 @@ Research costs the owner's usage. So this scope looks cheaply, asks, and researc
 
    Never add `-g`. Afterwards confirm the files are under the project's `.claude/skills/` and that `skills-lock.json` records the commit. If the audit prints a warning, show it to the owner and let them decide. To take a skill out again: `npx -y skills@<version> remove <skill> -a claude-code -y`.
 
-   If the candidate is a Claude Code plugin with its own marketplace, install it the plugin way instead, with `--scope project`.
-7. **Record it in the project**: under "Decided" in `docs/ROADMAP.md`, one line per skill added or turned down, with the date and the reason.
+   If it is a Claude Code plugin with its own marketplace, install it the plugin way instead, with `--scope project`.
+
+   **One from the machine's record** is installed the way its source says: `<owner/repo>#<commit>@<skill>` with the command above, `<plugin>@<marketplace>` with `claude plugin install <plugin>@<marketplace> --scope local`. After a plugin install, ask the owner to type `/reload-plugins`; you cannot run it for them. Confirm with `claude plugin list --json`. Install for this project only: at user scope it would load in projects it does not fit.
+7. **Record it, in two places.**
+   - In the project, under "Decided" in `docs/ROADMAP.md`: one line per skill added or turned down, with the date, what it is for in this project, the skill name to load, and anything to watch when using it that the reading in step 5 turned up (analytics, a known error, a set-up step). This line is how later sessions know which skill does which job here.
+   - For the machine: `node "${CLAUDE_PLUGIN_ROOT}/scripts/state.mjs" "${CLAUDE_PLUGIN_DATA}" skill-added "<project folder>" <name> "<source>" "<job>"`, where the source is `<plugin>@<marketplace>` or `<owner/repo>#<commit>@<skill>` and the job is what it does in a few words (the kind of work and the stack it fits). The weekly sweep reads this list to check what projects use for replacements.
+
+   Taking one out again: `claude plugin uninstall <plugin>@<marketplace> --scope local`, or the `remove` command above; then `skill-removed "<project folder>" <name>` with the same script, and a line under "Decided".
 
 ### Building blocks: established tools to build on
 

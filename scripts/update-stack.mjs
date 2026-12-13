@@ -24,4 +24,4 @@ for (const [tool, cmd] of Object.entries(stack.cli)) {
 
 console.log(failed.length ? `\nDid not update:\n  ${failed.join('\n  ')}` : '\nEverything is up to date.');
 console.log('Run /reload-plugins, or start a new session, to load new versions.');
-console.log(`The web interface set is installed per project. In each project that has it on: claude plugin update <name>@${stack.marketplace} --scope local, for ${stack.web_ui.join(', ')}.`);
+console.log(`Plugins a project installed for itself are updated in that project: claude plugin update <name>@${stack.marketplace} --scope local.`);

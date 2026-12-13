@@ -6,12 +6,15 @@
 //   node state.mjs <dataDir> save-sweep <file>     file a sweep report and date the sweep
 //   node state.mjs <dataDir> last-sweep            print the newest report's path, or "none"
 //   node state.mjs <dataDir> memory-tidied <dir>   date this project's memory tidy, so the reminder waits
+//   node state.mjs <dataDir> skill-added <dir> <name> <source> <job>   record a skill or plugin installed for one project, and what it is for
+//   node state.mjs <dataDir> skill-removed <dir> <name>          forget it again
+//   node state.mjs <dataDir> project-skills        print what is installed in which project, for the weekly sweep
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [dataDir, cmd, arg] = process.argv.slice(2);
+const [dataDir, cmd, arg, name, source, job] = process.argv.slice(2);
 if (!dataDir || !cmd) {
-  console.error('usage: state.mjs <dataDir> setup-done | save-sweep <file> | last-sweep | memory-tidied <projectDir>');
+  console.error('usage: state.mjs <dataDir> setup-done | save-sweep <file> | last-sweep | memory-tidied <projectDir> | skill-added <projectDir> <name> <source> <job> | skill-removed <projectDir> <name> | project-skills');
   process.exit(1);
 }
 const today = new Date().toLocaleDateString('en-CA'); // local date, YYYY-MM-DD
@@ -37,6 +40,23 @@ if (cmd === 'setup-done') {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, path.resolve(arg).replace(/[^A-Za-z0-9]/g, '-')), today + '\n');
   console.log('memory tidy recorded');
+} else if (cmd === 'skill-added' || cmd === 'skill-removed' || cmd === 'project-skills') {
+  // One list for the machine: which project has which skill, where it came from, and since when.
+  const file = path.join(dataDir, 'project-skills.json');
+  let list = [];
+  try { list = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* no record yet */ }
+  if (cmd === 'project-skills') {
+    list = list.filter((e) => fs.existsSync(e.project)); // a project that was deleted drops out
+    console.log(list.length ? JSON.stringify(list, null, 2) : 'none');
+  } else {
+    if (!arg || !name || (cmd === 'skill-added' && !(source && job))) { console.error('usage: state.mjs <dataDir> skill-added <projectDir> <name> <source> <job> | skill-removed <projectDir> <name>'); process.exit(1); }
+    const project = path.resolve(arg);
+    list = list.filter((e) => !(e.project === project && e.name === name));
+    if (cmd === 'skill-added') list.push({ project, name, job, source, since: today });
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(list, null, 2) + '\n');
+    console.log(cmd === 'skill-added' ? `recorded ${name} for ${project}` : `forgot ${name} for ${project}`);
+  }
 } else {
   console.error(`unknown command: ${cmd}`);
   process.exit(1);
