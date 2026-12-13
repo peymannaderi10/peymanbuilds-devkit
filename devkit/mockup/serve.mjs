@@ -4,6 +4,8 @@
 // The owner's comments are written to comments.json in that folder as they are made,
 // and answers.json (written by the agent) is read back, so nothing has to be copied
 // between the browser and the chat. Listens on 127.0.0.1 only. No dependencies.
+// Any other page served from the folder can save the owner's corrections the same way:
+// POST /__devkit/save/<name> with JSON writes <name>.reviewed.json there (used by /show-first).
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -42,6 +44,25 @@ const server = http.createServer((req, res) => {
         if (!Array.isArray(data.comments)) throw new Error('no comments array');
         fs.writeFileSync(path.join(root, 'comments.json'), JSON.stringify(data, null, 2) + '\n');
         send(res, 200, TYPES['.json'], '{"ok":true}');
+      } catch (e) { send(res, 400, TYPES['.json'], JSON.stringify({ ok: false, error: String(e.message) })); }
+    });
+    return;
+  }
+
+  // A page shown to the owner saves what they corrected: POST /__devkit/save/<name> writes
+  // <name>.reviewed.json in the served folder. The fixed ending keeps it off every other file,
+  // and the Origin check keeps other sites open in the same browser from writing here.
+  const save = p.match(/^\/__devkit\/save\/([\w-]+)$/);
+  if (save && req.method === 'POST') {
+    const { port } = server.address();
+    if (![`http://127.0.0.1:${port}`, `http://localhost:${port}`].includes(req.headers.origin)) return send(res, 403, TYPES['.json'], '{"ok":false,"error":"wrong origin"}');
+    let body = '';
+    req.on('data', (c) => { body += c; if (body.length > 5e6) req.destroy(); });
+    req.on('end', () => {
+      try {
+        const file = `${save[1]}.reviewed.json`;
+        fs.writeFileSync(path.join(root, file), JSON.stringify(JSON.parse(body), null, 2) + '\n');
+        send(res, 200, TYPES['.json'], JSON.stringify({ ok: true, file }));
       } catch (e) { send(res, 400, TYPES['.json'], JSON.stringify({ ok: false, error: String(e.message) })); }
     });
     return;

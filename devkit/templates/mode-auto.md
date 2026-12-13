@@ -33,6 +33,7 @@ The owner has approved the goal. Work until it is done and verified, without ask
 - Deleting data, or changing production or anything shared.
 - A secret or credential that is missing.
 - A conflict between the handoff and `docs/LESSONS.md`.
+- Work that rests on something only the owner can judge by looking at it, listening to it or trying it, which no check of yours can settle and which the handoff does not record as seen and approved by them. Do the work that does not rest on it, prepare the thing for their look (`/devkit:show-first`, up to the point of showing), say so in the handoff, and stop there.
 - The context guard's limit: past 85%, land the running agents, run `/devkit:carryover`, and stop. The owner clears and pastes the prompt; an unattended run does not carry on past it.
 - Wanting to silence a check: an ignore entry, a disabled rule, a skipped test. Fix the finding or leave it standing and list it in the handoff; do not suppress it.
 - Something shared or physical stops answering, or a command does damage. Stop every job of ours on it at once, do not retry, write the entry in `docs/LESSONS.md` (what happened, the cause, the cost, the rule, how it is enforced; say plainly when the cause was your own doing), and wait for the owner.

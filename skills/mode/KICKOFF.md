@@ -48,6 +48,7 @@ The design tree must settle at least these before it can be empty:
 - what is out of scope for now
 - the stack: language, framework, where it runs. Recommend one and say why; the owner decides. For an existing project: what stays and what may change
 - whether there is a user interface, and whether it is built for the web (with any interface, the first screen starts with `/mockup`)
+- what the work will rest on that only the owner can judge by looking at it, listening to it or trying it. Each one is shown to them before anything is built on it (`/devkit:show-first`), and goes into the roadmap as a step of its own
 - the data it keeps, and the outside services it talks to
 - anything that breaks, costs money or is shared with other people or jobs: a GPU machine, a device, a production database, a paid API. Each with its limit
 - how it will be tested

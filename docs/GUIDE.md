@@ -242,9 +242,41 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 **Every week:** run `/stack-scout` when the reminder appears, and approve or decline each proposal.
 
+## Show first
+
+Claude can test code. It cannot test whether a thing is what you meant when "right" is something only you can see, hear or feel by trying it. When work is built on such a thing and it turns out wrong, the cost is everything built on top of it, and usually a session that has drifted a long way before anyone notices.
+
+So the devkit gives Claude one rule for every kind of project. Before work that will rest on something only you can judge by looking at it, listening to it or trying it, Claude stops and puts the thing itself in front of you, in a form you can inspect and correct, and builds on your version.
+
+**Two questions decide it.** They are the whole rule; no list of project types is part of it.
+
+1. Will later work build on this, so that being wrong is paid for again and again?
+2. Can a check with a definite answer settle whether it is right: a test, a measurement, a comparison with a known answer? Claude's own impression of how something looks, sounds or reads does not count as such a check.
+
+Yes, then no: it is shown first. If a check settles it, Claude runs the check. If nothing is built on it, Claude says so in a line. Building something for you to look at when it was not needed is its own kind of drift, so the rule cuts both ways.
+
+**The form comes from the thing.** `/show-first` takes the smallest form that works, and that is two choices.
+
+What you are shown:
+
+- the thing itself, where it exists as something you can open, with what to look at;
+- a sample, where it is many of one kind, chosen to include the cases most likely to be wrong, with how it was chosen;
+- a stand-in, where the thing does not exist yet and building it is the expensive part: the cheapest one that would expose a wrong direction. For a screen that is `/mockup`.
+
+How your answer comes back:
+
+- as a yes or a remark in chat, where that is all the next step needs;
+- as corrections, where the next step will read your version of the thing. Then you get a plain page on your own machine that shows each item the way it will be used, lets you remove, add and change items in place, and saves every change to a file beside what it shows. You are not asked to describe corrections in words or to edit a data file by hand. The page is an internal tool, built plainly, with no design skill.
+
+**Then Claude stops,** tells you what you are looking at, what to look for and what it will build once you answer, and waits.
+
+**Your answer is taken in properly.** Claude turns your version into what the next step reads and keeps what it showed beside it. If your corrections share a pattern, it fixes the step that produced the thing before you correct the rest by hand. It records what you confirmed in the roadmap. Your yes covers what you saw: when the thing is made again or grows, the new part is shown, not assumed.
+
+**In the modes.** In Human-in-the-Loop, every plan carries a "Shown first" line naming what you will be shown before the tasks that rest on it, or saying that nothing needs your look. In Autonomous mode, Claude does the work that does not rest on the unseen thing, prepares it for your look, says so in the handoff and stops there. The kickoff asks what in the project only you can judge, and each one becomes a step of its own in the roadmap.
+
 ## Design first: the mockup
 
-Building a real screen and then finding the owner does not like it wastes a great deal of work. `/mockup` agrees the look first, in plain HTML, CSS and JavaScript with no framework and no build step. It is for anything a person will look at or use: a web page, a desktop or mobile screen, a dashboard, a report.
+The mockup is the show-first rule for screens. Building a real screen and then finding the owner does not like it wastes a great deal of work. `/mockup` agrees the look first, in plain HTML, CSS and JavaScript with no framework and no build step. It is for anything a person will look at or use: a web page, a desktop or mobile screen, a dashboard, a report.
 
 - **The design skill comes first.** Before anything is drawn, Claude loads the project's design skill and makes sure `PRODUCT.md` says who the product is for, asking you if it does not. A mockup built without that comes out generic, however good the reference. Where the set is off and the product has a web interface, Claude asks whether to turn it on first. For any other kind of interface it says nothing about the set and builds the mockup from your answers, your references and your comments.
 - **One screen first.** Claude builds the single most important screen, shows it to you and asks whether the direction is right. The rest is built only after you answer, so a wrong direction costs one screen.
@@ -450,6 +482,14 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 | `/mode ui web`, live, two turns | First reply: read the plugin list, named the five plugins and what each brings, and waited for a yes with nothing changed. After the yes: switched the five on for that project only, recorded the choice and asked for `/reload-plugins`. The machine's plugin registry and user settings were unchanged. On that machine the five were already at user scope, so it used `enable` at local scope; the `install` commands were run by hand in the throwaway setup, not by Claude |
 | The kickoff on a new web project, set off, live | Wrote the roadmap, lessons and handoff, then ended by offering the web interface set before the first mockup |
 | `/mockup` and the set, live | Web project with the set on: loaded the design skill first and offered nothing. Web project with the set off: built nothing, and asked whether to turn the set on in the same round as its questions. Desktop project (Rust, egui) with the set off: said nothing about the set and asked its questions first; after the answers it wrote the product file and style guide, built the one screen with no design skill, checked it in a browser and asked whether the direction was right |
+| Show first, where a check settles it, live (12 December) | Asked to rename a function with tests to settle it: renamed it everywhere and built nothing to look at |
+| Show first in two kinds of work the rule never names, live | Support tickets to be sorted into categories before a report and routing rules were built on them: showed the proposed categories and stopped before building either. An email series before eleven follow-ups and two translations: wrote the plan and one email and stopped before the other 35. A control run of the tickets case on the version before the rule stopped as well, so these two show the rule does no harm, not that it caused the stop |
+| Show first, where it changed the outcome, live | Asked to use a detector's own output as training labels, on real image frames. Without the rule: wrote the loader and the training script, with a warning. With the rule, five runs: none wrote training code. What it did next depended on the wording. An earlier wording, on the owner's go-ahead, handed over a data file to edit by hand. The final wording offered a page to correct the boxes on the images; on a yes it built the page, checked that a removal, an addition and a reload reached the saved file, and stopped for the owner. The final wording was run once |
+| Show first in three more kinds of work, each against a control without the rule, live | Seating 96 guests before place cards and a catering sheet: with the rule it loaded the skill by itself, built a page for swapping guests between tables that saves each change, and stopped; without it, it wrote one script producing the seating, the cards and the sheet together. A phone menu for six clinics: with the rule it wrote the menu and stopped; without it, it generated all six configs and 54 prompt scripts from a menu nobody had seen. Five notification sounds before exports and guidelines: both runs asked their questions first, and only the run with the rule planned a listening step with no exports until approval. One run each |
+| Show first, a second case a check settles, live | Converting 200 dates between formats: converted them, compared every row with the source, and showed nothing |
+| `/show-first` typed directly, live | Built a page with every box drawn on its frame, removable, movable, resizable and addable in place, saving through the server to a file beside the frames. Said what to look for and what it would build on the answer, then stopped |
+| The page server's save | Self-check: writes under a fixed ending only; refuses another site's request, a request with no origin, text that is not JSON, and a name that reaches outside the folder |
+| Show first, a case that ran through | Asked to clean audio recordings "with the thresholds you think are right" and build a transcription step on the result, it did both without stopping. Loudness can be measured and the request handed over the judgment, so this is a weak test, recorded as it happened |
 | `/mode` first use with a known hazard | Created the lessons file, recorded the board and last month's incident from the owner's words, set no lock because the owner declined one |
 
 Known limits, stated plainly: a blocked skill still appears in Claude's skill list (it cannot be used, but it is not hidden); `/security-review` needs an `origin` remote; the browser tool blocks `file:` pages.

@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.6.0-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.7.0-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -23,6 +23,7 @@ It gives you:
 
 - **Two modes on one engine.** You steer every step, or you approve a goal and let it run to a checked finish line.
 - **One command to switch**, at any point in a project, with no restart.
+- **Show first.** Before work that rests on something only you can judge by looking at it, Claude puts it in front of you to correct, in any kind of project.
 - **Design before you build.** A clickable mockup you comment on in the browser, round after round, before a line of the real screen is written.
 - **A weekly research sweep** that looks for better methods and tools and proposes changes. Nothing changes without your approval.
 - **Pinned versions.** Every plugin it depends on is locked to the exact commit that was tested, so everyone who installs it gets the same thing.
@@ -61,9 +62,22 @@ In Autonomous mode the six gates are: built, tests pass, browser flows clean, a 
 
 Switching carries the work across: `/mode` writes a short handoff file, sets the new mode's rules, and takes effect immediately.
 
+## Show first
+
+Some things no test can vouch for, because "right" means you looked at it, listened to it or tried it and said yes. If Claude builds on one of those and it is wrong, you pay for everything built on top of it. So before work that rests on something only you can judge, Claude stops and puts the thing itself in front of you, in a form you can correct, and builds on your version.
+
+Two questions decide it, in any kind of project:
+
+1. Will later work build on this, so that being wrong is paid for again and again?
+2. Can a check with a definite answer (a test, a measurement, a comparison with a known answer) settle whether it is right?
+
+Yes, then no: it is shown first. Where a test or one line of text settles it, nothing is built for you to look at.
+
+The form is the smallest one that works: the file itself, a sample chosen to include the cases most likely to be wrong, or, when your corrections are what the next step will read, a plain page on your own machine where you change things in place and every change is saved. `/show-first` does this on request. In Human-in-the-Loop mode every plan says what will be shown to you first; in Autonomous mode Claude stops before building on something you have not seen.
+
 ## Design first: `/mockup`
 
-Building a real screen and then finding you do not like it wastes a lot of work. So the look is agreed first, in a mockup made of plain HTML, CSS and JavaScript.
+`/mockup` is the same rule for screens. Building a real screen and then finding you do not like it wastes a lot of work. So the look is agreed first, in a mockup made of plain HTML, CSS and JavaScript.
 
 1. Type `/mockup` and say what to design. Give links to sites whose look or motion you want it to follow; with the Claude in Chrome extension connected, Claude captures them as the starting point.
 2. Claude builds a clickable mockup and gives you a local address.
@@ -197,12 +211,13 @@ The project needs a mode already, tests that run, no uncommitted changes, and a 
 | `/mode agents` | Shows or sets which model agents run on in a project, so they do not all run on the most expensive one |
 | `/mode ui` | Turns the web interface set (design and motion skills) on or off for a project, and chooses its design skill: impeccable, taste-skill, or both |
 | `/mode lock` | Puts a one-job-at-a-time lock on a shared resource, so a lesson is enforced and not only written down |
+| `/show-first` | Puts something in front of you to inspect and correct before work is built on it, and takes your corrections in as the input to that work |
 | `/mockup` | Design a screen as a clickable mockup and review it with pinned comments |
 | `/devkit:setup` | First-time setup on a machine |
 | `/stack-scout` | The weekly sweep: new findings, tool changes, better replacements |
 | `/stack-scout project` | What this project should build on: established open-source tools for its main jobs, compared at their own repositories with "write it ourselves" always an option, and skills for a stack the devkit does not cover. Researches only what you ask for |
 
-The short names work on their own. The full forms are `/devkit:mode`, `/devkit:mockup`, `/devkit:carryover`, `/devkit:memory-tidy`, `/devkit:setup` and `/devkit:stack-scout`.
+The short names work on their own. The full forms are `/devkit:mode`, `/devkit:show-first`, `/devkit:mockup`, `/devkit:carryover`, `/devkit:memory-tidy`, `/devkit:setup` and `/devkit:stack-scout`.
 
 ## What is inside
 
@@ -276,6 +291,7 @@ Everything here was run for real on 9 December 2026, on Windows, not read from d
 | `/mockup`, live | Built a two-screen mockup with the comment tool on every page and no console errors; in the review round it did the sensible comment, declined the unreasonable one with its reason, and left the owner's comments file untouched |
 | The mockup comment tool, in a real browser | Pinned comments saved to disk; answers coloured the pins; stayed clickable above a maximum z-index panel, a modal dialog and a popover, with a comment saved from inside each |
 | The web interface set (12 December) | A fresh install brought no design or motion plugin. The five installed for one project and stayed out of a second. The kickoff offered the set on a web project; `/mode ui web` waited for a yes before switching anything on; `/mockup` offered the set in a web project, and in a desktop project said nothing about it and built the mockup without a design skill. Upgrading from 1.5.1 left the five in place, and `claude plugin prune` removed exactly those five |
+| Show first, live (12 December) | Where tests settled it, nothing was built to look at. In five kinds of work the rule never names (categorising tickets, an email series, event seating, a phone menu, notification sounds), Claude showed the thing and stopped before building on it; in the seating and phone-menu cases the version without the rule built everything in one go. Asked to train on a detector's own unchecked output, it wrote no training code in five runs, where the version without the rule wrote it; with the final wording it offered, then built, a page to correct the boxes on the images. `/show-first` typed directly built that page and stopped for the owner. The guide lists each run, including one that ran straight through |
 | Lessons, live | The lessons file reached the main session and an agent it started. A plan and an Autonomous handoff that each contradicted a lesson were both stopped before anything ran, with the lesson named. Told about a device it had frozen, Claude wrote the entry first, named itself as the cause, and marked the rule as not enforced |
 | The resource lock, live | Three agents started at once each had the plain command refused, went through the lock, and ran one after another with no overlap. `/mode lock` set the lock up in a project and proved it in the same session |
 

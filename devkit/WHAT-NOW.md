@@ -54,6 +54,8 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 3. If the project has no `CLAUDE.md`, type `/init` so Claude maps the code first.
 4. Say what you want to change. Claude reads the code, asks questions, then writes a plan for you to approve.
 
+**Before Claude builds on something only you can judge** (how it looks or sounds, whether items are marked correctly, whether a sample is what you meant): it stops and shows you the thing itself, in a form you can correct. `/show-first` asks for that at any time.
+
 **Designing a screen**
 1. `/mockup` and say what to design. Give links to any sites you want it to follow.
 2. Open the address Claude gives you, press **Comment**, click what you want changed, and type what should change.
