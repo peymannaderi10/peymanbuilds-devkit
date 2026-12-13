@@ -11,7 +11,8 @@ Argument: `$ARGUMENTS`. With no argument, show the status and ask which mode.
 | Argument | Do this |
 |---|---|
 | `hitl` or `auto`, and the project has not had its kickoff: `CLAUDE.md` has no `DEVKIT-MODE` block, or `docs/ROADMAP.md` is missing or its **Goal** line is still the template's placeholder | This is the project's first use. Read `${CLAUDE_SKILL_DIR}/KICKOFF.md` and follow it; it starts by asking the owner what they are building. |
-| `hitl` or `auto`, and the kickoff is done | **Switching**, below |
+| `hitl` or `auto`, the kickoff is done, and it is the mode the project is already in | A **refresh**. Run `node "${CLAUDE_SKILL_DIR}/switch-mode.mjs" <mode>`: it rewrites the mode block in `CLAUDE.md` from the current template and resets the blocked skills. It changes nothing else, and no handoff is written. Then tell the owner in a line or two what the new rules add or drop |
+| `hitl` or `auto`, the kickoff is done, and it is the other mode | **Switching**, below |
 | `status` | **status**, below |
 | `agents` | **agents**, below |
 | `lock` | Read `${CLAUDE_SKILL_DIR}/LOCK.md` and follow it |

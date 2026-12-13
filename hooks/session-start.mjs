@@ -40,6 +40,18 @@ try {
   }
 } catch { /* unreadable settings: say nothing */ }
 
+// A project's mode rules are a copy of the template, taken when the mode was last set. When the
+// template has changed since, say so: otherwise the copy stays old for good and can name
+// commands and tools that no longer exist.
+try {
+  const md = fs.readFileSync(path.join(process.env.CLAUDE_PROJECT_DIR || process.cwd(), 'CLAUDE.md'), 'utf8').replace(/\r\n/g, '\n');
+  const m = md.match(/<!-- DEVKIT-MODE:START -->\n<!-- mode: (\w+) -->\n([\s\S]*?)\n<!-- DEVKIT-MODE:END -->/);
+  if (m) {
+    const now = fs.readFileSync(path.join(root, 'devkit', 'templates', `mode-${m[1]}.md`), 'utf8').replace(/\r\n/g, '\n').trim();
+    if (m[2].trim() !== now) out.push(`Devkit: the mode rules in this project's CLAUDE.md are older than the installed devkit, so they may name commands or tools that no longer exist. Tell the user once, in one line, and offer to refresh them: /devkit:mode ${m[1]} rewrites only the block between the DEVKIT-MODE markers and writes no handoff. Until they are refreshed, where those rules and these standing instructions disagree, these are the current ones.`);
+  }
+} catch { /* no CLAUDE.md, no mode block or an unknown mode: say nothing */ }
+
 const learned = lessons();
 if (learned) out.push(learned);
 console.log(out.join('\n\n'));
