@@ -33,7 +33,7 @@ The form is the smallest one that shows the thing as it will be used and gets th
 
 - **The thing itself,** where it exists in a form the owner can open: a file, a running program, a rendered result. Say what to look at.
 - **A sample,** where it is many of one kind. Choose it to include the cases most likely to be wrong. Say how you chose it and how many there are in all.
-- **A stand-in,** where the thing does not exist yet and building it is the expensive part: the cheapest one that would expose a wrong direction. For a screen that stand-in is `/devkit:mockup`; use it.
+- **A stand-in,** where the thing does not exist yet and building it is the expensive part: the cheapest one that would expose a wrong direction. For a screen's direction, one plain screen is enough; `/devkit:mockup`, with its rounds of comments, is for polishing a screen once the project's core is proven.
 
 **How the answer comes back:**
 

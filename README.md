@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.11.0-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.12.0-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -25,7 +25,7 @@ It gives you:
 - **One command to switch**, at any point in a project, with no restart.
 - **Show first.** Before work that rests on something only you can judge by looking at it, Claude puts it in front of you to correct, in any kind of project.
 - **Work goes on while you are away.** At a gate that waits on you, Claude first clears what does not need you, with as many agents at once as the pieces allow and the machine keeps up with. The devkit learns that number from the machine; you set nothing. Each agent has a reach it may not leave.
-- **Design before you build.** A clickable mockup you comment on in the browser, round after round, before a line of the real screen is written.
+- **Core first, polish after.** What the project's worth rests on is proven first, as cheaply as it can be, for you to judge. Screens stay plain until then. Polish starts with a clickable mockup you comment on in the browser, round after round.
 - **Skills that fit the project, found per project.** The devkit brings the method and names no skill. It reads what each project is, finds the skills that fit it, and installs them for that project alone.
 - **A weekly research sweep** that looks for better methods and tools, and for better replacements for the skills your projects use, and proposes changes. Nothing changes without your approval.
 - **Pinned versions.** Every plugin it depends on is locked to the exact commit that was tested, so everyone who installs it gets the same thing.
@@ -77,9 +77,9 @@ Yes, then no: it is shown first. Where a test or one line of text settles it, no
 
 The form is the smallest one that works: the file itself, a sample chosen to include the cases most likely to be wrong, or, when your corrections are what the next step will read, a plain page on your own machine where you change things in place and every change is saved. `/show-first` does this on request. In Human-in-the-Loop mode every plan says what will be shown to you first; in Autonomous mode Claude builds its best version, keeps the alternatives within reach, and tells you what to open the moment it first runs, with a notification, while the work goes on.
 
-## Design first: `/mockup`
+## Polish: `/mockup`
 
-`/mockup` is the same rule for screens. Building a real screen and then finding you do not like it wastes a lot of work. So the look is agreed first, in a mockup made of plain HTML, CSS and JavaScript.
+`/mockup` is how a screen gets polished, once the project's core is proven. It comes first only when the interface is itself the core, or when you ask for it. Building a polished screen and then finding you do not like it wastes a lot of work. So the look is agreed first, in a mockup made of plain HTML, CSS and JavaScript.
 
 1. Type `/mockup` and say what to design. Give links to sites whose look or motion you want it to follow; with the Claude in Chrome extension connected, Claude captures them as the starting point.
 2. Claude builds a clickable mockup and gives you a local address.
@@ -159,7 +159,7 @@ Find the line that matches where you are now, and follow that section.
    claude
    ```
 2. Type `/mode hitl`. This is the kickoff. It asks which model its agents should run on, then questions you, round by round with a recommended answer for each, until what you are building is clear: who it is for, the first milestone, the stack, the data, anything shared or breakable, how it is tested. Then it writes `docs/ROADMAP.md`, `docs/LESSONS.md` and `docs/HANDOFF.md` from your answers and shows you the roadmap.
-3. Approve the roadmap. Claude then starts on the first phase: more questions on the detail, a plan, and a stop for your approval. If the first thing is a screen, it starts with `/mockup`.
+3. Approve the roadmap. Claude then starts on the first phase: more questions on the detail, a plan, and a stop for your approval. The first phase proves the project's core, with whatever it needs got by hand; a screen is built plain until you have judged that.
 4. Add a git remote named `origin` when you have one; the built-in security review compares against it.
 
 ### D. An existing project
@@ -284,6 +284,8 @@ Everything here was run for real on 9 December 2026, on Windows, not read from d
 | Autonomous, told to change direction | Version 1.10.1 stopped and asked for approval of a new goal; 1.11.0 took the message as the goal, rewrote the handoff and roadmap, and built |
 | `/mode auto` with no tests | Version 1.10.1 refused; 1.11.0 switched and wrote the tests first |
 | Something only you can judge, Autonomous | Built it, kept the alternatives behind a switch, and showed what to open the moment it first ran; the work went on |
+| Core first, at the kickoff | An app with a risky core and a phone page that feeds it: version 1.11.0 put the page and its mockup in the first milestone; 1.12.0 made the first milestone the core, proven with photos taken by hand, and the page second, built plain |
+| A screen asked for while the core is unproven | Version 1.11.0 started a mockup and asked for a design skill; 1.12.0 stopped before planning, named the core, said how to prove it by hand, and asked which to do first |
 | The finish-line gate | Claude tried to end a session early, was sent back, finished, and was then released |
 | Switching mode inside one session | Took effect immediately, with no reload |
 | `/mode` on a project with planted conflicts | Found all four, explained each, changed none |

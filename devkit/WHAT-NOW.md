@@ -55,7 +55,9 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 **Before Claude builds on something only you can judge** (how it looks or sounds, whether items are marked correctly, whether a sample is what you meant): it stops and shows you the thing itself, in a form you can correct. `/show-first` asks for that at any time.
 
-**Designing a screen**
+**First, the core.** Claude asks what your project's worth rests on and proves that first, as cheaply as it can, for you to judge. Screens stay plain until then.
+
+**Polishing a screen** (once the core works, or whenever you ask)
 1. `/mockup` and say what to design. Give links to any sites you want it to follow.
 2. Open the address Claude gives you, press **Comment**, click what you want changed, and type what should change.
 3. Tell Claude when you are done, and repeat until you approve.

@@ -1,12 +1,14 @@
 ---
 name: mockup
-description: Design anything a person will look at or use (a web page, an app or desktop screen, a dashboard, a report) as a clickable mockup in plain HTML, CSS and JavaScript, let the owner pin comments on it in the browser, fix what they ask, and repeat until they approve, before any of it is built in the project's real stack. Use when the user types /mockup, asks for a mockup, prototype or design to review, starts UI work on a new screen or a redesign, or gives a reference site to base a design on.
+description: Design anything a person will look at or use (a web page, an app or desktop screen, a dashboard, a report) as a clickable mockup in plain HTML, CSS and JavaScript, let the owner pin comments on it in the browser, fix what they ask, and repeat until they approve, before any of it is built in the project's real stack. Use when the user types /mockup, asks for a mockup, prototype or design to review, starts polishing a screen or a redesign once the project's core is proven, or gives a reference site to base a design on.
 argument-hint: <what to design> | review | approve
 ---
 
 # Mockup first
 
-Building a real screen and then finding the owner does not like it wastes a great deal of work. So the look and feel is agreed in a cheap, static mockup first: plain HTML, CSS and JavaScript, no framework and no build step. The owner clicks through it, pins comments on the exact things they want changed, and the rounds repeat until they say it is right. Only then is it built in the project's real stack.
+**When this comes.** A mockup is polish, and polish comes after the project's core is proven and the owner has said it is worth going on (the standing instructions' **Core first**). Before that, a screen the core needs is built plain and working in the project's own stack, with no mockup: say that in one line and stop here. A mockup comes first in two cases only: the interface is itself the core, or the owner asked for this mockup.
+
+Building a polished screen and then finding the owner does not like it wastes a great deal of work. So the look and feel is agreed in a cheap, static mockup first: plain HTML, CSS and JavaScript, no framework and no build step. The owner clicks through it, pins comments on the exact things they want changed, and the rounds repeat until they say it is right. Only then is it built in the project's real stack.
 
 Argument: `$ARGUMENTS`. With a description, start a new mockup. `review` picks up the owner's latest comments. `approve` closes it out.
 
@@ -121,5 +123,5 @@ Leave the comment tool's script out of anything that is not the mockup.
 ## Do not
 
 - Do not build the mockup in the project's framework. It stops being cheap to change.
-- Do not start the real build before the owner has approved the mockup.
+- Do not start the polished build of a screen before the owner has approved its mockup.
 - Do not write into `comments.json`. It is the owner's record; yours is `answers.json`.

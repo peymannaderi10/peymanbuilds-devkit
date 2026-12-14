@@ -4,6 +4,8 @@ The whole project on one screen. Read this at the start of every session. Update
 
 **Goal:** <one or two sentences: what this project is for, and how we will know it worked>
 
+**Core:** <what the project's worth rests on, and the cheapest real run that lets the owner judge it. Milestone 1 proves it; polish comes after. When proven: the date and what the owner said>
+
 **Now:** <the phase in progress, and the next concrete step>
 
 ## Milestones

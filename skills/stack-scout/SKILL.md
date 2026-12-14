@@ -166,4 +166,4 @@ Writing from scratch what a well-kept open-source project already does costs the
 4. **Put the choice to the owner.** One table per job: the candidates, and always a row for **writing it ourselves**, with what each saves and costs. Recommend one and say why. A candidate you would drop stays in the table with the reason.
 5. **The owner decides.** Record each decision under "Decided" in `docs/ROADMAP.md`, with the date and the reason, including what was turned down. Nothing is installed here: an approved tool enters the project through the plan for the phase that uses it.
 
-A mockup made with `/mockup` is still the right first step for a non-web project: it settles the layout, the design tokens and the motion in a form the owner can click through and comment on. The project's own toolkit then builds it.
+A mockup made with `/mockup` is still the right first step when polishing a non-web project's screens: it settles the layout, the design tokens and the motion in a form the owner can click through and comment on. The project's own toolkit then builds it.

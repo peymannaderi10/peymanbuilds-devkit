@@ -53,6 +53,13 @@ try {
   }
 } catch { /* no CLAUDE.md, no mode block or an unknown mode: say nothing */ }
 
+// A roadmap written before "core first" names no core. Say so once per session until it does,
+// or work that only matters once the core is good goes on being built ahead of it.
+try {
+  const road = fs.readFileSync(path.join(process.env.CLAUDE_PROJECT_DIR || process.cwd(), 'docs', 'ROADMAP.md'), 'utf8');
+  if (!/^\*\*Core:\*\*/m.test(road)) out.push('Devkit: this project\'s roadmap has no **Core** line, so nothing says what the project\'s worth rests on or whether that has been proven. Before you plan or build the next thing, tell the user in a few lines: what you take the core to be, whether anything has proven it yet, and the cheapest real run that would let them judge it now, with its inputs got by hand. Ask whether to do that first, and write their answer into a **Core** line under the roadmap\'s goal.');
+} catch { /* no roadmap: the kickoff writes one */ }
+
 // How many agents this machine keeps up with, learned from the times it ran short.
 try {
   const n = learned();

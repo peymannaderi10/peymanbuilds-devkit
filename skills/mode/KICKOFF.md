@@ -44,10 +44,11 @@ A recommended answer that rests on an outside fact (a licence, a price, what a m
 The design tree must settle at least these before it can be empty:
 
 - who it is for and what it does for them
-- what the first milestone is, and what the owner will see working when it is done
+- **the core:** what the project's worth rests on, such that nothing else is worth building if it does not work or is not good enough; the cheapest real run that lets the owner judge it; and what that run needs as input, got by hand or from a throwaway where no tool for it exists yet. Ask what the owner could do by hand today that a later phase would automate
+- what the first milestone is, and what the owner will see working when it is done. It proves the core, unless the owner says the core is already proven
 - what is out of scope for now
 - the stack: language, framework, where it runs. Recommend one and say why; the owner decides. For an existing project: what stays and what may change
-- whether there is a user interface, and whether it is built for the web (with any interface, the first screen starts with `/mockup`)
+- whether there is a user interface, and whether it is built for the web. A screen is built plain and working until the core is proven; its polish starts with `/mockup` after that, or first when the interface is itself the core
 - what the work will rest on that only the owner can judge by looking at it, listening to it or trying it. Each one is shown to them before anything is built on it (`/devkit:show-first`), and goes into the roadmap as a step of its own
 - the data it keeps, and the outside services it talks to
 - anything that breaks, costs money or is shared with other people or jobs: a GPU machine, a device, a production database, a paid API. Each with its limit
@@ -61,7 +62,7 @@ Done when grilling's own end condition is met: every branch visited, nothing sil
 
 The devkit brings the method and no skills for any one kind of project. Once the grilling has settled what is being built and on what stack, find out what this project needs, in one message to the owner with two parts.
 
-**Skills.** Do steps 1 and 2 of the "Project scope" in `/devkit:stack-scout project` now; they read the project and what the owner's other projects already use, and cost no search. Tell the owner which kinds of skill this project's work would use, what is already covered, and ask, for each need, the questions in that skill's step 3. Then follow its steps 4 to 7 for what they choose. A project with no stack yet skips this; a project that needs none is told so in one line.
+**Skills.** Do steps 1 and 2 of the "Project scope" in `/devkit:stack-scout project` now; they read the project and what the owner's other projects already use, and cost no search. Tell the owner which kinds of skill this project's work would use, what is already covered, and ask, for each need, the questions in that skill's step 3. Then follow its steps 4 to 7 for what they choose. Skills that only polish (design, motion) wait until the core is proven, unless the interface is itself the core: name them as a later step, and install none now. A project with no stack yet skips this; a project that needs none is told so in one line.
 
 **Tools.** Ask: "Shall I also look for established open-source tools for the main jobs here, so we do not write from scratch what already exists?" Name the two or three jobs you mean.
 
@@ -74,7 +75,7 @@ Tools the owner already named during the grilling go into that comparison too. D
 
 Load `writing-for-agents` first: these files are what the next session's Claude starts from.
 
-- `docs/ROADMAP.md`, from `<templates>/ROADMAP.md`: the goal, a first draft of the milestones and phases, the **Now** line, and under "Decided" each skill installed in step 6 with what it is for here. If a roadmap or plan exists in another form, ask whether to adopt it as is or move it into this shape.
+- `docs/ROADMAP.md`, from `<templates>/ROADMAP.md`: the goal, the core, a first draft of the milestones and phases with the core proven in the first, the **Now** line, and under "Decided" each skill installed in step 6 with what it is for here. If a roadmap or plan exists in another form, ask whether to adopt it as is or move it into this shape.
 - `docs/LESSONS.md`, from `<templates>/LESSONS.md` without its placeholder rows: the shared-resources table from the grilling, and anything the owner said had gone wrong before. For a resource that takes one job at a time, offer a lock (`/mode lock`). If the same knowledge sits in an older file or in Claude's memory for this project, ask whether to move it here.
 - `docs/HANDOFF.md`, at most 60 lines: the goal, what "done" means for the first milestone, the test command, the agent model, and each decision from the grilling in one line with its reason. If the owner asked for `auto`, also what **Switching** in the skill file asks of a handoff going to `auto`, shown to them with the roadmap.
 
@@ -85,7 +86,7 @@ Show the owner the roadmap. Done when they have approved it or corrected it.
 End with the next step, stated exactly:
 
 - **The owner asked for `auto`:** do steps 2 to 4 of **Switching** in the skill file you came from now, and start the first milestone. The lines below are for a project staying in Human-in-the-Loop.
-- The first phase is a screen: `/mockup`.
+- The interface is itself the core, so the first phase is a screen: `/mockup`.
 - Otherwise: start `brainstorming` on the first phase, and give it what the grilling settled, so it asks only what is still open.
 - A gap from step 6 that the owner chose not to fill yet: name it in one line, with `/stack-scout project` as the way to fill it later.
 
