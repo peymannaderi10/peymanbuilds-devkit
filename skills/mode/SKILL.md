@@ -37,13 +37,13 @@ Run `node "${CLAUDE_SKILL_DIR}/switch-mode.mjs" status` and report the result. T
    - what is finished, what is in progress, what comes next
    - decisions made and why, one line each
    - where the work's state is (`docs/ROADMAP.md`; the spec and plan under `docs/superpowers/`; the planning-with-files plan folder if coming from autonomous)
-   - going to `auto` only: the budget and what the owner pre-approves (for example a pull request, or a Strix scan up to $5)
+   - going to `auto` only: the budget and what the owner pre-approves (for example a pull request, or a Strix scan up to $5), and anything they want to see before it is built on. Draft all of this, and "done", from what they have already said. What they have not spoken to stays behind the mode's own stop list, so the draft needs no answer: show it to them in a few lines in the same message that says work has started, and carry on. Their correction, whenever it comes, is taken as their newest message
 
    The next session starts from this file.
 
 2. **Check the preconditions.**
-   - To `auto`: the project is a git repository with no uncommitted changes, the tests run, "done" is written down, and the handoff breaks no lesson or limit in `docs/LESSONS.md`. Unattended work is where a forgotten lesson costs most, so read the two files side by side. If one is missing, say which and stop. Autonomous work without a checkable finish line does not end well.
-   - To `hitl`: archive the gated planning-with-files plan (its `set-active-plan.sh --archive <slug>`). This matters: planning-with-files stays on in both modes, and a gated plan left active would stop the owner's approval pauses.
+   - To `auto`: the project is a git repository, "done" is written down in terms a check can settle, and the handoff breaks no lesson or limit in `docs/LESSONS.md`. Unattended work is where a forgotten lesson costs most, so read the two files side by side. If one of these is missing, say which and stop. Two things are yours to settle, not reasons to refuse. Uncommitted changes: commit the records this session wrote; show the owner anything else and commit or leave it on their word. No tests, or tests that do not run: say so in the handoff; the mode's plan writes them as its first task.
+   - To `hitl`: archive the gated planning-with-files plan (its `set-active-plan.sh --archive <slug> --yes`). This matters: planning-with-files stays on in both modes, and a gated plan left active would stop the owner's approval pauses.
 
 3. **Run the switch:** `node "${CLAUDE_SKILL_DIR}/switch-mode.mjs" <hitl|auto>`
 

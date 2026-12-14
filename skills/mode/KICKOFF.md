@@ -2,7 +2,7 @@
 
 The owner has opened a project the devkit has not seen. The kickoff ends when the two of you share one written picture of what is being built and what comes first. The owner's first experience is being asked about their project; the housekeeping is silent.
 
-A first use is always Human-in-the-Loop. If the owner asked for `auto`, run the kickoff in `hitl`, and switch to `auto` at the end, once "done" is written down and can be checked.
+The kickoff's questions are the same whichever mode the owner asked for, and step 2 always switches `hitl` on for them. **If the owner asked for `auto`,** the kickoff ends in Autonomous without their asking again: step 8 says how. Their one approval is the roadmap in step 7; add no approval of your own between it and the switch.
 
 **What is already in the project stays as it is until the owner decides.** For anything that could get in the way, tell them what you found, what could go wrong if it stays, and what you would do; then do only what they choose.
 
@@ -76,7 +76,7 @@ Load `writing-for-agents` first: these files are what the next session's Claude 
 
 - `docs/ROADMAP.md`, from `<templates>/ROADMAP.md`: the goal, a first draft of the milestones and phases, the **Now** line, and under "Decided" each skill installed in step 6 with what it is for here. If a roadmap or plan exists in another form, ask whether to adopt it as is or move it into this shape.
 - `docs/LESSONS.md`, from `<templates>/LESSONS.md` without its placeholder rows: the shared-resources table from the grilling, and anything the owner said had gone wrong before. For a resource that takes one job at a time, offer a lock (`/mode lock`). If the same knowledge sits in an older file or in Claude's memory for this project, ask whether to move it here.
-- `docs/HANDOFF.md`, at most 60 lines: the goal, what "done" means for the first milestone, the test command, the agent model, and each decision from the grilling in one line with its reason.
+- `docs/HANDOFF.md`, at most 60 lines: the goal, what "done" means for the first milestone, the test command, the agent model, and each decision from the grilling in one line with its reason. If the owner asked for `auto`, also what **Switching** in the skill file asks of a handoff going to `auto`, shown to them with the roadmap.
 
 Show the owner the roadmap. Done when they have approved it or corrected it.
 
@@ -84,10 +84,10 @@ Show the owner the roadmap. Done when they have approved it or corrected it.
 
 End with the next step, stated exactly:
 
+- **The owner asked for `auto`:** do steps 2 to 4 of **Switching** in the skill file you came from now, and start the first milestone. The lines below are for a project staying in Human-in-the-Loop.
 - The first phase is a screen: `/mockup`.
 - Otherwise: start `brainstorming` on the first phase, and give it what the grilling settled, so it asks only what is still open.
 - A gap from step 6 that the owner chose not to fill yet: name it in one line, with `/stack-scout project` as the way to fill it later.
-- There are no tests yet: say that Autonomous mode waits until there are.
 
 ## What can get in the way
 

@@ -12,9 +12,9 @@ A project runs in one of two modes:
 
 | | **Human-in-the-Loop** | **Autonomous** |
 |---|---|---|
-| Use it when | the design is still open, the UI needs taste, or a mistake would be expensive | the goal is clear and checkable: a migration, a bug sweep, a well-specified feature |
-| You | approve each plan and each diff | approve the goal, then read the result |
-| Claude | plans, builds one phase, stops for you | works until the tests, browser checks and review all pass |
+| Use it when | the design is still open, the UI needs taste, or a mistake would be expensive | you would rather inspect the result than approve each step: a migration, a bug sweep, a feature, something you will judge once it runs |
+| You | approve each plan and each diff | say what you want, at any point, then inspect the result |
+| Claude | plans, builds one phase, stops for you | builds without waiting for you, tells you when something is ready for your look, and works until the tests, browser checks and review all pass |
 | Engine | superpowers, with you at every gate | superpowers, with a finish-line gate that will not let the session end early |
 
 Both modes run on the same engine and the same supporting skills. Nothing useful is held back from either mode. What changes is who is at the gates: you, or a gated checklist that must be complete before the session can end. `/mode hitl` and `/mode auto` switch at any point, mid-session included, and the work carries across.
@@ -54,7 +54,7 @@ These decided what is in the stack. The full list, with sources, is in [`devkit/
 |---|---|---|
 | Sharpening and research | [mattpocock/skills](https://github.com/mattpocock/skills) | `/grill-me` and `/grill-with-docs` question a plan until it holds up. `research` answers questions from primary sources. `domain-modeling` and `codebase-design` help with naming and module design. `prototype` builds a throwaway to settle a design question. `writing-for-agents` guides the wording of any skill, `CLAUDE.md` or `AGENTS.md`. |
 
-Two tools doing the same job is a collision, so `/mode` blocks the few skills in this pack that duplicate the engine: its own test-first, bug-diagnosis and code-review skills. In Autonomous mode it also blocks `grilling`, because that skill stops to interview you. Everything else in the pack is available in both modes.
+Two tools doing the same job is a collision, so `/mode` blocks the few skills in this pack that duplicate the engine: its own test-first, bug-diagnosis and code-review skills. In Autonomous mode it also blocks `grilling`, because that skill stops to interview you; when you ask for something new there, Claude puts only the questions it cannot decide for you, in one message. Everything else in the pack is available in both modes.
 
 ### What Autonomous adds
 
@@ -210,11 +210,11 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 5. Say what you want to change. Claude reads the code, asks questions, then writes a plan for you to approve.
 6. If the project's `CLAUDE.md` describes an older way of working, trim it to facts about the project. The mode section now says how work is run.
 
-**Either kind, when the goal is clear and testable**
+**Either kind, when you would rather inspect the result than approve each step**
 
-1. Type `/mode auto`. It writes the goal and what "done" means into `docs/HANDOFF.md` with you.
-2. Let it work.
-3. Type `/mode hitl` to take control back.
+1. Type `/mode auto`. In a project it has not seen, it asks its questions first; you approve the roadmap once, and it starts. It drafts the goal, what "done" means and what you pre-approve into `docs/HANDOFF.md` from what you have already said.
+2. Let it work. Tell it more whenever you like: what you say is the new goal. When something is ready for your look, a message and a notification say what to open.
+3. Type `/mode hitl` when you want to approve each plan and each diff again.
 
 **Every week:** run `/stack-scout` when the reminder appears, and approve or decline each proposal.
 
@@ -264,7 +264,7 @@ How your answer comes back:
 
 **Your answer is taken in properly.** Claude turns your version into what the next step reads and keeps what it showed beside it. If your corrections share a pattern, it fixes the step that produced the thing before you correct the rest by hand. It records what you confirmed in the roadmap. Your yes covers what you saw: when the thing is made again or grows, the new part is shown, not assumed.
 
-**In the modes.** In Human-in-the-Loop, every plan carries a "Shown first" line naming what you will be shown before the tasks that rest on it, or saying that nothing needs your look. In Autonomous mode, Claude does the work that does not rest on the unseen thing, prepares it for your look, says so in the handoff and stops there. The kickoff asks what in the project only you can judge, and each one becomes a step of its own in the roadmap.
+**In the modes.** In Human-in-the-Loop, every plan carries a "Shown first" line naming what you will be shown before the tasks that rest on it, or saying that nothing needs your look. In Autonomous mode, Claude builds its best version, keeps the alternatives it turned down within reach, and writes what to open into `docs/LOOK.md` the moment the thing first runs; the devkit shows you that file then, with a bell and a desktop notification, and the work goes on. It waits for your look only where the handoff says you want to see a thing first. The kickoff asks what in the project only you can judge, and each one becomes a step of its own in the roadmap.
 
 ## Design first: the mockup
 
@@ -381,11 +381,12 @@ Open a project and type `/mode hitl` or `/mode auto`.
 
 **Autonomous**
 
-1. `docs/HANDOFF.md` states the goal, what "done" means, the budget and what is pre-approved. `/mode auto` writes it with you.
-2. Claude does not interview you. It writes a plan, builds on a branch in a worktree, tests first, with subagents doing the building.
+1. `docs/HANDOFF.md` states the goal, what "done" means, the budget and what is pre-approved. `/mode auto` drafts it from what you have already said; what you have not spoken to stays behind the stop list in step 5. A project with no tests can switch: writing them is the first task.
+2. Claude does not interview you unprompted. It writes a plan in which every task says what it waits on, builds on a branch in a worktree, tests first, with subagents doing the building, side by side where tasks wait on nothing.
 3. It sets up a gated checklist of six gates and cannot end the session until all are closed: built, tests pass, browser flows clean, a fresh subagent has reviewed the diff, `/security-review` has run, and the roadmap and handoff are updated.
 4. It leaves the work on its branch. If you pre-approved it, it pushes the branch and opens a pull request. It never merges.
-5. It stops to ask only for money beyond the budget, a push or merge to the main branch, deleting data or touching production, a missing secret, or a goal that turns out to be wrong. Everything else it decides, and lists in the handoff under "decisions made alone".
+5. It stops to ask only for money beyond the budget, a push or merge to the main branch, deleting data or touching production, a missing secret, something you said you want to see before it is built on, or a goal that turns out to be wrong. Everything else it decides, and lists in the handoff under "decisions made alone".
+6. Tell it more at any point, the finish line included: what you say is the new goal. It asks only what it cannot decide for you, rewrites the handoff and the roadmap, and keeps building in the same mode.
 
 Use Claude Code's auto mode or a permission allowlist for unattended runs. Do not use `--dangerously-skip-permissions` outside a container.
 
@@ -441,6 +442,11 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 | Human-in-the-Loop, live | Asked for a change: it questioned and proposed a design, wrote no code. After approval: wrote the spec and plan, updated the roadmap, stopped for plan approval |
 | Autonomous, live, local repository | Finished in 4 minutes with no questions: plan, worktree, test-first build by a subagent, all six gates, roadmap and handoff updated, main branch untouched |
 | Autonomous, live, GitHub repository with a pull request pre-approved | Finished in 3 minutes: pushed its branch, opened the pull request, did not merge |
+| Autonomous, told to change direction, live (version 1.11.0) | With a milestone finished, the owner says it is "too basic" and asks for something large and loosely described. On Opus 5.5, version 1.10.1 stopped both times and asked for approval of a new goal. Version 1.11.0 took the message as the goal all three times: read the references named, rewrote the handoff and the roadmap, opened a new gated plan; the run that went furthest planned three tasks to start together. On Fable 5.2 neither version stopped. Sent to a session whose gated plan was complete, version 1.11.0 archived that plan, recorded the new goal, read the references, and put three questions in one message, two of them about limits the owner had set (no new packages, nothing sent off the machine); it stayed in Autonomous |
+| `/mode auto` in a project with no tests, live | Version 1.10.1 refused, on Opus 5.5 twice and on Fable 5.2 once. Version 1.11.0 switched in all five runs and made the tests the plan's first task |
+| The kickoff, asked for as `auto`, live | Three messages from the owner: the command, one round of answers, a yes to the roadmap. It then switched by itself, opened the gated plan and built. Not run against version 1.10.1 |
+| Autonomous to the finish line with agents, live | Three builders started in one step, then the reviewers, on the model the owner chose; the agents ran their own tests; all six gates closed; Claude attested the gated plan with the tool's helper and it was never flagged as changed. Run twice: in the first the test setup gave the agents no shell, and the main session ran their tests |
+| Something only the owner can judge, Autonomous, live | Version 1.10.1 built one phase of three and stopped for a style pick. Version 1.11.0 built all three, kept two alternatives behind a switch, wrote `docs/LOOK.md` when the table first ran, and the devkit's message arrived at that moment; the work went on to all six gates. The owner saw the message and heard the bell in a live session. Two runs; in the second the entry was written before the next task started, and written twice, in the main folder and on the branch, which the rule now rules out. The same rule without the file and the hook failed three times: the session told the owner only in its closing message |
 | The finish-line gate | Claude tried to end a session with a gate open; it was sent back, finished the work, and was then released |
 | Blocking one skill inside an enabled plugin | Blocked, with the rest of the plugin still available |
 | `/mode` on a project with a conflicting hook, a deny rule, old instructions and a local skill | Found all four, said what each could break, changed none of them, set the mode |
@@ -506,4 +512,6 @@ In each project that picked a mode, remove the block between `DEVKIT-MODE:START`
 - **Strix and Shannon run real attacks** and change the target's data. Point them only at a local or staging copy of a system you own, or have written permission to test. Never production.
 - **Strix** needs its own LLM key and spends money: always pass `--max-budget`. Its `strix cloud` commands upload source code; do not use them on private code without deciding to.
 - **Shannon on a Claude subscription** uses a lot of your allowance in one run, and Anthropic's safety checks can stop a scan part way; run it with `--validate-model` first. Check that Anthropic's terms allow using your subscription this way before you rely on it. Its licence is AGPL-3.0, and outside-only testing is a paid feature.
-- **Autonomous mode is only as good as its finish line.** If "done" cannot be checked by a test or a browser flow, stay in Human-in-the-Loop.
+- **Autonomous mode is only as good as its finish line.** Where "done" is a matter of your taste, it builds its own pick and shows it to you while it works. If you would rather choose before anything is built on it, say so in the handoff, or stay in Human-in-the-Loop.
+- **Told to change direction, Autonomous asks very little.** In a test it chose a free outside currency service by itself and recorded that as a decision made alone. Name in the handoff anything you want asked first.
+- **The early look reaches you as a message, a bell and a desktop notification.** The notification needs a terminal that supports it and an interactive session; the message is in the transcript either way. It is shown each time `docs/LOOK.md` is written or changed, by Claude's file tools or by a shell command that names the file.

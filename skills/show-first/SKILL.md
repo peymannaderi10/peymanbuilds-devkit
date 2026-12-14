@@ -66,7 +66,7 @@ Check it yourself with `playwright-cli` before the owner sees it: the page loads
 
 Tell the owner four things: what they are looking at, what to look for, how to say it is right or change what is not, and what you will build on it once they answer. When it could be mistaken for the finished thing (a plain test page, a sample, a stand-in), say first what it is not.
 
-Then stop. The work that rests on it starts after their answer. In Autonomous mode the mode's own rule applies: leave it ready, say so in the handoff, and stop.
+Then stop. The work that rests on it starts after their answer. In Autonomous mode the mode's own rule applies (**Show early, keep building**): tell them what to open and carry on, and stop only for a thing the handoff says they want to see first.
 
 ## 5. Take the answer in
 

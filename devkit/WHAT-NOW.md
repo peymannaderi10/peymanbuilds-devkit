@@ -62,9 +62,10 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 **Skills for a project's own work** (design, motion, a framework, a toolkit, a domain): the devkit installs none by default. `/stack-scout project` reads the project, proposes what fits it and installs your picks for that project only. The kickoff does this once the stack is settled.
 
-**Letting it work on its own** (only when the goal is clear and can be tested)
-1. `/mode auto`
-2. `/mode hitl` when you want control back.
+**Letting it work on its own** (when you would rather inspect the result than approve each step)
+1. `/mode auto`. In a new project it asks its questions first, then starts.
+2. Tell it more whenever you like: what you say is the new goal, and it keeps going. It tells you when there is something to look at.
+3. `/mode hitl` when you want to approve each plan and diff again.
 
 **Once a week:** run `/devkit:stack-scout` when the reminder appears, and approve or decline each proposal. Run it once now for the first sweep.
 

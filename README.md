@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.10.1-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.11.0-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -55,9 +55,9 @@ Not sure which steps apply to you? [Quick start](#quick-start) lists them by sit
 
 | | **Human-in-the-Loop** | **Autonomous** |
 |---|---|---|
-| Use it when | the design is still open, the UI needs taste, or a mistake would be expensive | the goal is clear and can be checked by tests |
-| You | approve each plan and each diff | approve the goal, then read the result |
-| Claude | asks questions, plans, builds, and stops for you at every gate | works until six gates are closed, then stops |
+| Use it when | the design is still open, the UI needs taste, or a mistake would be expensive | you would rather inspect the result than approve each step |
+| You | approve each plan and each diff | say what you want, at any point, then inspect the result |
+| Claude | asks questions, plans, builds, and stops for you at every gate | builds without waiting for you, tells you when something is ready for your look, and works until six gates are closed |
 | Command | `/mode hitl` | `/mode auto` |
 
 In Autonomous mode the six gates are: built, tests pass, browser flows clean, a fresh reviewer has read the diff, a security review has run, and the roadmap and handoff are updated. If Claude tries to finish with a gate open, it is sent back to work.
@@ -75,7 +75,7 @@ Two questions decide it, in any kind of project:
 
 Yes, then no: it is shown first. Where a test or one line of text settles it, nothing is built for you to look at.
 
-The form is the smallest one that works: the file itself, a sample chosen to include the cases most likely to be wrong, or, when your corrections are what the next step will read, a plain page on your own machine where you change things in place and every change is saved. `/show-first` does this on request. In Human-in-the-Loop mode every plan says what will be shown to you first; in Autonomous mode Claude stops before building on something you have not seen.
+The form is the smallest one that works: the file itself, a sample chosen to include the cases most likely to be wrong, or, when your corrections are what the next step will read, a plain page on your own machine where you change things in place and every change is saved. `/show-first` does this on request. In Human-in-the-Loop mode every plan says what will be shown to you first; in Autonomous mode Claude builds its best version, keeps the alternatives within reach, and tells you what to open the moment it first runs, with a notification, while the work goes on.
 
 ## Design first: `/mockup`
 
@@ -187,7 +187,7 @@ Someone else set the project up, and its `CLAUDE.md`, roadmap and lessons came w
 
 The project needs a mode already, tests that run, no uncommitted changes, and a finish line you can check.
 
-1. Type `/mode auto`. It writes the goal, what "done" means and what you pre-approve into `docs/HANDOFF.md` with you, then starts.
+1. Type `/mode auto`. In a project it has not seen, it asks its questions first; you approve the roadmap once and it starts. It drafts what "done" means and what you pre-approve from what you have already said, and a project with no tests gets them as the first task. Tell it more whenever you like: what you say is the new goal, and it keeps going.
 2. When you want control back, type `/mode hitl`. Both take effect immediately, with no restart.
 
 ### As the project needs
@@ -281,6 +281,9 @@ Everything here was run for real on 9 December 2026, on Windows, not read from d
 | Human-in-the-Loop, live | Questioned and proposed a design, wrote no code; after approval, wrote the plan and stopped again |
 | Autonomous, live | Finished in about 4 minutes with no questions: plan, worktree, test-first build, all six gates, main branch untouched |
 | Autonomous with a pull request pre-approved | Pushed its branch and opened the pull request; did not merge |
+| Autonomous, told to change direction | Version 1.10.1 stopped and asked for approval of a new goal; 1.11.0 took the message as the goal, rewrote the handoff and roadmap, and built |
+| `/mode auto` with no tests | Version 1.10.1 refused; 1.11.0 switched and wrote the tests first |
+| Something only you can judge, Autonomous | Built it, kept the alternatives behind a switch, and showed what to open the moment it first ran; the work went on |
 | The finish-line gate | Claude tried to end a session early, was sent back, finished, and was then released |
 | Switching mode inside one session | Took effect immediately, with no reload |
 | `/mode` on a project with planted conflicts | Found all four, explained each, changed none |
