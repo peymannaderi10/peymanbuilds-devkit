@@ -9,7 +9,7 @@ const num = (name, dflt) => {
   return Number.isFinite(v) && v > 0 ? v : dflt;
 };
 export const AGENT_PCT = num('DEVKIT_AGENT_PCT', 85); // past this: no new agents, hand off
-export const TELL_PCT = num('DEVKIT_TELL_PCT', 50);   // past this: say the level each turn
+export const TELL_PCT = num('DEVKIT_TELL_PCT', 75);   // past this: Claude is told the level, and asks the owner once about a carry-over
 export const FRESH_MIN = num('DEVKIT_HANDOFF_FRESH_MIN', 30);
 export const HANDOFF_FILE = 'docs/HANDOFF.md';
 // The level is measured against the auto-compact window, the point where Claude Code would compact by itself.

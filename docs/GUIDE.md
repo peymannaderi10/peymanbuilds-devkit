@@ -13,7 +13,7 @@ A project runs in one of two modes:
 | | **Human-in-the-Loop** | **Autonomous** |
 |---|---|---|
 | Use it when | the design is still open, the UI needs taste, or a mistake would be expensive | you would rather inspect the result than approve each step: a migration, a bug sweep, a feature, something you will judge once it runs |
-| You | approve each milestone's plan once, then judge its result | say what you want, at any point, then inspect the result |
+| You | see each milestone's plan as a short card, say yes where it carries a risk, then judge its result | say what you want, at any point, then inspect the result |
 | Claude | plans a milestone, builds through it with agents side by side, stops when there is a result for you to judge | builds without waiting for you, tells you when something is ready for your look, and works until the tests, browser checks and review all pass |
 | Engine | superpowers, with you at every gate | superpowers, with a finish-line gate that will not let the session end early |
 
@@ -207,14 +207,14 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 2. If the repository carries its own copies of skills, agents, commands or hooks, move them out first. Shared tooling lives in the global setup only.
 3. Type `/mode hitl`.
 4. If the project has no `CLAUDE.md`, type `/init` so Claude maps the code first.
-5. Say what you want to change. Claude reads the code, asks questions, then writes a plan for you to approve.
+5. Say what you want to change. Claude reads the code, asks questions, then shows you its plan as a short card.
 6. If the project's `CLAUDE.md` describes an older way of working, trim it to facts about the project. The mode section now says how work is run.
 
 **Either kind, when you would rather inspect the result than approve each step**
 
 1. Type `/mode auto`. In a project it has not seen, it asks its questions first; you approve the roadmap once, and it starts. It drafts the goal, what "done" means and what you pre-approve into `docs/HANDOFF.md` from what you have already said.
 2. Let it work. Tell it more whenever you like: what you say is the new goal. When something is ready for your look, a message and a notification say what to open.
-3. Type `/mode hitl` when you want to approve each milestone's plan and its result again.
+3. Type `/mode hitl` when you want to approve each result before it is merged again.
 
 **Every week:** run `/stack-scout` when the reminder appears, and approve or decline each proposal.
 
@@ -333,7 +333,7 @@ Most of a long session's context goes on agent reports read whole. When the wind
 
 Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Claude Code best practices](https://code.claude.com/docs/en/best-practices), [what survives compaction](https://code.claude.com/docs/en/context-window). Read 12 December 2026.
 
-**Measuring.** A hook works out how full the main conversation is, against the auto-compact window (the point where Claude Code would compact by itself). From 50% Claude is given the level on every turn, and it tells you when it passes 60, 70 and 80%.
+**Measuring.** A hook works out how full the main conversation is, against the auto-compact window (the point where Claude Code would compact by itself). From 75% Claude is given the level on every turn, and asks you once whether you want to carry over now or keep going; it is your call, and before 75% it does not bring the context up.
 
 **The status line.** `/devkit:setup` offers a line under the prompt, styled after ponytail's band: a coloured gauge of the context level, the session's cost and agent time, the model and the git branch. It also makes the guard exact, because it passes on Claude Code's own figures. Without it the guard reads the last reply's token count from the conversation file and takes the window size from your settings, or assumes 200,000 tokens. That errs early, never late.
 
@@ -349,7 +349,7 @@ Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-wi
 
 You then type `/clear` and paste. In Autonomous mode the run stops at the limit too; it does not carry on unattended past it. The finish-line gate may ask once to continue; the carry-over wins, and the gated plan is left as it is for the next session.
 
-Claude also offers a carry-over at the end of a roadmap phase when the context is past 50%, since a phase boundary is the cheapest place to clear.
+Claude does not offer a carry-over before 75%, at the end of a phase or anywhere else. You can ask for one at any time.
 
 The skill is called `carryover`, not `handoff`, because Matt Pocock's pack already has a `handoff` skill that does something different: it writes a summary to the temp folder.
 
@@ -384,7 +384,7 @@ Open a project and type `/mode hitl` or `/mode auto`.
 
 1. Say what you want. Claude asks questions (`brainstorming`) about what is still open; what the kickoff and the roadmap already settle is not asked again.
 2. `/grill-me` on anything non-trivial before planning it.
-3. Claude plans the whole milestone at once: every phase the roadmap settles, each task marked with what it waits on. Only what the core's proof needs comes before that proof; clean-up and leftovers come after it. **You approve the plan, once for the milestone.**
+3. Claude plans the whole milestone at once: every phase the roadmap settles, each task marked with what it waits on. Only what the core's proof needs comes before that proof; clean-up and leftovers come after it. You do not read the plan file. You get a **plan card** in chat: what you will have at the end, the steps as a small table with what runs side by side, where you are needed, and what it will not do. For a plan of four steps or more there is also a **board**: one page that draws each step as a box, a line for each "waits for", and your own stops highlighted. **A plan that spends no money, sends nothing off your machine, deletes no data and changes nothing shared starts at once,** and you can stop it at any time; **any other plan waits for your yes on the card.**
 4. It builds straight through the milestone on a branch, tests first. Tasks that wait on nothing start together, each with its own builder agent and its own review. Long preparation that later phases need, and that touches none of the project's code, starts in the background as soon as the roadmap is approved.
 5. It stops where there is a result for you to judge, and at the end of the milestone. **You judge the result and approve the diff** before anything is merged.
 
@@ -462,6 +462,7 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 | A screen asked for while the core is unproven, live | An existing roadmap with a capture page ahead of an untested model, and no **Core** line. Version 1.11.0 started `/mockup` and asked for a design skill and a product file. Version 1.12.0 with its first wording built the screen plain but did not question the order. With the session-start note and the sharper rule it stopped before planning, named the core, said how to prove it with photos taken by hand, and asked which to do first: two runs of two |
 | Polish after the core, and an interface that is the core, live | With the core recorded as proven, a request to polish a screen went to `/mockup`. In a project whose roadmap says the interface is the core, the first page went to `/mockup` too. One run each |
 | A settled five-phase milestone in Human-in-the-Loop, live (version 1.13.0) | The roadmap is approved and settles every phase; the owner says to start, answers one round, then approves and says to work until it is done. Version 1.12.0 questioned the first phase alone, built it by itself, and stopped for a diff approval with the next phase waiting for a go. Version 1.13.0 put one open question for the whole milestone, wrote one plan with what each task waits on, ran builders side by side in their own worktrees on the model the owner chose, had fresh agents review, checked the pages in a browser, and stopped with the whole milestone ready to judge: 49 tests passing, nothing merged. One three-turn run each, on Opus 5.5. A lookup agent started without the owner's model and ran on a cheaper one. Not seen: preparation started in the background (the test project had none ready to run) |
+| The plan card and the board, live (version 1.14.0) | The same project; the owner says to start. Version 1.13.0 wrote the plan, named two files to read and stopped for approval. Version 1.14.0 with its first wording started building, but without showing the card and by itself. With a reminder from the hook at the moment a plan file is written, it showed the card (what you get, a table of steps with what runs side by side, where you are needed, what it will not do), started builder agents before building anything itself and built on without waiting: two runs (three builders at once in one, one and then two in the other). With a paid step in the plan it showed the card and the board and waited for a yes: one run. The board was drawn in two runs of three, both with its command named in the reminder, and was opened in a real browser. All on Opus 5.5, agents on the model the owner chose |
 | The finish-line gate | Claude tried to end a session with a gate open; it was sent back, finished the work, and was then released |
 | Blocking one skill inside an enabled plugin | Blocked, with the rest of the plugin still available |
 | `/mode` on a project with a conflicting hook, a deny rule, old instructions and a local skill | Found all four, said what each could break, changed none of them, set the mode |
@@ -528,7 +529,7 @@ In each project that picked a mode, remove the block between `DEVKIT-MODE:START`
 - **Strix** needs its own LLM key and spends money: always pass `--max-budget`. Its `strix cloud` commands upload source code; do not use them on private code without deciding to.
 - **Shannon on a Claude subscription** uses a lot of your allowance in one run, and Anthropic's safety checks can stop a scan part way; run it with `--validate-model` first. Check that Anthropic's terms allow using your subscription this way before you rely on it. Its licence is AGPL-3.0, and outside-only testing is a paid feature.
 - **Autonomous mode is only as good as its finish line.** Where "done" is a matter of your taste, it builds its own pick and shows it to you while it works. If you would rather choose before anything is built on it, say so in the handoff, or stay in Human-in-the-Loop.
-- **Human-in-the-Loop now builds a whole milestone on one approval.** If you want to see each phase before the next starts, say so and it stops there; the roadmap's phases are still the units. Told to work until it is done before a plan exists, it builds from a plan you have not read.
+- **Human-in-the-Loop builds a whole milestone from a plan you see as a card.** A plan that carries no risk starts without waiting. If you want every plan to wait for your yes, or to see each phase before the next starts, say so and it goes into the handoff. In tests the card ran to about 25 lines, with the choices Claude had made listed under it, against a target of twelve. On the board, a line to a step more than one column back runs behind the boxes between them.
 - **Core first is read from the roadmap's Core line.** The devkit does not check that the core named is the right one, or that "proven" is true; both are what you and Claude wrote down. In Autonomous mode the rule sits in the plan step and was not tested live.
 - **Told to change direction, Autonomous asks very little.** In a test it chose a free outside currency service by itself and recorded that as a decision made alone. Name in the handoff anything you want asked first.
 - **The early look reaches you as a message, a bell and a desktop notification.** The notification needs a terminal that supports it and an interactive session; the message is in the transcript either way. It is shown each time `docs/LOOK.md` is written or changed, by Claude's file tools or by a shell command that names the file.

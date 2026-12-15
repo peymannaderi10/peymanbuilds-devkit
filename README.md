@@ -5,7 +5,7 @@
 **Two tested ways of working with Claude Code, one command to switch between them, and a weekly sweep that keeps the setup current.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.13.0-informational.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.14.0-informational.svg)](.claude-plugin/plugin.json)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg)](https://code.claude.com/docs/en/plugins)
 [![Pinned dependencies](https://img.shields.io/badge/dependencies-pinned-success.svg)](.claude-plugin/marketplace.json)
 
@@ -56,7 +56,7 @@ Not sure which steps apply to you? [Quick start](#quick-start) lists them by sit
 | | **Human-in-the-Loop** | **Autonomous** |
 |---|---|---|
 | Use it when | the design is still open, the UI needs taste, or a mistake would be expensive | you would rather inspect the result than approve each step |
-| You | approve each milestone's plan once, then judge its result | say what you want, at any point, then inspect the result |
+| You | see each milestone's plan as a short card, say yes where it carries a risk, then judge its result | say what you want, at any point, then inspect the result |
 | Claude | asks questions, plans a whole milestone, builds through it with agents side by side, and stops when there is a result for you to judge | builds without waiting for you, tells you when something is ready for your look, and works until six gates are closed |
 | Command | `/mode hitl` | `/mode auto` |
 
@@ -104,7 +104,7 @@ The lock sees only the commands Claude runs in that project. It does not stop an
 
 A long session with many agents fills its context window, and a session that runs out mid-task loses its place. The devkit treats context as a budget:
 
-- **It measures it.** From 50% full, Claude is told the level every turn and mentions it to you at 60, 70 and 80%. An optional status line under the prompt shows it all the time, for example `● ctx 61% ▰▰▰▰▰▰▱▱▱▱  $12.35  19m  Fable 5.2  main`, green, amber past 60% and red past 85%.
+- **It measures it.** From 75% full, Claude is told the level every turn, and asks you once whether you want to carry over now or keep going; before that it does not bring it up. An optional status line under the prompt shows it all the time, for example `● ctx 61% ▰▰▰▰▰▰▱▱▱▱  $12.35  19m  Fable 5.2  main`, green, amber past 60% and red past 85%.
 - **Past 85%, no new agent can start.** A hook refuses the call, in either mode. Agents already running finish and report.
 - **Then `/carryover`.** Claude lands the work, brings the roadmap, ledger and lessons up to date, rewrites `docs/HANDOFF.md`, and gives you a post-clear prompt: one block to paste into a cleared or new session, naming the files to read in order, the exact first action, and the limits that must not be forgotten.
 
@@ -159,7 +159,7 @@ Find the line that matches where you are now, and follow that section.
    claude
    ```
 2. Type `/mode hitl`. This is the kickoff. It asks which model its agents should run on, then questions you, round by round with a recommended answer for each, until what you are building is clear: who it is for, the first milestone, the stack, the data, anything shared or breakable, how it is tested. Then it writes `docs/ROADMAP.md`, `docs/LESSONS.md` and `docs/HANDOFF.md` from your answers and shows you the roadmap.
-3. Approve the roadmap. Claude then plans the first milestone, all its phases at once, and stops once for your approval of that plan. It builds through the milestone with agents side by side and stops when there is a result for you to judge. The first phase proves the project's core, with whatever it needs got by hand; a screen is built plain until you have judged that.
+3. Approve the roadmap. Claude then plans the first milestone, all its phases at once, and shows you the plan as a short card, with a one-page picture of it for a larger plan; the plan file is for Claude and its agents. A plan that spends nothing, sends nothing off your machine and deletes nothing starts at once; any other waits for your yes. It builds through the milestone with agents side by side and stops when there is a result for you to judge. The first phase proves the project's core, with whatever it needs got by hand; a screen is built plain until you have judged that.
 4. Add a git remote named `origin` when you have one; the built-in security review compares against it.
 
 ### D. An existing project
@@ -203,7 +203,7 @@ The project needs a mode already, tests that run, no uncommitted changes, and a 
 
 | Command | What it does |
 |---|---|
-| `/mode hitl` | Human-in-the-Loop: you approve each milestone's plan, and its result before it is merged |
+| `/mode hitl` | Human-in-the-Loop: you see each plan as a card, say yes to the risky ones, and approve each result before it is merged |
 | `/mode auto` | Autonomous: works to a checked finish line |
 | `/mode status` | Shows the current mode and where the project stands on its roadmap |
 | `/carryover` | Lands the work, updates the records, and gives you a post-clear prompt to continue in a fresh session |
@@ -287,6 +287,7 @@ Everything here was run for real on 9 December 2026, on Windows, not read from d
 | Core first, at the kickoff | An app with a risky core and a phone page that feeds it: version 1.11.0 put the page and its mockup in the first milestone; 1.12.0 made the first milestone the core, proven with photos taken by hand, and the page second, built plain |
 | A screen asked for while the core is unproven | Version 1.11.0 started a mockup and asked for a design skill; 1.12.0 stopped before planning, named the core, said how to prove it by hand, and asked which to do first |
 | A settled five-phase milestone, Human-in-the-Loop | Told to work until it was done, version 1.12.0 built the first phase by itself and stopped for approval; 1.13.0 planned the whole milestone, ran builders side by side, and stopped with all of it ready to judge |
+| The plan card and the board | Version 1.13.0 named two plan files to read and stopped for approval; 1.14.0 showed a card and a one-page picture of the plan, started its builders at once on a plan that carried no risk, and waited for a yes on one with a paid step |
 | The finish-line gate | Claude tried to end a session early, was sent back, finished, and was then released |
 | Switching mode inside one session | Took effect immediately, with no reload |
 | `/mode` on a project with planted conflicts | Found all four, explained each, changed none |

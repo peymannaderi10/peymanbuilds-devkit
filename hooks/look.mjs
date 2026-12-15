@@ -3,16 +3,31 @@
 // docs/LOOK.md and carries on. This puts that file in front of the owner at that moment:
 // a message in the transcript, and a bell plus a desktop notification for an owner who is away.
 // The rule that makes Claude write the file is in templates/mode-auto.md ("Show early").
+// It also speaks up once when a plan file is written: the owner does not read plan files, so Claude
+// is reminded, at that moment, to show them the plan card before anything is built.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
 let input = {};
 try { input = JSON.parse(fs.readFileSync(0, 'utf8')); } catch {}
 const slash = (p) => String(p || '').replace(/\\/g, '/');
 const written = slash(input.tool_input?.file_path);
 const command = input.tool_input?.command || '';
+
+// A new plan file: remind Claude once per file. The card itself is Claude's to write, in chat.
+if (/(^|\/)docs\/superpowers\/plans\/[^/]+\.md$/.test(written)) {
+  const board = slash(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'devkit', 'plan', 'board.mjs'));
+  const mark = path.join(os.tmpdir(), `devkit-plan-${crypto.createHash('sha1').update(written.toLowerCase()).digest('hex').slice(0, 16)}`);
+  if (!fs.existsSync(mark)) {
+    try { fs.writeFileSync(mark, ''); } catch {}
+    console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext:
+      'Devkit: a plan file was just written. The owner does not read plan files. Before any task starts, your next message shows them the plan card (the standing instructions say what it holds): what they will have at the end, the steps as a small table with what runs side by side, where they are needed, and what it will not do. For four steps or more, also draw the board: write a board.json in a folder git ignores (its shape is at the top of ' + board + '), run node "' + board + '" on it, and give the path of the page it prints as the card\'s last line. If the mode\'s rules call this plan safe, say under the card that work has started and go on without waiting; otherwise ask for their yes. Then start a builder agent for every task that waits on nothing before you build anything yourself.' } }));
+  }
+  process.exit(0);
+}
 
 // Which files to check: the one a file tool just wrote, or, after a shell command that names
 // LOOK.md, the ones this project can hold (its own, and one per worktree).

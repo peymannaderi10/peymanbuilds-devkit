@@ -65,7 +65,9 @@ test('the level is told from the tell mark, and the handoff is asked for past th
   writeTranscript(dir, 4000);
   assert.equal(run(dir, 'UserPromptSubmit'), null, 'quiet below the mark');
   writeTranscript(dir, 6200);
-  assert.match(run(dir, 'UserPromptSubmit').hookSpecificOutput.additionalContext, /62% full.*refused past 85%/s);
+  assert.equal(run(dir, 'UserPromptSubmit'), null, 'still quiet at 62%: nothing is raised before 75%');
+  writeTranscript(dir, 7800);
+  assert.match(run(dir, 'UserPromptSubmit').hookSpecificOutput.additionalContext, /78% full.*refused past 85%.*Ask the owner once.*their call/s);
   writeTranscript(dir, 9000);
   assert.match(run(dir, 'UserPromptSubmit').hookSpecificOutput.additionalContext, /90% full.*Start no new agents.*\/devkit:carryover/s);
 });

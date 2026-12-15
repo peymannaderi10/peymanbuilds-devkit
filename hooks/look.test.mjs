@@ -47,6 +47,16 @@ write(look, 'x'.repeat(5000));
 const long = JSON.parse(run({ file_path: look })).systemMessage;
 assert.ok(long.length < 1700 && long.includes('the rest is in'));
 
+// a new plan file: Claude is reminded once to show the owner the card; later edits of it stay quiet
+const plan = path.join(dir, 'docs', 'superpowers', 'plans', '2026-12-15-milestone-1.md');
+const first = JSON.parse(run({ file_path: plan }));
+assert.equal(first.hookSpecificOutput.hookEventName, 'PostToolUse');
+assert.match(first.hookSpecificOutput.additionalContext, /plan card/);
+assert.match(first.hookSpecificOutput.additionalContext, /devkit\/plan\/board\.mjs/);
+assert.equal(first.systemMessage, undefined);
+assert.equal(run({ file_path: plan }), '');
+assert.equal(run({ file_path: path.join(dir, 'docs', 'superpowers', 'specs', 'x-design.md') }), '');
+
 // everything else passes with no output
 write(look, 'changed again, but nothing names it');
 assert.equal(shell('git status'), '');

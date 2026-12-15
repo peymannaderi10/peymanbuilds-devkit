@@ -36,7 +36,7 @@ async function main() {
     const over = m.usedPct > AGENT_PCT;
     console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: over
       ? `Devkit context guard: ${describe(m)}, past the ${AGENT_PCT}% limit. Tell the owner the level in your reply. ${HANDOFF}`
-      : `Devkit context guard: ${describe(m)}. New agents are refused past ${AGENT_PCT}%. Mention the level to the owner when it passes a new ten (60, 70, 80), and keep agent reports short.` } }));
+      : `Devkit context guard: ${describe(m)}. New agents are refused past ${AGENT_PCT}%. Ask the owner once, in one line with the level, whether they want a carry-over now or to keep going: it is their call. If you have already asked in this conversation, do not ask again before the limit. Keep agent reports short.` } }));
     return;
   }
 

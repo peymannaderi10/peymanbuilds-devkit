@@ -45,13 +45,13 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 **Starting a new project**
 1. Make the folder, run `git init` in it, add a remote named `origin` (the built-in security review needs one), and run `claude` there.
 2. `/mode hitl`
-3. Say what you want to build. Claude asks questions first, then writes a plan for you to approve.
+3. Say what you want to build. Claude asks questions first, then shows you its plan as a short card. It starts at once unless the plan spends money, sends something off your machine or deletes something; then it waits for your yes.
 
 **Picking up an existing project**
 1. Run `claude` in the project folder.
 2. `/mode hitl`
 3. If the project has no `CLAUDE.md`, type `/init` so Claude maps the code first.
-4. Say what you want to change. Claude reads the code, asks questions, then writes a plan for you to approve.
+4. Say what you want to change. Claude reads the code, asks questions, then shows you its plan as a short card, the same way.
 
 **Before Claude builds on something only you can judge** (how it looks or sounds, whether items are marked correctly, whether a sample is what you meant): it stops and shows you the thing itself, in a form you can correct. `/show-first` asks for that at any time.
 
@@ -67,13 +67,13 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 **Letting it work on its own** (when you would rather inspect the result than approve each step)
 1. `/mode auto`. In a new project it asks its questions first, then starts.
 2. Tell it more whenever you like: what you say is the new goal, and it keeps going. It tells you when there is something to look at.
-3. `/mode hitl` when you want to approve each plan and diff again.
+3. `/mode hitl` when you want to approve each result before it is merged again.
 
 **Once a week:** run `/devkit:stack-scout` when the reminder appears, and approve or decline each proposal. Run it once now for the first sweep.
 
 **When something goes wrong:** Claude writes it into the project's `docs/LESSONS.md` (what happened, the cause, the cost, the rule) and checks every later plan against it. For something shared that must take one job at a time, such as a GPU machine or a test device, `/mode lock` turns the rule into a block.
 
-**Long sessions:** Claude tells you how full the context is from 60%. Past 85% it stops starting agents and runs `/carryover`, which gives you a prompt to paste after `/clear` so the next session carries on exactly where this one stopped. You can type `/carryover` yourself at any time.
+**Long sessions:** Claude says nothing about how full the context is until 75%, then asks you once whether you want to carry over or keep going. Past 85% it stops starting agents and runs `/carryover`, which gives you a prompt to paste after `/clear` so the next session carries on exactly where this one stopped. You can type `/carryover` yourself at any time.
 
 **Claude's memory:** about once a month per project a note says the memory is due for a tidy. `/memory-tidy` reviews it, reports first, and changes only what you approve.
 
