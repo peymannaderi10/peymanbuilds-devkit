@@ -38,7 +38,7 @@ async function main() {
   const pct = used != null ? Math.floor(used) : size ? Math.floor((total * 100) / size) : null;
 
   // One line in the manner of ponytail's band: a dot, the figures, then where you are.
-  const colour = pct == null ? '' : pct > AGENT_PCT ? '\x1b[31m' : pct >= 60 ? '\x1b[33m' : '\x1b[32m';
+  const colour = pct == null ? '' : pct > AGENT_PCT ? '\x1b[31m' : pct >= 75 ? '\x1b[33m' : '\x1b[32m';
   const dim = '\x1b[2m', off = '\x1b[0m';
   const filled = pct == null ? 0 : Math.max(0, Math.min(10, Math.round(pct / 10)));
   const ctx = pct == null ? 'ctx ?'
