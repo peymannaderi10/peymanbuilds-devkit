@@ -87,7 +87,7 @@ End with the next step, stated exactly:
 
 - **The owner asked for `auto`:** do steps 2 to 4 of **Switching** in the skill file you came from now, and start the first milestone. The lines below are for a project staying in Human-in-the-Loop.
 - The interface is itself the core, so the first phase is a screen: `/mockup`.
-- Otherwise: start `brainstorming` on the first phase, and give it what the grilling settled, so it asks only what is still open.
+- Otherwise: plan the first milestone with `writing-plans`, all its phases in one plan, from what the grilling settled; `brainstorming` is for what is still open. Start now, in the background, any long preparation its later phases need (the mode's rules say which).
 - A gap from step 6 that the owner chose not to fill yet: name it in one line, with `/stack-scout project` as the way to fill it later.
 
 ## What can get in the way

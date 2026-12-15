@@ -13,8 +13,8 @@ A project runs in one of two modes:
 | | **Human-in-the-Loop** | **Autonomous** |
 |---|---|---|
 | Use it when | the design is still open, the UI needs taste, or a mistake would be expensive | you would rather inspect the result than approve each step: a migration, a bug sweep, a feature, something you will judge once it runs |
-| You | approve each plan and each diff | say what you want, at any point, then inspect the result |
-| Claude | plans, builds one phase, stops for you | builds without waiting for you, tells you when something is ready for your look, and works until the tests, browser checks and review all pass |
+| You | approve each milestone's plan once, then judge its result | say what you want, at any point, then inspect the result |
+| Claude | plans a milestone, builds through it with agents side by side, stops when there is a result for you to judge | builds without waiting for you, tells you when something is ready for your look, and works until the tests, browser checks and review all pass |
 | Engine | superpowers, with you at every gate | superpowers, with a finish-line gate that will not let the session end early |
 
 Both modes run on the same engine and the same supporting skills. Nothing useful is held back from either mode. What changes is who is at the gates: you, or a gated checklist that must be complete before the session can end. `/mode hitl` and `/mode auto` switch at any point, mid-session included, and the work carries across.
@@ -214,7 +214,7 @@ Ponytail is the only tool with a setting to choose. The rest work as installed. 
 
 1. Type `/mode auto`. In a project it has not seen, it asks its questions first; you approve the roadmap once, and it starts. It drafts the goal, what "done" means and what you pre-approve into `docs/HANDOFF.md` from what you have already said.
 2. Let it work. Tell it more whenever you like: what you say is the new goal. When something is ready for your look, a message and a notification say what to open.
-3. Type `/mode hitl` when you want to approve each plan and each diff again.
+3. Type `/mode hitl` when you want to approve each milestone's plan and its result again.
 
 **Every week:** run `/stack-scout` when the reminder appears, and approve or decline each proposal.
 
@@ -382,10 +382,13 @@ Open a project and type `/mode hitl` or `/mode auto`.
 
 **Human-in-the-Loop**
 
-1. Say what you want. Claude starts with questions (`brainstorming`) until the design is clear.
+1. Say what you want. Claude asks questions (`brainstorming`) about what is still open; what the kickoff and the roadmap already settle is not asked again.
 2. `/grill-me` on anything non-trivial before planning it.
-3. Claude writes a plan. **You approve it.**
-4. It builds on a branch, tests first, and stops at each checkpoint. A fresh subagent reviews the result. **You approve it** before anything is merged.
+3. Claude plans the whole milestone at once: every phase the roadmap settles, each task marked with what it waits on. Only what the core's proof needs comes before that proof; clean-up and leftovers come after it. **You approve the plan, once for the milestone.**
+4. It builds straight through the milestone on a branch, tests first. Tasks that wait on nothing start together, each with its own builder agent and its own review. Long preparation that later phases need, and that touches none of the project's code, starts in the background as soon as the roadmap is approved.
+5. It stops where there is a result for you to judge, and at the end of the milestone. **You judge the result and approve the diff** before anything is merged.
+
+If you say "keep going", "do all of it" or "work on it until it is done", that covers the gates inside what you named: Claude goes through them, tells you in one line what it took that to cover, and lists the choices it made at the next stop. It never covers spending money, pushing or merging, deleting data, or sending anything off your machine.
 
 **Autonomous**
 
@@ -458,6 +461,7 @@ Everything below was run for real on 9 December 2026, on Windows, not read from 
 | Core first at the kickoff, live (version 1.12.0) | The owner describes an app with a risky core (a model's output must look like the person) and a phone page that feeds it. Version 1.11.0 put the page, as a mockup to try on the phone, in the first milestone. Version 1.12.0 named the core, made the first milestone its proof with photos taken by hand, and put the page second, built plain; the roadmap it wrote carries the **Core** line. One multi-turn run each, on Opus 5.5 |
 | A screen asked for while the core is unproven, live | An existing roadmap with a capture page ahead of an untested model, and no **Core** line. Version 1.11.0 started `/mockup` and asked for a design skill and a product file. Version 1.12.0 with its first wording built the screen plain but did not question the order. With the session-start note and the sharper rule it stopped before planning, named the core, said how to prove it with photos taken by hand, and asked which to do first: two runs of two |
 | Polish after the core, and an interface that is the core, live | With the core recorded as proven, a request to polish a screen went to `/mockup`. In a project whose roadmap says the interface is the core, the first page went to `/mockup` too. One run each |
+| A settled five-phase milestone in Human-in-the-Loop, live (version 1.13.0) | The roadmap is approved and settles every phase; the owner says to start, answers one round, then approves and says to work until it is done. Version 1.12.0 questioned the first phase alone, built it by itself, and stopped for a diff approval with the next phase waiting for a go. Version 1.13.0 put one open question for the whole milestone, wrote one plan with what each task waits on, ran builders side by side in their own worktrees on the model the owner chose, had fresh agents review, checked the pages in a browser, and stopped with the whole milestone ready to judge: 49 tests passing, nothing merged. One three-turn run each, on Opus 5.5. A lookup agent started without the owner's model and ran on a cheaper one. Not seen: preparation started in the background (the test project had none ready to run) |
 | The finish-line gate | Claude tried to end a session with a gate open; it was sent back, finished the work, and was then released |
 | Blocking one skill inside an enabled plugin | Blocked, with the rest of the plugin still available |
 | `/mode` on a project with a conflicting hook, a deny rule, old instructions and a local skill | Found all four, said what each could break, changed none of them, set the mode |
@@ -524,6 +528,7 @@ In each project that picked a mode, remove the block between `DEVKIT-MODE:START`
 - **Strix** needs its own LLM key and spends money: always pass `--max-budget`. Its `strix cloud` commands upload source code; do not use them on private code without deciding to.
 - **Shannon on a Claude subscription** uses a lot of your allowance in one run, and Anthropic's safety checks can stop a scan part way; run it with `--validate-model` first. Check that Anthropic's terms allow using your subscription this way before you rely on it. Its licence is AGPL-3.0, and outside-only testing is a paid feature.
 - **Autonomous mode is only as good as its finish line.** Where "done" is a matter of your taste, it builds its own pick and shows it to you while it works. If you would rather choose before anything is built on it, say so in the handoff, or stay in Human-in-the-Loop.
+- **Human-in-the-Loop now builds a whole milestone on one approval.** If you want to see each phase before the next starts, say so and it stops there; the roadmap's phases are still the units. Told to work until it is done before a plan exists, it builds from a plan you have not read.
 - **Core first is read from the roadmap's Core line.** The devkit does not check that the core named is the right one, or that "proven" is true; both are what you and Claude wrote down. In Autonomous mode the rule sits in the plan step and was not tested live.
 - **Told to change direction, Autonomous asks very little.** In a test it chose a free outside currency service by itself and recorded that as a decision made alone. Name in the handoff anything you want asked first.
 - **The early look reaches you as a message, a bell and a desktop notification.** The notification needs a terminal that supports it and an interactive session; the message is in the transcript either way. It is shown each time `docs/LOOK.md` is written or changed, by Claude's file tools or by a shell command that names the file.
